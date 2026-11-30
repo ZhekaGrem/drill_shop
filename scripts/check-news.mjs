@@ -74,14 +74,14 @@ check('бойовий список: парні поля задані разом'
   }
 });
 
-check('коло слота: без новин меню, Цибуля, чат, Дріл Мото і Галичина', () => {
-  assert.deepEqual(slotCycle(false), ['menu', 'tsybulia', 'chat', 'moto', 'galychyna']);
+check('коло слота: без новин меню, Цибуля, чат, Дріл Мото, Галичина і Наші', () => {
+  assert.deepEqual(slotCycle(false), ['menu', 'tsybulia', 'chat', 'moto', 'galychyna', 'nashi']);
 });
 
-check('коло слота: з новинами після Галичини повертається меню й дзвіночок', () => {
+check('коло слота: з новинами після Наші повертається меню й дзвіночок', () => {
   const cycle = slotCycle(true);
-  assert.deepEqual(cycle, ['menu', 'tsybulia', 'chat', 'moto', 'galychyna', 'menu', 'news']);
-  assert.deepEqual(cycle.slice(0, 5), ['menu', 'tsybulia', 'chat', 'moto', 'galychyna']);
+  assert.deepEqual(cycle, ['menu', 'tsybulia', 'chat', 'moto', 'galychyna', 'nashi', 'menu', 'news']);
+  assert.deepEqual(cycle.slice(0, 6), slotCycle(false));
   assert.equal(cycle.at(-1), 'news');
 });
 
@@ -91,10 +91,14 @@ check('фаза за номером тіку йде по колу і не пад
   assert.equal(slotPhaseAt(1, false), 'tsybulia');
   assert.equal(slotPhaseAt(3, true), 'moto');
   assert.equal(slotPhaseAt(4, true), 'galychyna');
-  assert.equal(slotPhaseAt(6, true), 'news');
-  assert.equal(slotPhaseAt(13, true), 'news');
+  assert.equal(slotPhaseAt(5, true), 'nashi');
+  assert.equal(slotPhaseAt(5, false), 'nashi');
+  assert.equal(slotPhaseAt(6, true), 'menu');
+  assert.equal(slotPhaseAt(7, true), 'news');
+  assert.equal(slotPhaseAt(15, true), 'news');
   // коло скоротилось (новини прибрали з конфіга), а індекс лишився великим
-  assert.equal(slotPhaseAt(9, false), 'galychyna');
+  assert.equal(slotPhaseAt(10, false), 'galychyna');
+  assert.equal(slotPhaseAt(6, false), 'menu');
   assert.equal(slotPhaseAt(-1, true), 'news');
 });
 

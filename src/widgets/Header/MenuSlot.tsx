@@ -1,5 +1,5 @@
 // src/widgets/Header/MenuSlot.tsx
-// Слот правої групи хедера: меню, Цибуля, чат, гра, Галичина і новини лежать одна на одній,
+// Слот правої групи хедера: меню, Цибуля, чат, гра, Галичина, Наші і новини лежать одна на одній,
 // видима — одна, за фазою такту (useSlotAlternation, спеки
 // 2026-09-17-wishes-chat-slot-design.md і 2026-09-20-news-bell-slot-design.md).
 //
@@ -19,6 +19,7 @@ import { IconBell, IconChat, IconMoto, MenuIcon } from '@/shared/components/Svg'
 import { content } from '@/shared/config/content';
 import { useSlotAlternation, type SlotPhase } from './useSlotAlternation';
 import { GalychynaLogo } from './GalychynaLogo';
+import { NashiLogo } from './NashiLogo';
 import { TsybuliaLogo } from './TsybuliaLogo';
 
 export type { SlotPhase };
@@ -82,6 +83,15 @@ export function MenuSlot({ paused, hasNews, unreadNews, onOpenWishes, onOpenNews
         aria-label="Галичина — сайт нашої компанії"
         title="Галичина — сайт нашої компанії">
         <GalychynaLogo />
+      </a>
+      <a
+        href="https://nashi.now/"
+        className={`${styles.iconButton} ${styles.slotItem}`}
+        data-shown={phase === 'nashi'}
+        inert={phase !== 'nashi'}
+        aria-label="Наші — карта українських митців"
+        title="Наші — карта українських митців">
+        <NashiLogo />
       </a>
       <button
         type="button"
