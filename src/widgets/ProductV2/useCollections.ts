@@ -9,6 +9,7 @@ import scarf from '@/shared/config/scarf-oksana.json';
 import radioTsybulia from '@/shared/config/radio-tsybulia.json';
 import type { Design } from '@/widgets/HeroVisual/designs';
 import type { CollectionDef, CollectionItem } from './collections';
+import { isCollectionSoldOut } from './stock';
 
 // Дефолтна модель футболки живе у фронті (TshirtScene) — коли товар на ній,
 // modelUrl не передаємо, щоб не вантажити другу копію того самого GLB
@@ -29,6 +30,9 @@ interface ApiCollectionProduct {
   texture3dUrl: string | null;
   switcherSwatch: string | null;
   images: ApiImage[];
+  quantity: number;
+  reservedQuantity: number;
+  variants: { quantity: number; reservedQuantity: number }[];
 }
 
 interface ApiCollection {
@@ -85,6 +89,7 @@ const toCollectionDef = (c: ApiCollection): CollectionDef => {
     badgeColor: c.badgeColor ?? null,
     designs: Object.fromEntries(items.map((i) => [i.slug, i.design])),
     items,
+    soldOut: isCollectionSoldOut(c.products),
     cover: items[0]?.design.fallback ?? DEFAULT_FALLBACK,
     href: items.length ? `/v2/a/${items[0].slug}` : '/catalog',
   };

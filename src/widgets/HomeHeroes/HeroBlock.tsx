@@ -15,6 +15,7 @@ import { useDesign } from '@/shared/hooks/useDesign';
 import { switcherForCollection } from '@/shared/config/collection-switcher';
 import { HeroVisual } from '@/widgets/HeroVisual/HeroVisual';
 import { capsuleStyle, type CollectionDef } from '@/widgets/ProductV2/collections';
+import { SoldOutPlate } from './SoldOutPlate';
 import styles from './HomeHeroes.module.scss';
 
 interface HeroBlockProps {
@@ -119,6 +120,7 @@ export const HeroBlock = ({
             {col.badgeText}
           </span>
         )}
+        {col.soldOut && <SoldOutPlate />}
         {live ? (
           <HeroVisual designs={col.designs} switcher={switcher} value={active} onChange={onPick} />
         ) : (

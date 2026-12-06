@@ -14,6 +14,7 @@ import { RichDescription } from '@/shared/components/RichDescription/RichDescrip
 import { switcherForCollection } from '@/shared/config/collection-switcher';
 import { HeroVisual } from '@/widgets/HeroVisual/HeroVisual';
 import { capsuleStyle, type CollectionDef } from '@/widgets/ProductV2/collections';
+import { SoldOutPlate } from './SoldOutPlate';
 import styles from './HomeHeroes.module.scss';
 import windows from '@/shared/components/Windows98/windows-hero.module.scss';
 import { Windows98WindowBar } from '@/shared/components/Windows98/Windows98';
@@ -130,7 +131,14 @@ export const HeroBlockWin98 = ({
           switcher={switcher}
           value={active}
           onChange={onPick}
-          stageOverlay={badge || undefined}
+          stageOverlay={
+            badge || col.soldOut ? (
+              <>
+                {badge}
+                {col.soldOut && <SoldOutPlate />}
+              </>
+            ) : undefined
+          }
         />
       </div>
     </section>

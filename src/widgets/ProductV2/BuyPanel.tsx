@@ -16,12 +16,11 @@ import { calculatePromoPrice, calculateVariantPromoPrice } from '@/shared/utils/
 import type { Product, ProductVariant } from '@/shared/types';
 import { buildCartSnapshot } from './cart-snapshot';
 import { capsuleStyle } from './collections';
+import { stockOf } from './stock';
 import styles from './ProductV2.module.scss';
 
 // Поріг «закінчується» — той самий, що на сторінці товару
 const LOW_STOCK = 5;
-const stockOf = (v: { quantity?: number; reservedQuantity?: number }) =>
-  (v.quantity || 0) - (v.reservedQuantity || 0);
 const sizeLabel = (v: ProductVariant) => String(v.options?.size ?? v.name ?? v.sku);
 
 export const BuyPanel = ({ product }: { product: Product }) => {

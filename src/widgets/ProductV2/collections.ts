@@ -26,6 +26,8 @@ export interface CollectionDef {
   badgeColor: string | null;
   designs: Record<string, Design>;
   items: CollectionItem[];
+  /** Усе розпродано: колекція лишається на головній у 3D, над сценою — табличка «Продано» */
+  soldOut: boolean;
   cover: string;
   /** Куди веде картка «інші колекції» */
   href: string;

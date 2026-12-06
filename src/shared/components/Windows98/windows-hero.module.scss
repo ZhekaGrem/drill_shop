@@ -107,6 +107,14 @@
   font-weight: 400;
 }
 
+// Табличка «Продано» у Windows 98 — прямокутна, з об'ємною рамкою, як кнопка цієї системи
+.hero :global([data-win98-stage] [data-win98-sold-out]) {
+  border-radius: 0;
+  box-shadow:
+    inset -1px -1px 0 rgba(0, 0, 0, 0.45),
+    inset 1px 1px 0 rgba(255, 255, 255, 0.45);
+}
+
 .hero :global([data-win98-pulse]) {
   width: 8px;
   height: 8px;

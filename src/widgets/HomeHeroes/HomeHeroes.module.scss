@@ -118,6 +118,24 @@ section + .hero {
   pointer-events: none;
 }
 
+// Табличка «Продано»: по центру над сценою, трохи навскіс, як наліплена. Крутити модель не заважає
+.heroSoldOut {
+  position: absolute;
+  top: var(--space-2);
+  left: 50%;
+  z-index: 3;
+  padding: 6px 16px;
+  border-radius: 6px;
+  background: var(--error);
+  color: var(--text-inverse);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: translateX(-50%) rotate(-4deg);
+  pointer-events: none;
+}
+
 .heroPulseDot {
   width: 10px;
   height: 10px;
