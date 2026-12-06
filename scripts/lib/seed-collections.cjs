@@ -66,12 +66,14 @@ const buildRows = (config) =>
         name: p.name,
         price: c.price,
         unit: 'PIECE',
-        productType: 'CLOTHING',
+        productType: c.productType ?? 'CLOTHING',
+        // Опис лише заданий: інакше повторний create затер би описи, які власник вписав в адмінці
+        ...(p.description ? { description: p.description } : {}),
         status: 'ACTIVE',
         hasVariants: true,
         collectionOrder: i + 1,
         model3dPath: c.model3dPath,
-        texture3dUrl: p.texture3dUrl,
+        texture3dUrl: p.texture3dUrl ?? null, // null — дизайн запечений у модель
         switcherSwatch: p.swatch,
         badgeText: config.badge?.badgeText ?? null,
         badgeColor: config.badge?.badgeColor ?? null,
@@ -92,7 +94,8 @@ const buildRows = (config) =>
 const assetUrls = (rows) => {
   const urls = new Set();
   for (const r of rows) {
-    urls.add(r.product.texture3dUrl);
+    // Без текстури — модель із запеченим дизайном (кепка): перевіряти нема що
+    if (r.product.texture3dUrl) urls.add(r.product.texture3dUrl);
     if (r.product.model3dPath) urls.add(r.product.model3dPath);
   }
   return [...urls];
@@ -498,7 +501,7 @@ const DB_PHASES = {
 };
 
 /** config: { confirm, sizes, stockBySize?, badge, backdate, collections: [{ slug, title, description, sortOrder,
- *  labelText, labelColor, price, model3dPath, products: [{ slug, name, swatch, texture3dUrl }] }] } */
+ *  labelText, labelColor, price, model3dPath, productType?, products: [{ slug, name, swatch, texture3dUrl?, description? }] }] } */
 async function run(config, argv = process.argv.slice(2)) {
   const args = parseArgs(argv);
   if (args.apply && args.confirm !== config.confirm) {
