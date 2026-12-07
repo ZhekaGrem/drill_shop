@@ -21,7 +21,7 @@ import { useDesignMap } from './useDesignMap';
 import { useChestCycle } from './useChestCycle';
 import { useSceneReady } from './useSceneReady';
 import { useSceneClone } from './useSceneClone';
-import { presetTurnSpeed, sampleMotion, type MotionPreview } from './motionPresets';
+import { sampleMotion, type MotionPreview } from './motionPresets';
 import { createDragSpin, stepDragSpin } from './dragSpin';
 import type { RefObject } from 'react';
 import type { DragState } from './useDragRotation';
@@ -107,16 +107,9 @@ const Tshirt = ({
       if (motionPreview.preset === 'current') {
         idleStep(group.current, motionPreview.paused ? 0 : dt, previewTime.current);
       } else {
-        // Пресет крутить модель сам; рука додає свій кут, а після релізу — інерцію, як у кепки
-        const ownSpeed = motionPreview.paused
-          ? 0
-          : presetTurnSpeed(motionPreview.preset, previewTime.current);
-        previewDrag.current += stepDragSpin(
-          previewSpin.current,
-          drag,
-          ownSpeed,
-          motionPreview.paused ? 0 : dt
-        );
+        // Рука додає свій кут, а після релізу — інерцію, як у кепки. Кут пресета задає його годинник, тож
+        // власну швидкість не віднімаємо (ownSpeed 0): інакше тап посеред повороту лишав би вічний зсув
+        previewDrag.current += stepDragSpin(previewSpin.current, drag, 0, motionPreview.paused ? 0 : dt);
         const pose = sampleMotion(motionPreview.preset, previewTime.current);
         group.current.rotation.set(pose.x, pose.y + previewDrag.current, pose.z);
         group.current.position.y = pose.lift * box.height;

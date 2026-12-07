@@ -2,7 +2,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createDragSpin, releaseVelocity, stepDragSpin } from '../src/widgets/HeroVisual/dragSpin.ts';
-import { presetTurnSpeed } from '../src/widgets/HeroVisual/motionPresets.ts';
 
 const DT = 1 / 60;
 const OWN = 0.22;
@@ -57,16 +56,20 @@ test('a drag angle that lands after release is still applied once', () => {
 });
 
 test('a hand that stood still before letting go throws nothing', () => {
-  assert.equal(releaseVelocity(6, 400), 0);
-  assert.equal(releaseVelocity(6, 20), 6);
+  assert.equal(releaseVelocity(6, 400, 'pointerup'), 0);
+  assert.equal(releaseVelocity(6, 20, 'pointerup'), 6);
 });
 
-test('site presets report their own turn speed', () => {
-  assert.ok(Math.abs(presetTurnSpeed('turntable', 3) - (2 * Math.PI) / 12) < 1e-3);
-  assert.equal(presetTurnSpeed('showcase', 1), 0);
-  assert.ok(presetTurnSpeed('showcase', 3) > 1);
-  // На 12 с поза перескакує з 2π на 0: це той самий кут, швидкість лишається скінченною
-  assert.ok(Math.abs(presetTurnSpeed('showcase', 11.9999)) < 1e-3);
-  const pendulum = ((35 * Math.PI) / 180) * ((2 * Math.PI) / 8);
-  assert.ok(Math.abs(presetTurnSpeed('pendulum', 0) - pendulum) < 1e-3);
+test('a gesture the browser took over (pinch-zoom) throws nothing', () => {
+  assert.equal(releaseVelocity(6, 20, 'pointercancel'), 0);
+});
+
+// Пресети футболки (showcase тощо) ставлять кут за своїм годинником і передають ownSpeed 0: тап посеред
+// повороту не має лишати зсуву, інакше «перед» і «спина» назавжди показують бік
+test('with no own turn, a tap leaves no lasting twist', () => {
+  const spin = createDragSpin();
+  let offset = stepDragSpin(spin, { active: true, pendingAngle: 0, velocity: 0 }, 0, DT);
+  const drag = { active: false, pendingAngle: 0, velocity: 0 };
+  for (let i = 0; i < 360; i++) offset += stepDragSpin(spin, drag, 0, DT);
+  assert.equal(offset, 0);
 });

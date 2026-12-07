@@ -34,10 +34,11 @@ export const useDragRotation = (): {
     const finish = (e: ReactPointerEvent) => {
       if (!dragRef.current.active || e.pointerId !== last.current.id) return;
       dragRef.current.active = false;
-      // velocity лишається — momentum підхопить; рука, що стояла перед релізом, нічого не кидає
+      // velocity лишається — momentum підхопить; рука, що стояла перед релізом, і пінч нічого не кидають
       dragRef.current.velocity = releaseVelocity(
         dragRef.current.velocity,
-        performance.now() - last.current.t
+        performance.now() - last.current.t,
+        e.type
       );
     };
     return {

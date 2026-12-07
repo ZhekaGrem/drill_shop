@@ -8,7 +8,6 @@ export type MotionPreview = {
 };
 
 const TAU = Math.PI * 2;
-const TURN_PROBE = 1 / 120; // с: крок, на якому міряємо швидкість оберту пресету
 const radians = (degrees: number) => (degrees * Math.PI) / 180;
 const smooth = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 
@@ -44,10 +43,4 @@ export function sampleMotion(preset: Exclude<MotionPreset, 'current'>, seconds: 
       };
     }
   }
-}
-
-/** Own turn speed of a preset, rad/s: drag inertia settles into it. The 2π → 0 wrap is the same angle. */
-export function presetTurnSpeed(preset: Exclude<MotionPreset, 'current'>, seconds: number) {
-  const turn = sampleMotion(preset, seconds + TURN_PROBE).y - sampleMotion(preset, seconds).y;
-  return Math.atan2(Math.sin(turn), Math.cos(turn)) / TURN_PROBE;
 }
