@@ -4,6 +4,8 @@ import { Page } from '@/shared/components/Page/Page';
 import { PageHeader } from '@/shared/components/PageHeader/PageHeader';
 import styles from '@/shared/styles/legalPage.module.scss';
 import { siteConfig } from '@/shared/config/site';
+import { seller } from '@/shared/config/seller';
+import { SellerDetails } from '@/shared/components/SellerDetails/SellerDetails';
 
 const ReturnsExchanges = () => {
   return (
@@ -67,8 +69,9 @@ const ReturnsExchanges = () => {
 
             <h3 className={styles.subsectionTitle}>2.2. Відмова від замовлення до отримання</h3>
             <p className={styles.textBlock}>
-              Ви можете відмовитися від замовлення до моменту його отримання. Зв&apos;яжіться з нами за
-              телефоном {siteConfig.contacts.phone}.
+              Ви можете відмовитися від замовлення до моменту його отримання. Напишіть нам на{' '}
+              {siteConfig.contacts.email}
+              {seller.phone && ` або зателефонуйте: ${seller.phone}`}.
             </p>
           </section>
 
@@ -150,8 +153,12 @@ const ReturnsExchanges = () => {
               <p className={styles.stepText}>
                 Протягом 24 годин зв&apos;яжіться з нами:
                 <br />
-                Телефон: {siteConfig.contacts.phone}
-                <br />
+                {seller.phone && (
+                  <>
+                    Телефон: {seller.phone}
+                    <br />
+                  </>
+                )}
                 Email: {siteConfig.contacts.email}
               </p>
             </div>
@@ -298,20 +305,7 @@ const ReturnsExchanges = () => {
 
             <div className={styles.infoBox}>
               <ul className={`${styles.list} ${styles.listFlush}`}>
-                <li>
-                  <strong>Телефон:</strong> {siteConfig.contacts.phone}
-                </li>
-                {siteConfig.contacts.phone2 && (
-                  <li>
-                    <strong>Додатковий телефон:</strong> {siteConfig.contacts.phone2}
-                  </li>
-                )}
-                <li>
-                  <strong>Email:</strong> {siteConfig.contacts.email}
-                </li>
-                <li>
-                  <strong>Адреса:</strong> {siteConfig.contacts.address}
-                </li>
+                <SellerDetails />
                 <li>
                   <strong>Графік роботи:</strong> {siteConfig.workingHours}
                 </li>

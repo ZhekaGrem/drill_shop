@@ -8,6 +8,7 @@ import { ListGroup, ListRow } from '@/shared/components/ListGroup/ListGroup';
 import { Win98Window } from '@/shared/components/Windows98/Win98Window';
 import { Win98Icon } from '@/shared/components/Windows98/Win98Icons';
 import { siteConfig } from '@/shared/config/site';
+import { seller, telHref } from '@/shared/config/seller';
 import styles from './menuWin98.module.scss';
 
 interface MenuScreenWin98Props {
@@ -93,12 +94,14 @@ export function MenuScreenWin98({ account }: MenuScreenWin98Props) {
               media={<Win98Icon name="mail" />}
               href="/contact"
             />
-            <ListRow
-              title="Зателефонувати"
-              hint={siteConfig.contacts.phone}
-              media={<Win98Icon name="phone" />}
-              href={`tel:${siteConfig.contacts.phone.replace(/\s/g, '')}`}
-            />
+            {seller.phone && (
+              <ListRow
+                title="Зателефонувати"
+                hint={seller.phone}
+                media={<Win98Icon name="phone" />}
+                href={telHref(seller.phone)}
+              />
+            )}
             <ListRow
               title="Графік роботи"
               hint={siteConfig.workingHours}

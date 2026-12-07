@@ -21,6 +21,7 @@ import { ListGroup, ListRow } from '@/shared/components/ListGroup/ListGroup';
 import { IconClock, IconInstagram, IconMail, IconPhone, IconTelegram } from '@/shared/components/Svg';
 import { useAuthStore } from '@/shared/stores/auth';
 import { siteConfig } from '@/shared/config/site';
+import { seller, telHref } from '@/shared/config/seller';
 import styles from './menu.module.scss';
 import { useDesign } from '@/shared/hooks/useDesign';
 import { MenuScreenWin98 } from './MenuScreenWin98';
@@ -99,12 +100,14 @@ export default function MenuScreen() {
             media={<IconMail />}
             href="/contact"
           />
-          <ListRow
-            title="Зателефонувати"
-            hint={siteConfig.contacts.phone}
-            media={<IconPhone />}
-            href={`tel:${siteConfig.contacts.phone.replace(/\s/g, '')}`}
-          />
+          {seller.phone && (
+            <ListRow
+              title="Зателефонувати"
+              hint={seller.phone}
+              media={<IconPhone />}
+              href={telHref(seller.phone)}
+            />
+          )}
           {/* Графік роботи доїхав сюди з футера: на мобільному колонок футера
               більше немає, а знати години варто саме поруч із дзвінком.
               Окремим рядком, а не приписом до телефону: у підказці рядок

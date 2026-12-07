@@ -5,6 +5,8 @@ import { Page } from '@/shared/components/Page/Page';
 import { PageHeader } from '@/shared/components/PageHeader/PageHeader';
 import styles from '@/shared/styles/legalPage.module.scss';
 import { siteConfig } from '@/shared/config/site';
+import { seller } from '@/shared/config/seller';
+import { SellerDetails } from '@/shared/components/SellerDetails/SellerDetails';
 
 const PublicOffer = () => {
   return (
@@ -41,8 +43,8 @@ const PublicOffer = () => {
 
             <ul className={styles.list}>
               <li>
-                <strong>Продавець</strong> — {siteConfig.fullName}, що здійснює продаж товарів через
-                інтернет-магазин {siteConfig.url}
+                <strong>Продавець</strong> — {seller.name || siteConfig.fullName}, що здійснює продаж товарів
+                через інтернет-магазин {siteConfig.url}
               </li>
               <li>
                 <strong>Покупець</strong> — дієздатна фізична особа (від 18 років) або юридична особа, яка
@@ -125,7 +127,7 @@ const PublicOffer = () => {
               <li>Контактний телефон та email</li>
               <li>Спосіб доставки (Нова Пошта, Укрпошта, інше)</li>
               <li>Адресу доставки (місто, відділення)</li>
-              <li>Спосіб оплати (готівка при отриманні, LiqPay, MonoBank)</li>
+              <li>Спосіб оплати (карткою онлайн через monobank або при отриманні)</li>
             </ul>
 
             <h3 className={styles.subsectionTitle}>4.2. Підтвердження замовлення</h3>
@@ -168,12 +170,9 @@ const PublicOffer = () => {
                 Комісія перевізника за накладений платіж сплачується Покупцем.
               </li>
               <li>
-                <strong>LiqPay</strong> — онлайн-оплата картками Visa/MasterCard через захищену платіжну
-                систему LiqPay. Оплата здійснюється до відправки Товару.
-              </li>
-              <li>
-                <strong>Plata by mono</strong> — онлайн-оплата через MonoBank. Оплата здійснюється до
-                відправки Товару.
+                <strong>Карткою онлайн (Plata by mono)</strong> — Visa, Mastercard, Apple Pay або Google Pay
+                на захищеній сторінці АТ «Універсал Банк» (monobank). Оплата здійснюється до відправки Товару;
+                фіскальний чек надходить на email Покупця.
               </li>
             </ul>
 
@@ -507,22 +506,9 @@ const PublicOffer = () => {
             <div className={styles.infoBox}>
               <Box component="ul" className={styles.list} mb={0}>
                 <li>
-                  <strong>Повна назва:</strong> {siteConfig.fullName}
+                  <strong>Магазин:</strong> {siteConfig.fullName}
                 </li>
-                <li>
-                  <strong>Адреса:</strong> {siteConfig.contacts.address}
-                </li>
-                <li>
-                  <strong>Телефон:</strong> {siteConfig.contacts.phone}
-                </li>
-                {siteConfig.contacts.phone2 && (
-                  <li>
-                    <strong>Додатковий телефон:</strong> {siteConfig.contacts.phone2}
-                  </li>
-                )}
-                <li>
-                  <strong>Email:</strong> {siteConfig.contacts.email}
-                </li>
+                <SellerDetails />
                 <li>
                   <strong>Веб-сайт:</strong> {siteConfig.url}
                 </li>

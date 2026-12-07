@@ -15,6 +15,7 @@ import { Section } from '@/shared/components/Section/Section';
 import { ListGroup, ListRow } from '@/shared/components/ListGroup/ListGroup';
 import styles from './contact.module.scss';
 import { siteConfig } from '@/shared/config/site';
+import { seller, telHref } from '@/shared/config/seller';
 import Image from 'next/image';
 
 const Contact = () => {
@@ -137,12 +138,9 @@ const Contact = () => {
             title="Telegram"
             hint="Найшвидша відповідь щодо замовлення"
           />
-          <ListRow
-            href={`tel:${siteConfig.contacts.phone.replace(/\s/g, '')}`}
-            media={<IconPhone />}
-            title="Телефон"
-            hint={siteConfig.contacts.phone}
-          />
+          {seller.phone && (
+            <ListRow href={telHref(seller.phone)} media={<IconPhone />} title="Телефон" hint={seller.phone} />
+          )}
           <ListRow
             href={`mailto:${siteConfig.contacts.email}`}
             media={<IconMail stroke={1.5} />}

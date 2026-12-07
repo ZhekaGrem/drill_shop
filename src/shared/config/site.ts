@@ -5,10 +5,8 @@ export const siteConfig = {
   description: 'Офіційний магазин мерчу. Футболки, худі та аксесуари з доставкою по Україні.',
   url: 'https://www.ye-dril.com',
   contacts: {
-    phone: '+38 (093) 000000000',
-    phone2: '+380 (093) 0000000',
+    // Телефон і адреса — реквізити ФОП з env Vercel (shared/config/seller.ts), не з коду
     email: 'team@ye-dril.com',
-    address: 'вул. Дрілл, 123, м. Львів, 79000',
     city: 'Львів',
     country: 'Україна',
   },

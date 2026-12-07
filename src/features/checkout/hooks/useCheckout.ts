@@ -13,6 +13,8 @@ import { CheckoutFormData, checkoutSchema } from '../types';
 import { createOrder } from '../api/checkout-api';
 import { paymentApi } from '@/features/payment/api/payment-api';
 import { useAuthStore } from '@/shared/stores/auth';
+import { cardPaymentEnabled } from '@/shared/config/seller';
+import { defaultPaymentMethod } from '../paymentMethods';
 
 const GUEST_CONTACTS_KEY = 'guest_contacts';
 
@@ -43,7 +45,7 @@ export const useCheckout = () => {
       guestTelegram: '',
       notes: '',
       deliveryMethod: 'nova_poshta',
-      paymentMethod: 'cash_on_delivery',
+      paymentMethod: defaultPaymentMethod(cardPaymentEnabled),
       shippingAddress: {
         firstName: '',
         lastName: '',
@@ -169,7 +171,8 @@ export const useCheckout = () => {
           }
         } catch (paymentError) {
           console.error('Payment creation failed:', paymentError);
-          router.push(`/orders/success?orderId=${orderData.id}&orderNumber=${orderData.orderNumber}`);
+          // Не «Замовлення оформлено»: воно не оплачене, і без оплати за годину скасується
+          router.push(`/payment/failed/${orderData.id}?error=TECHNICAL_ERROR`);
         }
       }
     },

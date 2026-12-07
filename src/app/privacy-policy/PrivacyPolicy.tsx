@@ -4,6 +4,7 @@ import { Page } from '@/shared/components/Page/Page';
 import { PageHeader } from '@/shared/components/PageHeader/PageHeader';
 import styles from '@/shared/styles/legalPage.module.scss';
 import { siteConfig } from '@/shared/config/site';
+import { SellerDetails } from '@/shared/components/SellerDetails/SellerDetails';
 
 const PrivacyPolicy = () => {
   return (
@@ -51,11 +52,13 @@ const PrivacyPolicy = () => {
             </p>
 
             <ul className={styles.list}>
-              <li>Повна назва: {siteConfig.fullName}</li>
-              <li>Адреса: {siteConfig.contacts.address}</li>
-              <li>Телефон: {siteConfig.contacts.phone}</li>
-              <li>Email: {siteConfig.contacts.email}</li>
-              <li>Веб-сайт: {siteConfig.url}</li>
+              <li>
+                <strong>Магазин:</strong> {siteConfig.fullName}
+              </li>
+              <SellerDetails />
+              <li>
+                <strong>Веб-сайт:</strong> {siteConfig.url}
+              </li>
             </ul>
           </section>
 
@@ -394,15 +397,7 @@ const PrivacyPolicy = () => {
             </p>
 
             <ul className={styles.list}>
-              <li>
-                <strong>Email:</strong> {siteConfig.contacts.email}
-              </li>
-              <li>
-                <strong>Телефон:</strong> {siteConfig.contacts.phone}
-              </li>
-              <li>
-                <strong>Адреса:</strong> {siteConfig.contacts.address}
-              </li>
+              <SellerDetails />
             </ul>
 
             <p className={styles.textBlock}>

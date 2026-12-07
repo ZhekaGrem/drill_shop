@@ -1,13 +1,9 @@
 import { Controller, UseFormReturn } from 'react-hook-form';
+import { cardPaymentEnabled } from '@/shared/config/seller';
+import { paymentMethodsFor } from '../../../paymentMethods';
 import styles from '../CheckoutForm.module.scss';
 
-const paymentMethods = [
-  {
-    value: 'cash_on_delivery',
-    label: 'Готівка при отриманні',
-    description: 'Оплата готівкою або карткою у відділенні Нової Пошти.',
-  },
-];
+const paymentMethods = paymentMethodsFor(cardPaymentEnabled);
 
 interface PaymentSectionProps {
   form: UseFormReturn<any>;
