@@ -172,7 +172,13 @@ export const useCheckout = () => {
         } catch (paymentError) {
           console.error('Payment creation failed:', paymentError);
           // Не «Замовлення оформлено»: воно не оплачене, і без оплати за годину скасується
-          router.push(`/payment/failed/${orderData.id}?error=TECHNICAL_ERROR`);
+          const reason =
+            'Сторінка оплати не відкрилась, замовлення не оплачене й за годину скасується. ' +
+            'Оформіть його ще раз або напишіть нам — допоможемо.';
+          router.push(
+            `/payment/failed/${orderData.id}?orderNumber=${encodeURIComponent(orderData.orderNumber)}` +
+              `&reason=${encodeURIComponent(reason)}`
+          );
         }
       }
     },

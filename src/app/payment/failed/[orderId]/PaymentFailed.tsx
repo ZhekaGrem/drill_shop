@@ -29,7 +29,8 @@ const PaymentFailedPage = () => {
   const reason = searchParams.get('reason');
 
   const { data: paymentData } = usePaymentStatus(orderId, !!orderId);
-  const trackingId = paymentData?.orderNumber || orderId;
+  // Номер із чекауту: для замовлення без рахунку банку перевірка платежу номера не знає
+  const trackingId = searchParams.get('orderNumber') || paymentData?.orderNumber || orderId;
 
   const message =
     reason ||
