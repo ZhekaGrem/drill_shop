@@ -9,12 +9,13 @@ import { Suspense, useEffect, useMemo, useRef } from 'react';
 import type { RefObject } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
-import { Box3, MathUtils, PerspectiveCamera, Vector3 } from 'three';
+import { Box3, PerspectiveCamera, Vector3 } from 'three';
 import type { Group } from 'three';
 import { DisposeRenderer } from './DisposeRenderer';
 import { useSceneClone } from './useSceneClone';
 import { useSceneReady } from './useSceneReady';
-import { CAP_DRAG, CAP_PITCH, CAP_START_ANGLE, CAP_STILL, capCameraDistance, capIdlePose } from './capMotion';
+import { CAP_PITCH, CAP_START_ANGLE, CAP_STILL, capCameraDistance, capIdlePose } from './capMotion';
+import { createDragSpin, stepDragSpin } from './dragSpin';
 import type { DragState } from './useDragRotation';
 
 type Props = {
@@ -33,7 +34,7 @@ function Cap({ onReady, modelUrl, dragRef, paused = false }: Props) {
   const width = useThree((state) => state.size.width);
   const height = useThree((state) => state.size.height);
   const turntable = useRef<Group>(null);
-  const motion = useRef({ angle: CAP_START_ANGLE, momentum: 0, t: 0, dragging: false });
+  const motion = useRef({ angle: CAP_START_ANGLE, t: 0, spin: createDragSpin() });
 
   // Модель стоїть початком координат у центрі нижнього краю околиша; крутимо її довкола центру габариту
   const { center, size } = useMemo(() => {
@@ -58,26 +59,14 @@ function Cap({ onReady, modelUrl, dragRef, paused = false }: Props) {
   useFrame((_, delta) => {
     const group = turntable.current;
     if (!group) return;
-    const dt = Math.min(delta, 1 / 30);
+    const dt = paused ? 0 : Math.min(delta, 1 / 30);
     const state = motion.current;
-    if (!paused) state.t += dt;
+    state.t += dt;
     const pose = paused ? CAP_STILL : capIdlePose(state.t, size.y);
     const drag = dragRef.current;
-    if (drag?.active) {
-      state.angle += drag.pendingAngle;
-      // Shared input channel: consume drag exactly once, as the other 3D scenes do.
-      drag.pendingAngle = 0;
-      state.dragging = true;
-    } else {
-      if (state.dragging) {
-        // Реліз: надлишок швидкості руки стає інерцією, що згасає в idle-оберт
-        state.momentum =
-          MathUtils.clamp(drag?.velocity ?? 0, -CAP_DRAG.maxOmega, CAP_DRAG.maxOmega) - pose.speed;
-        state.dragging = false;
-      }
-      state.momentum = paused ? 0 : state.momentum * Math.exp(-CAP_DRAG.decay * dt);
-      state.angle += (pose.speed + state.momentum) * dt;
-    }
+    // Поки кепку тримають, власний оберт стоїть; після релізу інерція руки згасає в нього
+    if (!drag?.active) state.angle += pose.speed * dt;
+    state.angle += stepDragSpin(state.spin, drag, pose.speed, dt);
     group.rotation.set(pose.x, state.angle, pose.z);
     group.position.y = pose.bob;
   });

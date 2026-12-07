@@ -5,6 +5,7 @@
 
 import { useMemo, useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent, RefObject } from 'react';
+import { releaseVelocity } from './dragSpin';
 
 export type DragState = {
   active: boolean;
@@ -32,7 +33,12 @@ export const useDragRotation = (): {
   const handlers = useMemo(() => {
     const finish = (e: ReactPointerEvent) => {
       if (!dragRef.current.active || e.pointerId !== last.current.id) return;
-      dragRef.current.active = false; // velocity лишається — momentum підхопить
+      dragRef.current.active = false;
+      // velocity лишається — momentum підхопить; рука, що стояла перед релізом, нічого не кидає
+      dragRef.current.velocity = releaseVelocity(
+        dragRef.current.velocity,
+        performance.now() - last.current.t
+      );
     };
     return {
       onPointerDown: (e: ReactPointerEvent) => {

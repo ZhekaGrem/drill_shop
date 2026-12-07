@@ -9,6 +9,7 @@ import { useCallback, useRef } from 'react';
 import type { RefObject } from 'react';
 import type { Group } from 'three';
 import type { DragState } from './useDragRotation';
+import { clampOmega, createDragSpin, stepDragSpin } from './dragSpin';
 
 // Орієнтири зі спек (idle-mass + drag-rotate). Тюняться на око.
 const BASE_SPEED = 0.22; // рад/с
@@ -27,17 +28,12 @@ const LAG_GAIN = 2.5; // α → зсув тканини; ≈ 4.5° відста�
 const MAX_ALPHA = 0.06; // рад/с² — гасить сплеск α після фонової вкладки
 const LAG_SMOOTHING = 5; // 1/с — експоненційне згладження lag
 const MAX_DELTA = 1 / 30;
-const MAX_DRAG_OMEGA = 8; // рад/с — кламп швидкості руки (фліки)
-const MOMENTUM_DECAY = 2.2; // 1/с — згасання momentum у idle-ω після релізу
-
-const clampOmega = (v: number) => Math.max(-MAX_DRAG_OMEGA, Math.min(MAX_DRAG_OMEGA, v));
 
 export const useIdleMotion = (dragRef?: RefObject<DragState | null>) => {
   const angle = useRef(0);
   const prevOmega = useRef(BASE_SPEED);
   const lag = useRef(0);
-  const momentum = useRef(0);
-  const prevDragActive = useRef(false);
+  const spin = useRef(createDragSpin());
 
   return useCallback(
     (group: Group, delta: number, elapsed: number) => {
@@ -49,26 +45,12 @@ export const useIdleMotion = (dragRef?: RefObject<DragState | null>) => {
           MOD2_AMP * Math.sin(MOD2_FREQ * elapsed + MOD2_PHASE));
 
       const drag = dragRef?.current;
-      let omega: number;
-      if (drag?.active) {
-        // Рука веде кут напряму; ω-конвеєр живиться її швидкістю,
-        // щоб α→lag тканини реагував на ривки
-        angle.current += drag.pendingAngle;
-        // Свідома мутація shared-ref каналу драгу (кут спожито сценою)
-        // eslint-disable-next-line react-hooks/immutability
-        drag.pendingAngle = 0;
-        omega = clampOmega(drag.velocity);
-        prevDragActive.current = true;
-      } else {
-        if (prevDragActive.current) {
-          // Реліз: надлишок швидкості руки стає momentum-ом
-          momentum.current = clampOmega(drag?.velocity ?? 0) - idleOmega;
-          prevDragActive.current = false;
-        }
-        momentum.current *= Math.exp(-MOMENTUM_DECAY * dt);
-        omega = idleOmega + momentum.current;
-        angle.current += omega * dt;
-      }
+      // Рука веде кут напряму, після релізу — інерція (dragSpin.ts); ω-конвеєр живиться
+      // швидкістю руки, щоб α→lag тканини реагував на ривки
+      const held = Boolean(drag?.active);
+      if (!held) angle.current += idleOmega * dt;
+      angle.current += stepDragSpin(spin.current, drag, idleOmega, dt);
+      const omega = held ? clampOmega(drag?.velocity ?? 0) : idleOmega + spin.current.momentum;
 
       const rawAlpha = dt > 0 ? (omega - prevOmega.current) / dt : 0;
       const alpha = Math.max(-MAX_ALPHA, Math.min(MAX_ALPHA, rawAlpha));

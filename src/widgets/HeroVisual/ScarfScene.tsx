@@ -8,7 +8,11 @@ import scarf from '@/shared/config/scarf-oksana.json';
 import { DisposeRenderer } from './DisposeRenderer';
 import { useSceneReady } from './useSceneReady';
 import { scarfPrintAt } from './print-cycle';
+import { createDragSpin, stepDragSpin } from './dragSpin';
 import type { DragState } from './useDragRotation';
+
+/** Власний оберт хустки, рад/с */
+const TURN_SPEED = 0.34;
 
 const vertexShader = /* glsl */ `
   uniform float uTime;
@@ -67,6 +71,7 @@ function Scarf({ onReady, dragRef, paused = false }: Props) {
   const material = useRef<ShaderMaterial>(null);
   const elapsed = useRef(0);
   const angle = useRef(0.28);
+  const spin = useRef(createDragSpin());
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
@@ -87,13 +92,10 @@ function Scarf({ onReady, dragRef, paused = false }: Props) {
     const drag = dragRef.current;
     if (!paused && !drag?.active) {
       elapsed.current += dt;
-      angle.current += dt * 0.34;
+      angle.current += dt * TURN_SPEED;
     }
-    if (drag) {
-      angle.current += drag.pendingAngle;
-      // Shared input channel: consume drag exactly once, as the other 3D scenes do.
-      drag.pendingAngle = 0;
-    }
+    // Після релізу хустка крутиться зі швидкістю руки й згасає у власний оберт, як кепка
+    angle.current += stepDragSpin(spin.current, drag, paused ? 0 : TURN_SPEED, paused ? 0 : dt);
     const time = elapsed.current;
     const print = scarfPrintAt(time, textures.length);
     surface.uniforms.uTime.value = time;
