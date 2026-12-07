@@ -49,6 +49,8 @@ interface ApiCollection {
 
 // Товари з випадковим кольором грудей: колір на 3D-моделі змінюється по колу
 const CHEST_CYCLE_SLUGS = new Set(radioTsybulia.products.map((p) => p.slug));
+// Кепка радіо: своя сцена з камерою й рухом сайту радіо (CapScene), а не футболкова
+const CAP_SLUG = 'kepka-radio-tsybulia';
 
 const printNoteFor = (slug: string) => {
   if (slug === scarf.slug) return scarf.printNote;
@@ -57,7 +59,7 @@ const printNoteFor = (slug: string) => {
 };
 
 const toDesign = (p: ApiCollectionProduct): Design => ({
-  presentation: p.slug === scarf.slug ? 'scarf' : undefined,
+  presentation: p.slug === scarf.slug ? 'scarf' : p.slug === CAP_SLUG ? 'cap' : undefined,
   printNote: printNoteFor(p.slug),
   chestCycle: CHEST_CYCLE_SLUGS.has(p.slug) ? radioTsybulia.chest : undefined,
   label: p.name,

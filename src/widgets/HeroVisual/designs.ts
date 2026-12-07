@@ -21,6 +21,9 @@ export interface Design {
   chestCycle?: ChestCycle;
   /** Line under the scene for random-print products («на анімації показані можливі…»). */
   printNote?: string;
-  /** Procedural cloth with animated prints; still a single purchasable product. */
-  presentation?: 'scarf';
+  /**
+   * Own scene instead of the tee one: `scarf` is procedural cloth with animated prints (ScarfScene); `cap` is the
+   * Radio Tsybulia cap with the radio site's camera and motion (CapScene, needs modelUrl).
+   */
+  presentation?: 'scarf' | 'cap';
 }

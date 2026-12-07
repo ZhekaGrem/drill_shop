@@ -17,6 +17,7 @@ import { SceneErrorBoundary } from './SceneErrorBoundary';
 // Окремий чанк: three і drei не потрапляють у бандл головної сторінки
 const TshirtScene = lazy(() => import('./TshirtScene'));
 const ScarfScene = lazy(() => import('./ScarfScene'));
+const CapScene = lazy(() => import('./CapScene'));
 
 /** Скільки дизайнів колекції ще префетчимо всі разом */
 const PREFETCH_ALL_UP_TO = 32;
@@ -146,6 +147,14 @@ export const HeroVisual = ({
               <Suspense fallback={null}>
                 {active.presentation === 'scarf' ? (
                   <ScarfScene onReady={handleSceneReady} dragRef={dragRef} paused={motion.paused} />
+                ) : active.presentation === 'cap' && active.modelUrl ? (
+                  <CapScene
+                    key={active.modelUrl}
+                    onReady={handleSceneReady}
+                    modelUrl={active.modelUrl}
+                    dragRef={dragRef}
+                    paused={motion.paused}
+                  />
                 ) : (
                   <TshirtScene
                     key={active.modelUrl ?? 'tshirt'}
