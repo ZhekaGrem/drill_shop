@@ -15,7 +15,7 @@ import {
   IconPlayerPauseFilled,
   IconPlayerPlayFilled,
 } from '@tabler/icons-react';
-import { radioLine, useTsybuliaRadio } from '@/features/radio';
+import { radioAnnouncement, radioLine, useTsybuliaRadio } from '@/features/radio';
 import { Marquee } from '@/shared/components/Marquee';
 import styles from './RadioBar.module.scss';
 
@@ -76,9 +76,15 @@ export function RadioBar() {
           <i />
           <i />
         </span>
-        <div className={styles.now} role="status">
-          <Marquee text={radioLine(radio)} />
+        {/* Видимий рядок пливе, лише поки радіо грає: «Пауза» зупиняє і його.
+            Читачеві екрана — окремий тихий регіон: трек і збої, без
+            «Вмикаємо…» на кожну буферизацію */}
+        <div className={styles.now} aria-hidden="true">
+          <Marquee text={radioLine(radio)} moving={radio.playing} />
         </div>
+        <span className="sr-only" role="status">
+          {radioAnnouncement(radio)}
+        </span>
       </div>
     </section>
   );

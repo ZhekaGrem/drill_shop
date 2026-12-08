@@ -2,7 +2,12 @@
 // (docs/superpowers/plans/2026-12-08-radio-bar.md).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { IDLE_CHANGE, radioLine } from '../src/features/radio/model/radio.ts';
+import {
+  IDLE_CHANGE,
+  createRadioStore,
+  radioAnnouncement,
+  radioLine,
+} from '../src/features/radio/model/radio.ts';
 import { createRadioLoader } from '../src/features/radio/model/loader.ts';
 import { marqueeTiming } from '../src/shared/components/Marquee/marqueeTiming.ts';
 
@@ -16,7 +21,132 @@ const SONG = 'Bomberman · Нечуті пісні · Hearing Paralysis — Hear
 
 test('нічого ще не грало — запрошення увімкнути', () => {
   assert.deepEqual(IDLE_CHANGE, { playing: false, state: 'paused', track: null });
-  assert.equal(radioLine(IDLE_CHANGE), 'Радіо Цибуля · натисни ▶, щоб слухати');
+  // Коротко, щоб на телефоні влазило і не їздило без потреби
+  assert.equal(radioLine(IDLE_CHANGE), 'Радіо Цибуля · натисни ▶');
+});
+
+test('читач екрана чує трек один раз, а не кожне підвантаження', () => {
+  const playing = radioAnnouncement({ playing: true, state: 'playing', track: TRACK });
+  assert.equal(playing, `Зараз грає: ${SONG}`);
+  // Буферизація посеред треку і пауза не міняють оголошення — отже, не озвучуються
+  assert.equal(radioAnnouncement({ playing: true, state: 'loading', track: TRACK }), playing);
+  assert.equal(radioAnnouncement({ playing: false, state: 'paused', track: TRACK }), playing);
+  assert.equal(radioAnnouncement(IDLE_CHANGE), '');
+  assert.equal(
+    radioAnnouncement({ playing: false, state: 'blocked', track: TRACK }),
+    'Браузер не дав звук — натисни ▶ ще раз'
+  );
+  assert.equal(
+    radioAnnouncement({ playing: false, state: 'error', track: null }),
+    'Не вдалося увімкнути радіо — спробуй ще раз'
+  );
+});
+
+// ── Натискання смуги ─────────────────────────────────────────────────────────
+// Підставні плеєр і завантажувач: що викликали і коли скрипт «приходить»
+const radioSpy = () => {
+  const calls = [];
+  return {
+    calls,
+    api: {
+      play: () => calls.push('play'),
+      toggle: () => calls.push('toggle'),
+      shuffle: () => calls.push('shuffle'),
+    },
+  };
+};
+const storeEnv = () => {
+  const env = { api: undefined, loads: 0, settle: null, emit: null };
+  env.getApi = () => env.api;
+  env.load = () => {
+    env.loads += 1;
+    return new Promise((resolve, reject) => {
+      env.settle = { resolve, reject };
+    });
+  };
+  env.listen = (fn) => {
+    env.emit = fn;
+  };
+  return env;
+};
+const flush = () => new Promise((resolve) => setImmediate(resolve));
+
+test('плеєр уже є — натискання йде в нього одразу', () => {
+  const env = storeEnv();
+  const spy = radioSpy();
+  env.api = spy.api;
+  const store = createRadioStore(env);
+  store.command('toggle');
+  store.command('shuffle');
+  assert.deepEqual(spy.calls, ['toggle', 'shuffle']);
+});
+
+test('стан смуги — те, що каже плеєр', () => {
+  const env = storeEnv();
+  const store = createRadioStore(env);
+  let notified = 0;
+  store.subscribe(() => (notified += 1));
+  const change = { playing: true, state: 'playing', track: TRACK };
+  env.emit(change);
+  assert.equal(store.getSnapshot(), change);
+  assert.equal(notified, 1);
+});
+
+test('▶ до приходу скрипта: «Вмикаємо…», а коли скрипт прийшов — play(), не toggle()', async () => {
+  const env = storeEnv();
+  const spy = radioSpy();
+  const store = createRadioStore(env);
+  store.command('toggle');
+  assert.deepEqual(store.getSnapshot(), { playing: true, state: 'loading', track: null });
+  env.api = spy.api;
+  env.settle.resolve(spy.api);
+  await flush();
+  assert.deepEqual(spy.calls, ['play']);
+});
+
+test('друге натискання, поки скрипт іде, скасовує перше — музика не вмикається', async () => {
+  const env = storeEnv();
+  const spy = radioSpy();
+  const store = createRadioStore(env);
+  store.command('toggle');
+  store.command('toggle');
+  assert.deepEqual(store.getSnapshot(), { playing: false, state: 'paused', track: null });
+  assert.equal(env.loads, 1);
+  env.settle.resolve(spy.api);
+  await flush();
+  assert.deepEqual(spy.calls, []);
+});
+
+test('«Зашафлити» до приходу скрипта — shuffle(), коли він прийде', async () => {
+  const env = storeEnv();
+  const spy = radioSpy();
+  const store = createRadioStore(env);
+  store.command('shuffle');
+  env.settle.resolve(spy.api);
+  await flush();
+  assert.deepEqual(spy.calls, ['shuffle']);
+});
+
+test('скрипт не прийшов — «Не вдалося», і наступне ▶ пробує знову', async () => {
+  const env = storeEnv();
+  const store = createRadioStore(env);
+  store.command('toggle');
+  env.settle.reject(new Error('offline'));
+  await flush();
+  assert.equal(store.getSnapshot().state, 'error');
+  store.command('toggle');
+  assert.equal(env.loads, 2);
+});
+
+test('після збою плеєра ▶ бере інший трек: той самий зламаний файл упав би знову', () => {
+  const env = storeEnv();
+  const spy = radioSpy();
+  env.api = spy.api;
+  const store = createRadioStore(env);
+  store.subscribe(() => undefined);
+  env.emit({ playing: false, state: 'error', track: TRACK });
+  store.command('toggle');
+  assert.deepEqual(spy.calls, ['shuffle']);
 });
 
 test('рядок каже, що з треком зараз', () => {

@@ -1,6 +1,7 @@
 // src/app/LayoutWrapper.tsx
 'use client';
 
+import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { Header } from '@/widgets/Header/Header';
 import { Footer } from '@/widgets/Footer/Footer';
@@ -10,6 +11,7 @@ import { useRandomGradientPhase } from '@/shared/hooks';
 import styles from './LayoutWrapper.module.scss';
 import { Windows98Taskbar } from '@/shared/components/Windows98/Windows98';
 import { RadioBar } from '@/widgets/RadioBar';
+import { pauseRadio } from '@/features/radio';
 
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -23,6 +25,12 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   // 2026-09-18-drill-moto-game-design, секція 3). Точний збіг, а не startsWith:
   // під /moto/* лежать статичні файли бандла, а не сторінки застосунку.
   const isBareRoute = pathname?.startsWith('/telegram') || pathname === '/moto';
+
+  // Там смуги Радіо Цибулі нема, тож і зупинити його було б нічим: музика
+  // грала б поверх гри, доки людина не знайде системні медіакнопки
+  useEffect(() => {
+    if (isBareRoute) pauseRadio();
+  }, [isBareRoute]);
 
   if (isBareRoute) {
     return <>{children}</>;

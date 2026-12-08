@@ -24,10 +24,11 @@ section + .hero {
     gap: var(--space-6);
     padding: var(--card-padding);
 
-    // Картка добирає екран до низу: липкий хедер 57px + верхній відступ.
-    // Вільну висоту забирає текстовий блок і віддає кнопкам (.heroActions)
-    min-height: 586px;
-    min-height: calc(100svh - 57px - var(--page-padding-y));
+    // Картка добирає екран до низу: липкий хедер 57px + верхній відступ, а знизу —
+    // смуга Радіо Цибулі (у Win98 ще й панель завдань), інакше вона накрила б
+    // кнопки. Вільну висоту забирає текстовий блок і віддає кнопкам (.heroActions)
+    min-height: 537px;
+    min-height: calc(100svh - 57px - var(--page-padding-y) - var(--radio-bar-space));
   }
 }
 

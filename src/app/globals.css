@@ -687,6 +687,11 @@ body[data-bottom-nav='always'] {
   padding-bottom: var(--radio-bar-space);
 }
 
+/* Фокус із клавіатури і переходи за якорем не ховають ціль під смугою */
+html {
+  scroll-padding-bottom: var(--radio-bar-space);
+}
+
 /* Капсула Cupertino висить на 8px над низом екрана: 8px відступу + 8px повітря */
 [data-design='cupertino'] {
   --radio-bar-space: calc(var(--radio-bar-height) + 2px + 16px + env(safe-area-inset-bottom, 0px));

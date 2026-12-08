@@ -8,24 +8,30 @@
   white-space: nowrap;
 }
 
-// Поки рядок їде, краї мʼяко гаснуть — текст випливає, а не обрізається ножем
+// Стоїть: що не влізло — трикрапкою
+.track {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Пливе: доріжка завширшки з рядок і копію, краї мʼяко гаснуть — текст
+// випливає, а не обрізається ножем
 .box[data-scrolling] {
   mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 16px), transparent);
-}
 
-.track {
-  display: flex;
-  gap: 48px;
-  width: max-content;
-}
+  .track {
+    display: flex;
+    gap: 48px;
+    width: max-content;
+    overflow: visible;
+    animation: marquee var(--marquee-duration, 10s) linear infinite;
+  }
 
-.box[data-scrolling] .track {
-  animation: marquee var(--marquee-duration, 10s) linear infinite;
-}
-
-// Навели курсор — рядок зупинився, щоб дочитати
-.box[data-scrolling]:hover .track {
-  animation-play-state: paused;
+  // Навели курсор — рядок зупинився, щоб дочитати. Зупинити зовсім можна
+  // самим компонентом: moving={false} (радіо — кнопкою «Пауза»)
+  &:hover .track {
+    animation-play-state: paused;
+  }
 }
 
 .text {
@@ -43,18 +49,17 @@
   }
 }
 
-// Без руху: рядок стоїть, а що не влізло — трикрапкою; копія ховається
+// Без руху: рядок стоїть із трикрапкою, копія ховається
 @media (prefers-reduced-motion: reduce) {
   .box[data-scrolling] {
     mask-image: none;
-  }
 
-  .box[data-scrolling] .track {
-    display: block;
-    width: auto;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    animation: none;
+    .track {
+      display: block;
+      width: auto;
+      overflow: hidden;
+      animation: none;
+    }
   }
 
   .text + .text {
