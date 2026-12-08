@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { IDLE_CHANGE, radioLine } from '../src/features/radio/model/radio.ts';
 import { createRadioLoader } from '../src/features/radio/model/loader.ts';
-import { marqueeTiming } from '../src/shared/components/Marquee/marquee.ts';
+import { marqueeTiming } from '../src/shared/components/Marquee/marqueeTiming.ts';
 
 const TRACK = {
   title: 'Bomberman',
@@ -27,8 +27,14 @@ test('рядок каже, що з треком зараз', () => {
 });
 
 test('браузер не дав звук або радіо не ввімкнулось — підказка, що робити', () => {
-  assert.equal(radioLine({ playing: false, state: 'blocked', track: TRACK }), 'Браузер не дав звук — натисни ▶ ще раз');
-  assert.equal(radioLine({ playing: false, state: 'error', track: null }), 'Не вдалося увімкнути радіо — спробуй ще раз');
+  assert.equal(
+    radioLine({ playing: false, state: 'blocked', track: TRACK }),
+    'Браузер не дав звук — натисни ▶ ще раз'
+  );
+  assert.equal(
+    radioLine({ playing: false, state: 'error', track: null }),
+    'Не вдалося увімкнути радіо — спробуй ще раз'
+  );
 });
 
 // Підставний «браузер»: inject запамʼятовує, хто чекає на скрипт

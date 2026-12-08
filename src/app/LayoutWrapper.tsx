@@ -9,6 +9,7 @@ import { ThemeClock } from '@/shared/components/ThemeClock/ThemeClock';
 import { useRandomGradientPhase } from '@/shared/hooks';
 import styles from './LayoutWrapper.module.scss';
 import { Windows98Taskbar } from '@/shared/components/Windows98/Windows98';
+import { RadioBar } from '@/widgets/RadioBar';
 
 export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -57,6 +58,10 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
           <Footer />
         </div>
         <Windows98Taskbar />
+        {/* Радіо Цибуля (рішення власника 2026-12-08): тонка смуга внизу
+            кожної сторінки. Тут, а не в сторінках, — щоб музика не уривалась
+            при переходах */}
+        <RadioBar />
         {/* Нижня панель навігації видалена (рішення власника): каталог і меню
             переїхали в кнопки-іконки хедера */}
       </div>

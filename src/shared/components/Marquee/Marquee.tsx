@@ -11,7 +11,7 @@
 'use client';
 import React, { useEffect, useRef, useState } from 'react';
 import styles from './Marquee.module.scss';
-import { marqueeTiming, type MarqueeTiming } from './marquee';
+import { marqueeTiming, type MarqueeTiming } from './marqueeTiming';
 
 export interface MarqueeProps {
   text: string;
@@ -44,7 +44,10 @@ export const Marquee: React.FC<MarqueeProps> = ({ text, className = '' }) => {
   }, [text]);
 
   const motion = timing
-    ? ({ '--marquee-shift': `-${timing.shift}px`, '--marquee-duration': `${timing.seconds}s` } as React.CSSProperties)
+    ? ({
+        '--marquee-shift': `-${timing.shift}px`,
+        '--marquee-duration': `${timing.seconds}s`,
+      } as React.CSSProperties)
     : undefined;
 
   return (

@@ -210,8 +210,8 @@
 }
 
 // ============ Мобільна липка панель ============
-// Сума й головна дія завжди на виду. Стоїть над нижньою навігацією —
-// звідси відступ на її висоту й на safe-area айфона.
+// Сума й головна дія завжди на виду. Стоїть над смугою Радіо Цибулі (а в Win98 —
+// ще й над панеллю завдань): --radio-bar-space уже враховує і їх, і safe-area айфона.
 .stickyBar {
   display: none;
 }
@@ -221,7 +221,7 @@
     position: fixed;
     left: 0;
     right: 0;
-    bottom: env(safe-area-inset-bottom, 0px);
+    bottom: var(--radio-bar-space);
     z-index: 90;
     display: flex;
     align-items: center;
@@ -311,10 +311,4 @@
   gap: var(--space-3);
   justify-content: center;
   margin-top: var(--space-2);
-}
-
-@media (max-width: 968px) {
-  :global([data-design='win98']) .stickyBar {
-    bottom: calc(var(--win-taskbar-height) + env(safe-area-inset-bottom, 0px));
-  }
 }

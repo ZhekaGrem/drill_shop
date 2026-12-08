@@ -1,4 +1,4 @@
-// src/shared/components/Marquee/marquee.ts
+// src/shared/components/Marquee/marqueeTiming.ts
 //
 // Скільки і як довго їде бігучий рядок. Чиста функція — її ганяють тести
 // (tests/radio.test.mjs), тому без `@/`-імпортів.

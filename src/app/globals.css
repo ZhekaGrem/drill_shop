@@ -512,6 +512,15 @@ p {
      нижній падінг сторінки (нижче в цьому файлі) і липка панель дії на сторінці
      товару — вона має стояти РІВНО над таб-баром, а не під ним. */
   --bottom-nav-height: 68px;
+  /* Тонка смуга Радіо Цибулі (widgets/RadioBar) лежить fixed унизу кожної
+     сторінки. --radio-bar-height — її висота без рамки й safe-area;
+     --radio-bar-space — скільки вона займає від низу екрана разом із ними
+     (2px — найтовща верхня рамка серед скінів: Перегруз, Стрітвір).
+     На space спираються нижній падінг сторінки (нижче в цьому файлі) і липка
+     панель кошика. Cupertino (капсула з відступом) і Win98 (смуга над панеллю
+     завдань) перевизначають space. */
+  --radio-bar-height: 48px;
+  --radio-bar-space: calc(var(--radio-bar-height) + 2px + env(safe-area-inset-bottom, 0px));
   /* Висота липкого хедера від 1024px (68px хедер + 1px border-bottom .wrapper,
      заміряно 2026-08-17). Токеном, бо на неї спираються двоє: сам хедер
      (header.module.scss, min-height — щоб число не розʼїхалось із заміром) і
@@ -669,6 +678,18 @@ body[data-bottom-nav='always'] {
   body[data-bottom-nav='mobile'] {
     padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
   }
+}
+
+/* Смуга радіо теж fixed і теж накрила б футер — звільняємо кінець сторінки на
+   її висоту. Win98 перевизначає це правило в windows98.css (там ще й панель
+   завдань). */
+[data-store-desktop] {
+  padding-bottom: var(--radio-bar-space);
+}
+
+/* Капсула Cupertino висить на 8px над низом екрана: 8px відступу + 8px повітря */
+[data-design='cupertino'] {
+  --radio-bar-space: calc(var(--radio-bar-height) + 2px + 16px + env(safe-area-inset-bottom, 0px));
 }
 
 /* === ТИПОГРАФІКА === */
@@ -1159,18 +1180,21 @@ svg.tabler-icon {
    вся шапка, і користувач втрачає єдину нерухому точку опори — у Дії
    навігація завжди лишається на місці. */
 ::view-transition-group(site-header),
-::view-transition-group(site-footer) {
+::view-transition-group(site-footer),
+::view-transition-group(site-radio) {
   animation: none;
   z-index: 100;
 }
 
 ::view-transition-old(site-header),
-::view-transition-old(site-footer) {
+::view-transition-old(site-footer),
+::view-transition-old(site-radio) {
   display: none;
 }
 
 ::view-transition-new(site-header),
-::view-transition-new(site-footer) {
+::view-transition-new(site-footer),
+::view-transition-new(site-radio) {
   animation: none;
 }
 

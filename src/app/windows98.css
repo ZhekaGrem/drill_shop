@@ -6,6 +6,10 @@
 
 html[data-design='win98'] {
   --win-taskbar-height: 58px;
+  /* Смуга Радіо Цибулі стоїть над панеллю завдань (widgets/RadioBar) */
+  --radio-bar-space: calc(
+    var(--win-taskbar-height) + var(--radio-bar-height) + env(safe-area-inset-bottom, 0px)
+  );
   --win-desktop: #008080;
   --win-face: #c0c0c0;
   --win-paper: #fff;
@@ -155,7 +159,7 @@ html[data-design='win98'] body {
 }
 
 html[data-design='win98'] [data-store-desktop] {
-  padding-bottom: calc(var(--win-taskbar-height) + 8px + env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--radio-bar-space) + 8px);
 }
 
 html[data-design='win98'] body :is(button, a, input, select, textarea):focus-visible {
