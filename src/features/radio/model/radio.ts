@@ -11,9 +11,10 @@ export const IDLE_CHANGE: TsybuliaChange = { playing: false, state: 'paused', tr
 /** Рядок «Зараз грає» для смуги: стан + назва й джерело треку одним рядком */
 export const radioLine = ({ state, track }: TsybuliaChange): string => {
   // Ці два стани кажуть, що робити, — назва треку тут лише заважала б
-  if (state === 'blocked') return 'Браузер не дав звук — натисни ▶ ще раз';
+  if (state === 'blocked') return 'Браузер не дав звук — спробуй ще раз';
   if (state === 'error') return 'Не вдалося увімкнути радіо — спробуй ще раз';
-  if (!track) return state === 'loading' ? 'Вмикаємо радіо…' : 'Радіо Цибуля · натисни ▶';
+  // Без «натисни ▶»: кнопка й так поруч
+  if (!track) return state === 'loading' ? 'Вмикаємо радіо…' : 'Радіо Цибуля';
   const song = `${track.title} · ${track.source}`;
   if (state === 'loading') return `Вмикаємо: ${song}`;
   if (state === 'paused') return `На паузі: ${song}`;

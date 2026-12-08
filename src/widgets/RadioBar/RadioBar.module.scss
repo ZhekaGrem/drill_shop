@@ -47,12 +47,6 @@
   padding-inline: var(--space-3);
 }
 
-.logo {
-  flex-shrink: 0;
-  width: 20px;
-  height: 23px;
-}
-
 .play,
 .shuffle {
   position: relative;
@@ -109,55 +103,6 @@
   }
 }
 
-// Еквалайзер: три смужки танцюють, поки грає; на паузі — лежать
-.eq {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 14px;
-  color: var(--accent);
-
-  i {
-    width: 3px;
-    height: 4px;
-    border-radius: 1px;
-    background: currentColor;
-    opacity: 0.45;
-  }
-}
-
-.bar[data-playing] .eq i {
-  height: 14px;
-  opacity: 1;
-  transform-origin: bottom;
-  animation: radio-eq 0.9s ease-in-out infinite alternate;
-
-  &:nth-child(2) {
-    animation-duration: 0.7s;
-    animation-delay: -0.3s;
-  }
-
-  &:nth-child(3) {
-    animation-duration: 1.1s;
-    animation-delay: -0.6s;
-  }
-}
-
-@keyframes radio-eq {
-  from {
-    transform: scaleY(0.25);
-  }
-
-  to {
-    transform: scaleY(1);
-  }
-}
-
-.sticker {
-  display: none;
-}
-
 .now {
   flex: 1;
   min-width: 0;
@@ -184,10 +129,6 @@
     box-shadow: inset 0 0 0 1px var(--border-strong);
   }
 
-  .eq i {
-    border-radius: 0;
-  }
-
   .now {
     font-size: var(--text-xs);
     letter-spacing: 0.06em;
@@ -195,7 +136,7 @@
   }
 }
 
-// ── Аналоговий перегруз: тепла база, мідь, стрілочний VU ──────────────────
+// ── Аналоговий перегруз: тепла база, мідь ─────────────────────────────────
 :global(html[data-design='overdrive']) {
   .bar {
     border-top: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
@@ -216,22 +157,13 @@
     border-radius: 10px;
     color: var(--accent);
   }
-
-  .eq {
-    gap: 1px;
-
-    i {
-      width: 2px;
-      border-radius: 0;
-    }
-  }
 }
 
 // ── Сценічне світло: софіт із-за кнопки, фіолет-ціан ──────────────────────
 :global(html[data-design='spotlight']) {
   .bar {
     background: radial-gradient(
-      140% 260% at 0% 100%,
+      140% 260% at 100% 100%,
       color-mix(in srgb, var(--accent) 16%, var(--surface-card)) 0%,
       var(--surface-card) 40%
     );
@@ -249,10 +181,6 @@
 
   .bar[data-playing] .play {
     box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 60%, transparent);
-  }
-
-  .eq i {
-    background: var(--gradient-underline);
   }
 }
 
@@ -303,31 +231,13 @@
     box-shadow: var(--win-pressed);
   }
 
-  .eq,
-  .now {
-    height: 32px;
-    background: #000;
-    box-shadow: var(--win-sunken);
-  }
-
-  .eq {
-    align-items: center;
-    padding: 0 6px;
-    color: #00e000;
-
-    i {
-      border-radius: 0;
-    }
-  }
-
-  .bar[data-playing] .eq i {
-    height: 16px;
-  }
-
   .now {
     display: flex;
     align-items: center;
+    height: 32px;
     padding-inline: 8px;
+    background: #000;
+    box-shadow: var(--win-sunken);
     color: #00e000;
     font-family: 'Courier New', courier, monospace;
     font-size: 13px;
@@ -372,7 +282,7 @@
   }
 }
 
-// ── Стрітвір: чорне, кислота, капс і наліпка ──────────────────────────────
+// ── Стрітвір: чорне, кислота, капс ────────────────────────────────────────
 :global(html[data-design='streetwear']) {
   .bar {
     background: var(--background);
@@ -397,30 +307,6 @@
   .shuffle {
     border-radius: 4px;
     box-shadow: inset 0 0 0 2px currentColor;
-  }
-
-  .eq {
-    color: var(--acid);
-  }
-
-  .sticker {
-    display: inline-block;
-    flex-shrink: 0;
-    padding: 2px 6px;
-    border-radius: 2px;
-    box-shadow: inset 0 0 0 1px currentColor;
-    color: var(--text-secondary);
-    font-size: 10px;
-    font-weight: var(--fw-bold);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transform: rotate(-6deg);
-  }
-
-  .bar[data-playing] .sticker {
-    background: var(--accent-red-big);
-    box-shadow: none;
-    color: #fff;
   }
 
   .now {
@@ -468,7 +354,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bar[data-playing] .eq i,
   .spin {
     animation: none;
   }

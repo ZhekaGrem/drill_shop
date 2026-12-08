@@ -19,10 +19,10 @@ const TRACK = {
 };
 const SONG = 'Bomberman · Нечуті пісні · Hearing Paralysis — Hearing Paralysis';
 
-test('нічого ще не грало — запрошення увімкнути', () => {
+test('нічого ще не грало — лише назва радіо', () => {
   assert.deepEqual(IDLE_CHANGE, { playing: false, state: 'paused', track: null });
-  // Коротко, щоб на телефоні влазило і не їздило без потреби
-  assert.equal(radioLine(IDLE_CHANGE), 'Радіо Цибуля · натисни ▶');
+  // Без «натисни ▶»: кнопка й так поруч, смуга лаконічна (рішення власника)
+  assert.equal(radioLine(IDLE_CHANGE), 'Радіо Цибуля');
 });
 
 test('читач екрана чує трек один раз, а не кожне підвантаження', () => {
@@ -34,7 +34,7 @@ test('читач екрана чує трек один раз, а не кожн�
   assert.equal(radioAnnouncement(IDLE_CHANGE), '');
   assert.equal(
     radioAnnouncement({ playing: false, state: 'blocked', track: TRACK }),
-    'Браузер не дав звук — натисни ▶ ще раз'
+    'Браузер не дав звук — спробуй ще раз'
   );
   assert.equal(
     radioAnnouncement({ playing: false, state: 'error', track: null }),
@@ -159,7 +159,7 @@ test('рядок каже, що з треком зараз', () => {
 test('браузер не дав звук або радіо не ввімкнулось — підказка, що робити', () => {
   assert.equal(
     radioLine({ playing: false, state: 'blocked', track: TRACK }),
-    'Браузер не дав звук — натисни ▶ ще раз'
+    'Браузер не дав звук — спробуй ще раз'
   );
   assert.equal(
     radioLine({ playing: false, state: 'error', track: null }),
