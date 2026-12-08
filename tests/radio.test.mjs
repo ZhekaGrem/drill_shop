@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { IDLE_CHANGE, radioLine } from '../src/features/radio/model/radio.ts';
 import { createRadioLoader } from '../src/features/radio/model/loader.ts';
+import { marqueeTiming } from '../src/shared/components/Marquee/marquee.ts';
 
 const TRACK = {
   title: 'Bomberman',
@@ -81,4 +82,16 @@ test('скрипт завантажився, а API нема — теж поми
   const first = load();
   env.pending[0](true);
   await assert.rejects(first);
+});
+
+// ── Бігучий рядок ─────────────────────────────────────────────────────────────
+test('рядок, що влазить, стоїть на місці', () => {
+  assert.equal(marqueeTiming(200, 240), null);
+  assert.equal(marqueeTiming(240, 240), null);
+});
+
+test('рядок, що не влазить, їде на свою довжину плюс проміжок', () => {
+  assert.notEqual(marqueeTiming(241, 240), null);
+  // 352 + 48 проміжку = 400px; 40px/с, з них 12% циклу рядок стоїть на старті
+  assert.deepEqual(marqueeTiming(352, 240), { shift: 400, seconds: 11.36 });
 });

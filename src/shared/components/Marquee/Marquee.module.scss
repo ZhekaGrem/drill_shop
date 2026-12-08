@@ -1,0 +1,63 @@
+// Бігучий рядок (Marquee.tsx). Числа руху — у marquee.ts: проміжок 48px
+// і 12% стоянки на старті мусять збігатися з тамтешніми константами.
+
+.box {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+// Поки рядок їде, краї мʼяко гаснуть — текст випливає, а не обрізається ножем
+.box[data-scrolling] {
+  mask-image: linear-gradient(90deg, transparent, #000 10px, #000 calc(100% - 16px), transparent);
+}
+
+.track {
+  display: flex;
+  gap: 48px;
+  width: max-content;
+}
+
+.box[data-scrolling] .track {
+  animation: marquee var(--marquee-duration, 10s) linear infinite;
+}
+
+// Навели курсор — рядок зупинився, щоб дочитати
+.box[data-scrolling]:hover .track {
+  animation-play-state: paused;
+}
+
+.text {
+  flex-shrink: 0;
+}
+
+@keyframes marquee {
+  0%,
+  12% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(var(--marquee-shift, 0px), 0, 0);
+  }
+}
+
+// Без руху: рядок стоїть, а що не влізло — трикрапкою; копія ховається
+@media (prefers-reduced-motion: reduce) {
+  .box[data-scrolling] {
+    mask-image: none;
+  }
+
+  .box[data-scrolling] .track {
+    display: block;
+    width: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    animation: none;
+  }
+
+  .text + .text {
+    display: none;
+  }
+}
