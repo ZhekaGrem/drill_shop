@@ -29,6 +29,7 @@ const AlbumCard = ({ album, index }: { album: EDropAlbum; index: number }) => {
               <li key={link.platform}>
                 <a
                   className={styles.tile}
+                  data-platform={link.platform}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"

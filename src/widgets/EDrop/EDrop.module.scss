@@ -64,41 +64,54 @@
 }
 
 .body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
   gap: var(--space-2);
   min-width: 0;
 }
 
+// Кнопки площадок одним рядом від краю до краю блоку, усі однакової ширини (рішення власника)
 .links {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: var(--space-2);
 }
 
-// Квадратна плитка з логотипом площадки (рішення власника): 64px — більше за тап-зону 44px
+// Прямокутна кнопка з фірмовим тлом площадки і гліфом по центру; 56px — більше за тап-зону 44px
 .tile {
-  display: block;
-  width: 64px;
-  height: 64px;
-  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  border-radius: var(--border-radius-sm);
   line-height: 0;
   -webkit-tap-highlight-color: transparent;
   transition:
     filter 0.15s ease,
     transform 0.1s ease;
 
+  // Фірмові кольори площадок, не токени інтерфейсу
+  &[data-platform='spotify'] {
+    background: #191414;
+  }
+
+  &[data-platform='youtubeMusic'] {
+    background: #0f0f0f;
+  }
+
+  &[data-platform='appleMusic'] {
+    background: linear-gradient(180deg, #fb5c74 0%, #fa233b 100%);
+  }
+
   &:hover {
-    filter: brightness(1.08);
+    filter: brightness(1.12);
   }
 
   &:active {
-    transform: scale(0.96);
+    transform: scale(0.98);
   }
 
   &:focus-visible {
@@ -117,7 +130,8 @@
 // ── Скіни: логотипи площадок лишаються фірмовими, міняються лише картки й шрифт ──
 :global(html[data-design='monolith']) {
   .album,
-  .cover {
+  .cover,
+  .tile {
     border-radius: 2px;
   }
 
@@ -154,8 +168,8 @@
 
 .winBody {
   display: grid;
-  justify-items: center;
   gap: 4px;
+  width: 100%;
   min-width: 0;
   font-family: tahoma, verdana, arial, sans-serif;
   font-size: 13px;
@@ -167,17 +181,19 @@
   text-align: center;
 }
 
+// Кнопки площадок одним рядом на всю ширину, як панель кнопок у діалозі Win98
 .winButtons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: 6px;
 }
 
-// Плитка логотипа в опуклій рамці Win98
 .winTile {
-  display: inline-block;
-  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
   background: var(--win-face);
   box-shadow: var(--win-raised);
   line-height: 0;

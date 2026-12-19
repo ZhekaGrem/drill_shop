@@ -36,7 +36,7 @@ export const AlbumListWin98 = () => (
                       rel="noopener noreferrer"
                       title={link.label}
                       aria-label={`${link.label}: «${album.title}»`}>
-                      <PlatformLogo platform={link.platform} size={40} />
+                      <PlatformLogo platform={link.platform} size={28} />
                     </a>
                   ))
                 ) : (
