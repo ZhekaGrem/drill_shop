@@ -5,11 +5,19 @@
 import Image from 'next/image';
 import { Win98Window } from '@/shared/components/Windows98/Win98Window';
 import { EDROP, albumLinks, formatReleaseDate } from '@/shared/config/edrop';
+import { Countdown } from './Countdown';
 import { PlatformLogo } from './PlatformLogo';
 import styles from './EDrop.module.scss';
 
 export const AlbumListWin98 = () => (
-  <Win98Window as="h1" title={EDROP.artist} status={`Реліз ${formatReleaseDate(EDROP.releaseDate)}`}>
+  <Win98Window
+    as="h1"
+    title={EDROP.artist}
+    status={
+      <>
+        Реліз {formatReleaseDate(EDROP.releaseDate)} · <Countdown />
+      </>
+    }>
     <ol className={styles.winList}>
       {EDROP.albums.map((album) => {
         const links = albumLinks(album);
@@ -17,7 +25,6 @@ export const AlbumListWin98 = () => (
           <li key={album.key} className={styles.winRow}>
             <Image src={album.cover} alt="" width={96} height={96} />
             <div className={styles.winBody}>
-              <span className={styles.winMeta}>{EDROP.artist}</span>
               <strong>{album.title}</strong>
               <div className={styles.winButtons}>
                 {links.length > 0 ? (

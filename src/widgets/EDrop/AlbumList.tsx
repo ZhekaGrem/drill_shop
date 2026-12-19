@@ -1,5 +1,5 @@
 // src/widgets/EDrop/AlbumList.tsx
-// Три альбоми релізу: обкладинка, артистка, назва, плитки площадок. Контент — з shared/config/edrop.ts.
+// Три альбоми релізу: обкладинка, назва, плитки площадок. Ім'я артистки — лише в шапці. Контент — з shared/config/edrop.ts.
 'use client';
 
 import Image from 'next/image';
@@ -22,7 +22,6 @@ const AlbumCard = ({ album, index }: { album: EDropAlbum; index: number }) => {
         priority={index === 0}
       />
       <div className={styles.body}>
-        <p className={styles.kicker}>{EDROP.artist}</p>
         <h2 className={styles.title}>{album.title}</h2>
         {links.length > 0 ? (
           <ul className={styles.links} aria-label={`Слухати «${album.title}»`}>

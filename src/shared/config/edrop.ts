@@ -42,6 +42,8 @@ export const EDROP: {
   description: string;
   /** ISO-дата релізу: до неї там, де посилань ще немає, сторінка каже, коли вони з'являться */
   releaseDate: string;
+  /** Мить релізу — північ за Києвом; від неї рахує таймер у шапці */
+  releaseAt: string;
   /** false — сторінка живе лише за прямим посиланням (noindex); true — індексується */
   published: boolean;
   albums: EDropAlbum[];
@@ -52,6 +54,7 @@ export const EDROP: {
   description:
     'Трилогія «Дріл» Ніжної Оксани: I, II і III на YouTube Music, Spotify та Apple Music, мерч на ye-dril.com.',
   releaseDate: '2027-01-01',
+  releaseAt: '2027-01-01T00:00:00+02:00',
   published: false,
   albums: [
     { key: 'vol-1', title: 'Дріл I', cover: '/edrop/album-1.webp', links: { ...SEARCH_LINKS } },
@@ -80,6 +83,32 @@ export function pickRandom<T>(items: readonly T[], count: number, random: () => 
     picked.push(pool.splice(index, 1)[0]);
   }
   return picked;
+}
+
+export interface Countdown {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+}
+
+/** Скільки лишилось до target; null — реліз уже настав */
+export function countdownTo(target: Date, now: Date): Countdown | null {
+  const left = Math.floor((target.getTime() - now.getTime()) / 1000);
+  if (left <= 0) return null;
+  return {
+    days: Math.floor(left / 86400),
+    hours: Math.floor((left % 86400) / 3600),
+    minutes: Math.floor((left % 3600) / 60),
+    seconds: left % 60,
+  };
+}
+
+/** «12 дн · 03:14:05»; в останню добу — лише годинник */
+export function formatCountdown(left: Countdown): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const clock = `${pad(left.hours)}:${pad(left.minutes)}:${pad(left.seconds)}`;
+  return left.days > 0 ? `${left.days} дн · ${clock}` : clock;
 }
 
 /** «1 січня 2027 р.» для підписів на сторінці */
