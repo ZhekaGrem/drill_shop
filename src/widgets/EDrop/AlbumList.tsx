@@ -7,21 +7,25 @@ import Image from 'next/image';
 import { EDROP, albumLinks, formatReleaseDate } from '@/shared/config/edrop';
 import type { EDropAlbum } from '@/shared/config/edrop';
 import { PlatformLogo } from './PlatformLogo';
+import { SnippetButton } from './SnippetButton';
 import styles from './EDrop.module.scss';
 
 const AlbumCard = ({ album, index }: { album: EDropAlbum; index: number }) => {
   const links = albumLinks(album);
   return (
     <li className={styles.album}>
-      <Image
-        className={styles.cover}
-        src={album.cover}
-        alt={`Обкладинка альбому «${album.title}»`}
-        width={600}
-        height={600}
-        sizes="(min-width: 768px) 33vw, 100vw"
-        priority={index === 0}
-      />
+      <div className={styles.coverWrap}>
+        <Image
+          className={styles.cover}
+          src={album.cover}
+          alt={`Обкладинка альбому «${album.title}»`}
+          width={600}
+          height={600}
+          sizes="(min-width: 768px) 33vw, 100vw"
+          priority={index === 0}
+        />
+        <SnippetButton src={album.snippet} title={album.title} className={styles.play} />
+      </div>
       <div className={styles.body}>
         {links.length > 0 ? (
           <ul className={styles.links} aria-label={`Слухати «${album.title}»`}>

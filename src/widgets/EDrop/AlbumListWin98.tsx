@@ -7,6 +7,7 @@ import { Win98Window } from '@/shared/components/Windows98/Win98Window';
 import { EDROP, albumLinks, formatReleaseDate } from '@/shared/config/edrop';
 import { Countdown } from './Countdown';
 import { PlatformLogo } from './PlatformLogo';
+import { SnippetButton } from './SnippetButton';
 import styles from './EDrop.module.scss';
 
 export const AlbumListWin98 = () => (
@@ -23,7 +24,10 @@ export const AlbumListWin98 = () => (
         const links = albumLinks(album);
         return (
           <li key={album.key} className={styles.winRow}>
-            <Image src={album.cover} alt={`Обкладинка альбому «${album.title}»`} width={160} height={160} />
+            <div className={styles.coverWrap}>
+              <Image src={album.cover} alt={`Обкладинка альбому «${album.title}»`} width={160} height={160} />
+              <SnippetButton src={album.snippet} title={album.title} className={styles.winPlay} />
+            </div>
             <div className={styles.winBody}>
               <div className={styles.winButtons}>
                 {links.length > 0 ? (

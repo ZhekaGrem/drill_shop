@@ -19,6 +19,8 @@ interface HeroCarouselProps {
   focusKey?: string;
   /** «Про бренд» у першої картки (на сторінці автора — ні) */
   showAbout?: boolean;
+  /** Рівень заголовка першої картки: h2, коли над каруселлю вже є h1 (герой релізу) */
+  headingStart?: 'h1' | 'h2';
 }
 
 export const HeroCarousel = ({
@@ -28,6 +30,7 @@ export const HeroCarousel = ({
   share,
   focusKey,
   showAbout = true,
+  headingStart = 'h1',
 }: HeroCarouselProps) => {
   const trackRef = useRef<HTMLUListElement>(null);
   const [centered, setCentered] = useState(
@@ -60,7 +63,7 @@ export const HeroCarousel = ({
           <li key={col.key} className={styles.carouselCard} aria-hidden={i !== centered}>
             <HeroBlock
               col={col}
-              titleTag={i === 0 ? 'h1' : 'h2'}
+              titleTag={i === 0 ? headingStart : 'h2'}
               active={activeOf(col)}
               onPick={pick(col.key)}
               onShare={() => share(col.key)}

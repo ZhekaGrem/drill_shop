@@ -15,6 +15,8 @@ import { Section } from '@/shared/components/Section/Section';
 import { ListGroup, ListRow } from '@/shared/components/ListGroup/ListGroup';
 import { ServicesGroup } from '@/shared/components/ServicesGroup/ServicesGroup';
 import { HomeHeroes } from '@/widgets/HomeHeroes/HomeHeroes';
+import { ReleaseHero } from '@/widgets/HomeHeroes/ReleaseHero';
+import { EDROP } from '@/shared/config/edrop';
 import { useCollections } from '@/widgets/ProductV2/useCollections';
 import { isHiddenCollection } from '@/shared/config/hidden-collections';
 import { orderForHome } from '@/shared/config/home-collections';
@@ -92,7 +94,9 @@ const Home = () => {
     <Page>
       <CategoriesInitializer />
 
-      <HomeHeroes collections={visibleCollections} />
+      {/* Реліз «Дріл I–III» стоїть над колекціями й забирає h1; вимикається прапорцем у config/edrop.ts */}
+      {EDROP.showOnHome && <ReleaseHero />}
+      <HomeHeroes collections={visibleCollections} headingStart={EDROP.showOnHome ? 'h2' : 'h1'} />
 
       {win98 ? (
         <Win98Window title="Доставка · оплата · повернення" className={win98Window.trustWindow}>

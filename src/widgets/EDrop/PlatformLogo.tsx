@@ -15,9 +15,9 @@ export const PlatformLogo = ({ platform, size = 36 }: PlatformLogoProps) => {
     return (
       <svg {...common}>
         <circle cx="32" cy="32" r="30" fill="#1DB954" />
-        <path d="M16 26.5c10.8-3.6 23.6-2.8 32.8 2.9" fill="none" stroke="#191414" strokeWidth="4.6" strokeLinecap="round" />
-        <path d="M18 34.8c8.8-2.8 19.2-2 27 2.6" fill="none" stroke="#191414" strokeWidth="3.8" strokeLinecap="round" />
-        <path d="M20 42.6c7-2.1 15-1.5 21.2 2.2" fill="none" stroke="#191414" strokeWidth="3" strokeLinecap="round" />
+        <path d="M16 26.5c10.8-3.6 23.6-2.8 32.8 2.9" fill="none" stroke="#000" strokeWidth="4.6" strokeLinecap="round" />
+        <path d="M18 34.8c8.8-2.8 19.2-2 27 2.6" fill="none" stroke="#000" strokeWidth="3.8" strokeLinecap="round" />
+        <path d="M20 42.6c7-2.1 15-1.5 21.2 2.2" fill="none" stroke="#000" strokeWidth="3" strokeLinecap="round" />
       </svg>
     );
   }

@@ -26,9 +26,17 @@ interface HomeHeroesProps {
   showAbout?: boolean;
   /** Текст скелетона, поки колекції вантажаться */
   intro?: { title: string; description: string };
+  /** Рівень заголовка першого героя: h2, коли над стеком уже стоїть інший h1 (герой релізу) */
+  headingStart?: 'h1' | 'h2';
 }
 
-export const HomeHeroes = ({ collections, showAbout = true, intro = content.home.hero }: HomeHeroesProps) => {
+export const HomeHeroes = ({
+  collections,
+  showAbout = true,
+  intro = content.home.hero,
+  headingStart = 'h1',
+}: HomeHeroesProps) => {
+  const HeadingStart = headingStart;
   const design = useDesign();
   const [selected, setSelected] = useState<Record<string, string>>({});
 
@@ -64,7 +72,7 @@ export const HomeHeroes = ({ collections, showAbout = true, intro = content.home
     return (
       <section className={styles.hero}>
         <div className={styles.heroText}>
-          <h1 className={styles.heroTitle}>{intro.title}</h1>
+          <HeadingStart className={styles.heroTitle}>{intro.title}</HeadingStart>
           <p className={styles.heroSubtitle}>{intro.description}</p>
           <div className={styles.heroActions}>
             <Button size="lg" variant="primary" disabled>
@@ -89,7 +97,7 @@ export const HomeHeroes = ({ collections, showAbout = true, intro = content.home
     await navigator.clipboard.writeText(url.href);
   };
 
-  const mechanics = { collections, activeOf, pick, showAbout, share, focusKey };
+  const mechanics = { collections, activeOf, pick, showAbout, share, focusKey, headingStart };
   if (design === 'cupertino') return <HeroCarousel key={focusKey} {...mechanics} />;
   if (design === 'streetwear') return <HeroTiles key={focusKey} {...mechanics} />;
   if (design === 'tactile') return <HeroTabs key={focusKey} {...mechanics} />;
@@ -103,7 +111,7 @@ export const HomeHeroes = ({ collections, showAbout = true, intro = content.home
         <Block
           key={col.key}
           col={col}
-          titleTag={i === 0 ? 'h1' : 'h2'}
+          titleTag={i === 0 ? headingStart : 'h2'}
           active={activeOf(col)}
           onPick={pick(col.key)}
           onShare={() => share(col.key)}

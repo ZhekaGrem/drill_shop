@@ -11,13 +11,22 @@ import {
   pickRandom,
 } from '../src/shared/config/edrop.ts';
 
-test('the drop has three albums with unique keys and covers under /yedrop/', () => {
+test('the drop has three albums with unique keys, covers under /yedrop/ and the TuneCore track lists', () => {
   assert.equal(EDROP.albums.length, 3);
   assert.equal(new Set(EDROP.albums.map((album) => album.key)).size, 3);
   for (const album of EDROP.albums) {
     assert.match(album.cover, /^\/yedrop\//);
+    assert.match(album.snippet, /^\/yedrop\/.*\.mp3$/);
     assert.ok(album.title.length > 0);
+    assert.equal(new Set(album.tracks).size, album.tracks.length, `${album.title}: duplicate track names`);
   }
+  assert.deepEqual(
+    EDROP.albums.map((album) => album.tracks.length),
+    [56, 46, 35]
+  );
+  assert.equal(EDROP.albums[0].tracks[0], 'Вхід');
+  assert.equal(EDROP.albums[1].tracks[31], 'Ніжно');
+  assert.equal(EDROP.albums[2].tracks[34], 'Лайв на радіо');
   assert.deepEqual(
     PLATFORMS.map((platform) => platform.id),
     ['youtubeMusic', 'spotify', 'appleMusic']

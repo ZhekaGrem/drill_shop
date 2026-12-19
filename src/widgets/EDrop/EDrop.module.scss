@@ -55,12 +55,53 @@
   box-shadow: var(--shadow-card);
 }
 
+.coverWrap {
+  position: relative;
+  line-height: 0;
+}
+
 .cover {
   width: 100%;
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: var(--border-radius-md);
+}
+
+// Play поверх обкладинки: кругла напівпрозора кнопка по центру, 64px
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 65%);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transform: translate(-50%, -50%);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+
+  &:hover {
+    background: rgb(0 0 0 / 80%);
+  }
+
+  &:active {
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
 }
 
 .body {
@@ -93,13 +134,11 @@
     filter 0.15s ease,
     transform 0.1s ease;
 
-  // Фірмові кольори площадок, не токени інтерфейсу
-  &[data-platform='spotify'] {
-    background: #191414;
-  }
-
+  // Spotify і YouTube Music — на тому самому чорному, що й тло обкладинок (виміряно: ≈ #030201), щоб блок
+  // був в одній гамі; Apple Music лишається на своєму фірмовому градієнті
+  &[data-platform='spotify'],
   &[data-platform='youtubeMusic'] {
-    background: #0f0f0f;
+    background: #000;
   }
 
   &[data-platform='appleMusic'] {
@@ -197,6 +236,28 @@
   background: var(--win-face);
   box-shadow: var(--win-raised);
   line-height: 0;
+
+  &:active {
+    box-shadow: var(--win-pressed);
+  }
+}
+
+// Play поверх мініатюри у Win98: квадратна опукла кнопка
+.winPlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: var(--win-face);
+  color: #000;
+  box-shadow: var(--win-raised);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
 
   &:active {
     box-shadow: var(--win-pressed);
