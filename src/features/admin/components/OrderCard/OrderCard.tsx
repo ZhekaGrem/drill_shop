@@ -1,9 +1,10 @@
 // features/admin/components/OrderCard/OrderCard.tsx - FIXED DATA MAPPING
-import { Card, Group, Text, Badge, Button, Stack, Select } from '@mantine/core';
+import { Anchor, Card, Group, Text, Badge, Button, Stack, Select } from '@mantine/core';
 import { formatPrice } from '@/shared/utils/format';
 import { useState } from 'react';
 import { formatDate } from '@/shared/utils/format';
 import { useRouter } from 'next/navigation';
+import { RefundOrderButton } from '@/features/admin/components/RefundOrderButton/RefundOrderButton';
 
 interface OrderCardProps {
   order: any;
@@ -216,6 +217,27 @@ export function OrderCard({ order, onStatusUpdate, onPaymentStatusUpdate, onEdit
           <Text size="sm">{order.customer?.isGuest ? 'Так' : 'Ні'}</Text>
         </Group>
 
+        {/* Фіскальні чеки з каси mono (externalData.fiscal на платежі) */}
+        {(order.fiscal?.saleUrl || order.fiscal?.returnUrl) && (
+          <Group justify="space-between">
+            <Text size="sm" c="dimmed">
+              Чеки:
+            </Text>
+            <Group gap="xs">
+              {order.fiscal.saleUrl && (
+                <Anchor size="sm" href={order.fiscal.saleUrl} target="_blank" rel="noreferrer">
+                  продаж
+                </Anchor>
+              )}
+              {order.fiscal.returnUrl && (
+                <Anchor size="sm" href={order.fiscal.returnUrl} target="_blank" rel="noreferrer">
+                  повернення
+                </Anchor>
+              )}
+            </Group>
+          </Group>
+        )}
+
         {shippingAddress && (
           <Group justify="space-between" align="flex-start">
             <Text size="sm" c="dimmed">
@@ -284,6 +306,7 @@ export function OrderCard({ order, onStatusUpdate, onPaymentStatusUpdate, onEdit
         </Group>
 
         <Group gap="xs" justify="flex-end">
+          <RefundOrderButton order={order} />
           <Button size="xs" variant="light" onClick={() => onView(order)}>
             Деталі
           </Button>

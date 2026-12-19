@@ -58,16 +58,4 @@ export const paymentApi = {
 
     return response.json();
   },
-
-  refundPayment: async (
-    paymentId: string,
-    amount?: number,
-    reason?: string
-  ): Promise<{ success: boolean; message: string; refundId?: string; error?: string }> => {
-    const response = await apiClient.post(`/payments/${paymentId}/refund`, {
-      amount,
-      reason,
-    });
-    return response.data;
-  },
 };

@@ -270,6 +270,35 @@ export const useUpdatePaymentStatus = () => {
   });
 };
 
+// Повернення коштів через банк із фіскальним чеком повернення (POST /admin/orders/:id/refund)
+export const useRefundOrder = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async ({ id, reason }: { id: string; reason: string }) => {
+      const response = await apiClient.post(`/admin/orders/${id}/refund`, { reason });
+      return response.data as { success: boolean; message?: string };
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['admin-orders'] });
+      showNotification({
+        title: 'Кошти повернуто',
+        message: data.message || 'Замовлення закрито, товар повернувся на склад',
+        color: 'green',
+      });
+    },
+    onError: (error: unknown) => {
+      const body = (error as { response?: { data?: { message?: string; errors?: string[] } } })
+        .response?.data;
+      showNotification({
+        title: 'Повернення не пройшло',
+        message: body?.errors?.[0] || body?.message || 'Спробуйте ще раз',
+        color: 'red',
+      });
+    },
+  });
+};
+
 // Products
 export const useAdminProducts = (filters: any) => {
   return useQuery({

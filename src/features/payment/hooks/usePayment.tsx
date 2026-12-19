@@ -82,23 +82,4 @@ export const usePaymentStatus = (paymentId: string, enabled = true) => {
   });
 };
 
-export const useRefundPayment = () => {
-  return useMutation({
-    mutationFn: ({ paymentId, amount, reason }: { paymentId: string; amount?: number; reason?: string }) =>
-      paymentApi.refundPayment(paymentId, amount, reason),
-    onSuccess: (data) => {
-      showNotification({
-        title: data.success ? 'Успіх' : 'Помилка',
-        message: data.message,
-        color: data.success ? 'green' : 'red',
-      });
-    },
-    onError: (error: any) => {
-      showNotification({
-        title: 'Помилка',
-        message: error.message || 'Не вдалося повернути кошти',
-        color: 'red',
-      });
-    },
-  });
-};
+// Повернення коштів: useRefundOrder у features/admin/hooks/adminHooks.ts (дія адмінки над замовленням)

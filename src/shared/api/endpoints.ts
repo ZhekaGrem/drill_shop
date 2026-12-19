@@ -140,7 +140,8 @@ export const orderEndpoints = {
 export const paymentEndpoints = {
   // Payment processing
   createPayment: '/payments',
-  refundPayment: (paymentId: string) => `/payments/${paymentId}/refund`,
+  // Повернення — дія над замовленням в адмінці; бекенд повертає гроші через банк із чеком повернення
+  refundOrder: (orderId: string) => `/admin/orders/${orderId}/refund`,
   verifyPayment: (paymentId: string) => `/payments/${paymentId}/verify`,
 
   // Payment flow (redirects)
