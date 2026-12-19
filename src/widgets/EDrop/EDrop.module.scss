@@ -1,0 +1,227 @@
+// Сторінка /edrop: картки альбомів з кнопками площадок. Кольори, радіуси й відступи — лише токени, тож шість
+// CSS-скінів малюють картки самі; нижче дрібні правки скінів (як у RadioBar) і класи для окремого Win98-компонента.
+
+.albums {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.album {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background: var(--surface-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+
+  @media (min-width: 768px) {
+    grid-template-columns: 320px 1fr;
+    align-items: center;
+    padding: var(--space-5);
+  }
+}
+
+.cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--border-radius-md);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.kicker {
+  margin: 0;
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.links {
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+// Пілюля як кнопка Дії: 44px тап-зона, іконка площадки + назва
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--btn-primary);
+  color: var(--btn-primary-fg);
+  font-weight: var(--fw-medium);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s ease,
+    transform 0.1s ease;
+
+  &:hover {
+    background: var(--btn-primary-hover);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.soon {
+  margin: var(--space-2) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+// ── Скіни: та сама логіка, що й у RadioBar ────────────────────────────────
+:global(html[data-design='monolith']) {
+  .album,
+  .cover,
+  .link {
+    border-radius: 2px;
+  }
+
+  .title {
+    text-transform: uppercase;
+  }
+}
+
+:global(html[data-design='overdrive']) {
+  .link {
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--background);
+
+    &:hover {
+      background: var(--accent-deep);
+    }
+  }
+}
+
+:global(html[data-design='spotlight']) {
+  .link {
+    background: var(--accent);
+    color: #fff;
+
+    &:hover {
+      background: var(--accent-deep);
+    }
+  }
+}
+
+:global(html[data-design='streetwear']) {
+  .link {
+    border-radius: 4px;
+    background: var(--acid);
+    color: var(--background);
+
+    &:hover {
+      background: var(--acid);
+      filter: brightness(1.1);
+    }
+  }
+
+  .title {
+    text-transform: uppercase;
+  }
+}
+
+:global(html[data-design='tactile']) {
+  .link {
+    background: transparent;
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px var(--accent);
+
+    &:hover {
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+    }
+  }
+}
+
+// ── Windows 98 (AlbumListWin98): рядки Провідника з опуклими кнопками ─────
+.winList {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  display: grid;
+  gap: 8px;
+}
+
+.winRow {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 8px;
+  background: #fff;
+  box-shadow: var(--win-sunken);
+}
+
+.winBody {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-family: tahoma, verdana, arial, sans-serif;
+  font-size: 13px;
+  color: #000;
+}
+
+.winMeta {
+  color: #444;
+}
+
+.winButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.winButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 12px;
+  background: var(--win-face);
+  color: #000;
+  box-shadow: var(--win-raised);
+  text-decoration: none;
+
+  &:active {
+    box-shadow: var(--win-pressed);
+  }
+}

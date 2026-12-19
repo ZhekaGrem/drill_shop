@@ -26,9 +26,12 @@ const plural = (n: number) => {
 export const OtherCollectionsWin98 = ({
   collections,
   currentKey,
+  title = 'Іньчі колекції',
 }: {
   collections: CollectionDef[] | undefined;
   currentKey: string | undefined;
+  /** Заголовок у синій смузі; сторінка /edrop каже «Мерч до альбомів» */
+  title?: string;
 }) => {
   const others = otherCollections(collections, currentKey);
   if (others.length === 0) return null;
@@ -85,7 +88,7 @@ export const OtherCollectionsWin98 = ({
     <section className={`${styles.card} ${styles.otherWindow}`} data-store-window="">
       <Windows98WindowBar
         as="h2"
-        title="Іньчі колекції"
+        title={title}
         action={
           <Link href="/catalog" data-win98-bar-button="">
             Весь каталог

@@ -27,16 +27,19 @@ const plural = (n: number) => {
 export const OtherCollections = ({
   collections,
   currentKey,
+  title = 'Іньчі колекції',
 }: {
   collections: CollectionDef[] | undefined;
   currentKey: string | undefined;
+  /** Заголовок секції; сторінка /edrop каже «Мерч до альбомів» */
+  title?: string;
 }) => {
   const design = useDesign();
   const others = otherCollections(collections, currentKey);
   if (others.length === 0) return null;
 
   return (
-    <Section title="Іньчі колекції" action={{ href: '/catalog', label: 'Весь каталог' }}>
+    <Section title={title} action={{ href: '/catalog', label: 'Весь каталог' }}>
       <div className={styles.collectionCards}>
         {others.map((col) => {
           const count = col.items.length;
