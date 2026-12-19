@@ -94,7 +94,7 @@ export const CustomerInfoSection: React.FC<CustomerInfoSectionProps> = ({
                 { value: PaymentStatus.PAID, label: 'Оплачено' },
                 { value: PaymentStatus.FAILED, label: 'Помилка оплати' },
                 { value: PaymentStatus.PARTIALLY_PAID, label: 'Частково оплачено' },
-                { value: PaymentStatus.REFUNDED, label: 'Повернуто' },
+                // «Повернуто» ставить лише «Повернути кошти» в списку замовлень: гроші й чек через банк
               ]}
               value={paymentStatus}
               onChange={(value) => setPaymentStatus(value as PaymentStatus)}

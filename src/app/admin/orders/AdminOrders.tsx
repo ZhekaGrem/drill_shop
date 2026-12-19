@@ -184,7 +184,9 @@ export default function OrdersManagement() {
       <Stack gap="md">
         {orders.map((order: any) => (
           <OrderCard
-            key={order.id}
+            // Картка тримає вибрані статуси в стані: після повернення чи зміни статусу перемонтовуємо її,
+            // інакше «Оновити» з застарілим значенням повернуло б скасоване замовлення в «Очікує»
+            key={`${order.id}:${order.status}:${order.paymentStatus}`}
             order={order}
             onStatusUpdate={handleStatusUpdate}
             onPaymentStatusUpdate={handlePaymentStatusUpdate}

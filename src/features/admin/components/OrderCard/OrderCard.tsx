@@ -266,7 +266,7 @@ export function OrderCard({ order, onStatusUpdate, onPaymentStatusUpdate, onEdit
               { value: 'SHIPPED', label: 'Відправлено' },
               { value: 'DELIVERED', label: 'Доставлено' },
               { value: 'CANCELLED', label: 'Скасовано' },
-              { value: 'REFUNDED', label: 'Повернено' },
+              // «Повернено» ставить лише кнопка «Повернути кошти»: вона рухає гроші й робить чек повернення
             ]}
             style={{ flex: 1 }}
           />
@@ -290,8 +290,8 @@ export function OrderCard({ order, onStatusUpdate, onPaymentStatusUpdate, onEdit
               { value: 'PENDING', label: 'Очікує оплати' },
               { value: 'PAID', label: 'Оплачено' },
               { value: 'FAILED', label: 'Помилка оплати' },
-              { value: 'REFUNDED', label: 'Повернено' },
               { value: 'PARTIALLY_PAID', label: 'Частково оплачено' },
+              // «Повернено» вручну не ставимо: без повернення через банк це брехня в обліку
             ]}
             style={{ flex: 1 }}
           />
