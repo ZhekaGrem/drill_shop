@@ -1,5 +1,6 @@
 // src/widgets/EDrop/AlbumList.tsx
-// Три альбоми релізу: обкладинка, назва, плитки площадок. Ім'я артистки — лише в шапці. Контент — з shared/config/edrop.ts.
+// Три альбоми релізу: обкладинка і плитки площадок, без жодного тексту — назва й артистка вже на обкладинці
+// (рішення власника). Назви лишаються в конфігу для alt і aria-label. Контент — з shared/config/edrop.ts.
 'use client';
 
 import Image from 'next/image';
@@ -18,11 +19,10 @@ const AlbumCard = ({ album, index }: { album: EDropAlbum; index: number }) => {
         alt={`Обкладинка альбому «${album.title}»`}
         width={600}
         height={600}
-        sizes="(min-width: 768px) 320px, 100vw"
+        sizes="(min-width: 768px) 33vw, 100vw"
         priority={index === 0}
       />
       <div className={styles.body}>
-        <h2 className={styles.title}>{album.title}</h2>
         {links.length > 0 ? (
           <ul className={styles.links} aria-label={`Слухати «${album.title}»`}>
             {links.map((link) => (

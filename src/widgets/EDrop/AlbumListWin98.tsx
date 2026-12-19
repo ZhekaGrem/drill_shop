@@ -1,5 +1,5 @@
 // src/widgets/EDrop/AlbumListWin98.tsx
-// Ті самі три альбоми у дизайні Windows 98: вікно Провідника, рядки з мініатюрою, плитки площадок в опуклих рамках.
+// Ті самі три альбоми у дизайні Windows 98: вікно Провідника, обкладинки як значки, плитки площадок в опуклих рамках.
 'use client';
 
 import Image from 'next/image';
@@ -23,9 +23,8 @@ export const AlbumListWin98 = () => (
         const links = albumLinks(album);
         return (
           <li key={album.key} className={styles.winRow}>
-            <Image src={album.cover} alt="" width={96} height={96} />
+            <Image src={album.cover} alt={`Обкладинка альбому «${album.title}»`} width={160} height={160} />
             <div className={styles.winBody}>
-              <strong>{album.title}</strong>
               <div className={styles.winButtons}>
                 {links.length > 0 ? (
                   links.map((link) => (
