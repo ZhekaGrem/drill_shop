@@ -48,15 +48,15 @@ export const EDROP: {
 } = {
   path: '/edrop',
   artist: 'Ніжна Оксана',
-  title: 'Ніжна Оксана — Дріл, Vol. 1–3',
+  title: 'Ніжна Оксана — Дріл I, II, III',
   description:
-    'Трилогія «Дріл» Ніжної Оксани: Vol. 1, 2 і 3 на YouTube Music, Spotify та Apple Music, мерч на ye-dril.com.',
+    'Трилогія «Дріл» Ніжної Оксани: I, II і III на YouTube Music, Spotify та Apple Music, мерч на ye-dril.com.',
   releaseDate: '2027-01-01',
   published: false,
   albums: [
-    { key: 'vol-1', title: 'Дріл, Vol. 1', cover: '/edrop/album-1.webp', links: { ...SEARCH_LINKS } },
-    { key: 'vol-2', title: 'Дріл, Vol. 2', cover: '/edrop/album-2.webp', links: { ...SEARCH_LINKS } },
-    { key: 'vol-3', title: 'Дріл, Vol. 3', cover: '/edrop/album-3.webp', links: { ...SEARCH_LINKS } },
+    { key: 'vol-1', title: 'Дріл I', cover: '/edrop/album-1.webp', links: { ...SEARCH_LINKS } },
+    { key: 'vol-2', title: 'Дріл II', cover: '/edrop/album-2.webp', links: { ...SEARCH_LINKS } },
+    { key: 'vol-3', title: 'Дріл III', cover: '/edrop/album-3.webp', links: { ...SEARCH_LINKS } },
   ],
 };
 
