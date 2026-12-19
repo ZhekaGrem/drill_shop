@@ -30,7 +30,7 @@ export const OtherCollectionsWin98 = ({
 }: {
   collections: CollectionDef[] | undefined;
   currentKey: string | undefined;
-  /** Заголовок у синій смузі; сторінка /edrop каже «Мерч до альбомів» */
+  /** Заголовок у синій смузі; сторінка /yedrop каже «Мерч до альбомів» */
   title?: string;
 }) => {
   const others = otherCollections(collections, currentKey);

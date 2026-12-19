@@ -1,5 +1,5 @@
 // src/widgets/EDrop/Hero.tsx
-// Шапка /edrop: по центру ім'я артистки, дата релізу і таймер до нього — більше нічого (рішення власника).
+// Шапка /yedrop: по центру ім'я артистки, дата релізу і таймер до нього — більше нічого (рішення власника).
 'use client';
 
 import { EDROP, formatReleaseDate } from '@/shared/config/edrop';

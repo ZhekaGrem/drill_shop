@@ -1,5 +1,5 @@
-// src/app/edrop/page.tsx
-// eDrop — реліз альбомів Ніжної Оксани. До published: true сторінка живе лише за прямим посиланням:
+// src/app/yedrop/page.tsx
+// eDrop (/yedrop) — реліз альбомів Ніжної Оксани. До published: true сторінка живе лише за прямим посиланням:
 // у меню, футері й sitemap її немає, пошуковикам — noindex.
 import type { Metadata } from 'next';
 import { EDROP } from '@/shared/config/edrop';

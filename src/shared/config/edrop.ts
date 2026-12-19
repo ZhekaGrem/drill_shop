@@ -1,6 +1,6 @@
 // src/shared/config/edrop.ts
-// eDrop — сторінка релізу альбомів Ніжної Оксани (/edrop). Увесь контент сторінки тут: у день релізу власник
-// міняє посилання-заглушки на справжні, назви альбомів і обкладинки в public/edrop/, ставить published: true.
+// eDrop — сторінка релізу альбомів Ніжної Оксани (/yedrop). Увесь контент сторінки тут: у день релізу власник
+// міняє посилання-заглушки на справжні, назви альбомів і обкладинки в public/yedrop/, ставить published: true.
 // Файл без імпортів: його читають тести (tests/edrop.test.mjs).
 
 export type StreamingPlatform = 'youtubeMusic' | 'spotify' | 'appleMusic';
@@ -8,7 +8,7 @@ export type StreamingPlatform = 'youtubeMusic' | 'spotify' | 'appleMusic';
 export interface EDropAlbum {
   key: string;
   title: string;
-  /** Обкладинка в public/edrop/, квадрат не менше 1200 px */
+  /** Обкладинка в public/yedrop/, квадрат не менше 1200 px */
   cover: string;
   /** Посилання на площадки; порожнє поле — кнопка не показується */
   links: Partial<Record<StreamingPlatform, string>>;
@@ -48,7 +48,7 @@ export const EDROP: {
   published: boolean;
   albums: EDropAlbum[];
 } = {
-  path: '/edrop',
+  path: '/yedrop',
   artist: 'Ніжна Оксана',
   title: 'Ніжна Оксана — Дріл I, II, III',
   description:
@@ -57,9 +57,9 @@ export const EDROP: {
   releaseAt: '2027-01-01T00:00:00+02:00',
   published: false,
   albums: [
-    { key: 'vol-1', title: 'Дріл I', cover: '/edrop/album-1.webp', links: { ...SEARCH_LINKS } },
-    { key: 'vol-2', title: 'Дріл II', cover: '/edrop/album-2.webp', links: { ...SEARCH_LINKS } },
-    { key: 'vol-3', title: 'Дріл III', cover: '/edrop/album-3.webp', links: { ...SEARCH_LINKS } },
+    { key: 'vol-1', title: 'Дріл I', cover: '/yedrop/album-1.webp', links: { ...SEARCH_LINKS } },
+    { key: 'vol-2', title: 'Дріл II', cover: '/yedrop/album-2.webp', links: { ...SEARCH_LINKS } },
+    { key: 'vol-3', title: 'Дріл III', cover: '/yedrop/album-3.webp', links: { ...SEARCH_LINKS } },
   ],
 };
 

@@ -1,4 +1,4 @@
-// eDrop (/edrop): контент релізу альбомів і чисті правила сторінки.
+// eDrop (/yedrop): контент релізу альбомів і чисті правила сторінки.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -11,11 +11,11 @@ import {
   pickRandom,
 } from '../src/shared/config/edrop.ts';
 
-test('the drop has three albums with unique keys and covers under /edrop/', () => {
+test('the drop has three albums with unique keys and covers under /yedrop/', () => {
   assert.equal(EDROP.albums.length, 3);
   assert.equal(new Set(EDROP.albums.map((album) => album.key)).size, 3);
   for (const album of EDROP.albums) {
-    assert.match(album.cover, /^\/edrop\//);
+    assert.match(album.cover, /^\/yedrop\//);
     assert.ok(album.title.length > 0);
   }
   assert.deepEqual(

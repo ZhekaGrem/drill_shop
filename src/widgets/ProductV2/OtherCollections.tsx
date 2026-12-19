@@ -31,7 +31,7 @@ export const OtherCollections = ({
 }: {
   collections: CollectionDef[] | undefined;
   currentKey: string | undefined;
-  /** Заголовок секції; сторінка /edrop каже «Мерч до альбомів» */
+  /** Заголовок секції; сторінка /yedrop каже «Мерч до альбомів» */
   title?: string;
 }) => {
   const design = useDesign();
