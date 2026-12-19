@@ -8,8 +8,6 @@ export type StreamingPlatform = 'youtubeMusic' | 'spotify' | 'appleMusic';
 export interface EDropAlbum {
   key: string;
   title: string;
-  /** Тихий рядок під назвою: формат, кількість треків, настрій */
-  subtitle?: string;
   /** Обкладинка в public/edrop/, квадрат не менше 1200 px */
   cover: string;
   /** Посилання на площадки; порожнє поле — кнопка не показується */
@@ -42,7 +40,6 @@ export const EDROP: {
   artist: string;
   title: string;
   description: string;
-  intro: string;
   /** ISO-дата релізу: до неї там, де посилань ще немає, сторінка каже, коли вони з'являться */
   releaseDate: string;
   /** false — сторінка живе лише за прямим посиланням (noindex); true — індексується */
@@ -51,34 +48,15 @@ export const EDROP: {
 } = {
   path: '/edrop',
   artist: 'Ніжна Оксана',
-  title: 'Ніжна Оксана — три альбоми',
+  title: 'Ніжна Оксана — Дріл, Vol. 1–3',
   description:
-    'Три нові альбоми Ніжної Оксани: слухай на YouTube Music, Spotify та Apple Music і забирай мерч на ye-dril.com.',
-  intro: 'Три нові альбоми. Слухай, де звик, — мерч нижче.',
+    'Трилогія «Дріл» Ніжної Оксани: Vol. 1, 2 і 3 на YouTube Music, Spotify та Apple Music, мерч на ye-dril.com.',
   releaseDate: '2027-01-01',
   published: false,
   albums: [
-    {
-      key: 'album-1',
-      title: 'Альбом I',
-      subtitle: 'Назва уточнюється',
-      cover: '/edrop/album-1.webp',
-      links: { ...SEARCH_LINKS },
-    },
-    {
-      key: 'album-2',
-      title: 'Альбом II',
-      subtitle: 'Назва уточнюється',
-      cover: '/edrop/album-2.webp',
-      links: { ...SEARCH_LINKS },
-    },
-    {
-      key: 'album-3',
-      title: 'Альбом III',
-      subtitle: 'Назва уточнюється',
-      cover: '/edrop/album-3.webp',
-      links: { ...SEARCH_LINKS },
-    },
+    { key: 'vol-1', title: 'Дріл, Vol. 1', cover: '/edrop/album-1.webp', links: { ...SEARCH_LINKS } },
+    { key: 'vol-2', title: 'Дріл, Vol. 2', cover: '/edrop/album-2.webp', links: { ...SEARCH_LINKS } },
+    { key: 'vol-3', title: 'Дріл, Vol. 3', cover: '/edrop/album-3.webp', links: { ...SEARCH_LINKS } },
   ],
 };
 

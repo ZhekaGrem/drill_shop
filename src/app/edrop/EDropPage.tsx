@@ -5,18 +5,18 @@
 
 import { useMemo } from 'react';
 import { Page } from '@/shared/components/Page/Page';
-import { PageHeader } from '@/shared/components/PageHeader/PageHeader';
 import { useDesign } from '@/shared/hooks/useDesign';
 import { isHiddenCollection } from '@/shared/config/hidden-collections';
-import { EDROP, formatReleaseDate, pickRandom } from '@/shared/config/edrop';
+import { pickRandom } from '@/shared/config/edrop';
 import { AlbumList } from '@/widgets/EDrop/AlbumList';
 import { AlbumListWin98 } from '@/widgets/EDrop/AlbumListWin98';
+import { Hero } from '@/widgets/EDrop/Hero';
 import { OtherCollections } from '@/widgets/ProductV2/OtherCollections';
 import { OtherCollectionsWin98 } from '@/widgets/ProductV2/win98/OtherCollectionsWin98';
 import { useCollections } from '@/widgets/ProductV2/useCollections';
 
 const MERCH_COUNT = 3;
-const MERCH_TITLE = 'Мерч до альбомів';
+const MERCH_TITLE = 'Мерч';
 
 const EDropPage = () => {
   const design = useDesign();
@@ -43,11 +43,7 @@ const EDropPage = () => {
 
   return (
     <Page>
-      <PageHeader
-        title={EDROP.artist}
-        description={EDROP.intro}
-        aside={<span>Реліз {formatReleaseDate(EDROP.releaseDate)}</span>}
-      />
+      <Hero />
       <AlbumList />
       <OtherCollections collections={merch} currentKey={undefined} title={MERCH_TITLE} />
     </Page>

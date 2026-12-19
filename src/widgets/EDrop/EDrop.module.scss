@@ -1,6 +1,28 @@
 // Сторінка /edrop: картки альбомів з кнопками площадок. Кольори, радіуси й відступи — лише токени, тож шість
 // CSS-скінів малюють картки самі; нижче дрібні правки скінів (як у RadioBar) і класи для окремого Win98-компонента.
 
+// Шапка: ім'я артистки і дата, по центру, без підзаголовків
+.hero {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-6) 0 var(--space-5);
+  text-align: center;
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-5xl);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.heroDate {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+}
+
 .albums {
   list-style: none;
   margin: 0;
@@ -56,48 +78,38 @@
   overflow-wrap: anywhere;
 }
 
-.subtitle {
-  margin: 0;
-  color: var(--text-secondary);
-}
-
 .links {
   list-style: none;
-  margin: var(--space-2) 0 0;
+  margin: var(--space-3) 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 
-// Пілюля як кнопка Дії: 44px тап-зона, іконка площадки + назва
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  padding: 0 var(--space-4);
-  border-radius: var(--radius-pill);
-  background: var(--btn-primary);
-  color: var(--btn-primary-fg);
-  font-weight: var(--fw-medium);
-  text-decoration: none;
+// Квадратна плитка з логотипом площадки (рішення власника): 64px — більше за тап-зону 44px
+.tile {
+  display: block;
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  line-height: 0;
   -webkit-tap-highlight-color: transparent;
   transition:
-    background-color 0.15s ease,
+    filter 0.15s ease,
     transform 0.1s ease;
 
   &:hover {
-    background: var(--btn-primary-hover);
+    filter: brightness(1.08);
   }
 
   &:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
   }
 
   &:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 }
 
@@ -107,68 +119,23 @@
   font-size: var(--text-sm);
 }
 
-// ── Скіни: та сама логіка, що й у RadioBar ────────────────────────────────
+// ── Скіни: логотипи площадок лишаються фірмовими, міняються лише картки й шрифт ──
 :global(html[data-design='monolith']) {
   .album,
-  .cover,
-  .link {
+  .cover {
     border-radius: 2px;
   }
 
+  .heroTitle,
   .title {
     text-transform: uppercase;
-  }
-}
-
-:global(html[data-design='overdrive']) {
-  .link {
-    border-radius: 10px;
-    background: var(--accent);
-    color: var(--background);
-
-    &:hover {
-      background: var(--accent-deep);
-    }
-  }
-}
-
-:global(html[data-design='spotlight']) {
-  .link {
-    background: var(--accent);
-    color: #fff;
-
-    &:hover {
-      background: var(--accent-deep);
-    }
   }
 }
 
 :global(html[data-design='streetwear']) {
-  .link {
-    border-radius: 4px;
-    background: var(--acid);
-    color: var(--background);
-
-    &:hover {
-      background: var(--acid);
-      filter: brightness(1.1);
-    }
-  }
-
+  .heroTitle,
   .title {
     text-transform: uppercase;
-  }
-}
-
-:global(html[data-design='tactile']) {
-  .link {
-    background: transparent;
-    color: var(--accent);
-    box-shadow: inset 0 0 0 1px var(--accent);
-
-    &:hover {
-      background: color-mix(in srgb, var(--accent) 10%, transparent);
-    }
   }
 }
 
@@ -211,15 +178,13 @@
   margin-top: 4px;
 }
 
-.winButton {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  padding: 0 12px;
+// Плитка логотипа в опуклій рамці Win98
+.winTile {
+  display: inline-block;
+  padding: 3px;
   background: var(--win-face);
-  color: #000;
   box-shadow: var(--win-raised);
-  text-decoration: none;
+  line-height: 0;
 
   &:active {
     box-shadow: var(--win-pressed);

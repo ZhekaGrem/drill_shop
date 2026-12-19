@@ -1,19 +1,12 @@
 // src/widgets/EDrop/AlbumList.tsx
-// Три альбоми релізу: обкладинка, назва, кнопки площадок. Контент — з shared/config/edrop.ts.
+// Три альбоми релізу: обкладинка, артистка, назва, плитки площадок. Контент — з shared/config/edrop.ts.
 'use client';
 
 import Image from 'next/image';
-import { IconBrandApple, IconBrandSpotify, IconBrandYoutube } from '@tabler/icons-react';
 import { EDROP, albumLinks, formatReleaseDate } from '@/shared/config/edrop';
-import type { EDropAlbum, StreamingPlatform } from '@/shared/config/edrop';
+import type { EDropAlbum } from '@/shared/config/edrop';
+import { PlatformLogo } from './PlatformLogo';
 import styles from './EDrop.module.scss';
-
-// Tabler не має окремих значків YouTube Music та Apple Music — беремо значки брендів
-const ICONS: Record<StreamingPlatform, typeof IconBrandSpotify> = {
-  youtubeMusic: IconBrandYoutube,
-  spotify: IconBrandSpotify,
-  appleMusic: IconBrandApple,
-};
 
 const AlbumCard = ({ album, index }: { album: EDropAlbum; index: number }) => {
   const links = albumLinks(album);
@@ -29,24 +22,23 @@ const AlbumCard = ({ album, index }: { album: EDropAlbum; index: number }) => {
         priority={index === 0}
       />
       <div className={styles.body}>
-        <p className={styles.kicker}>
-          Альбом {index + 1} з {EDROP.albums.length} · {EDROP.artist}
-        </p>
+        <p className={styles.kicker}>{EDROP.artist}</p>
         <h2 className={styles.title}>{album.title}</h2>
-        {album.subtitle && <p className={styles.subtitle}>{album.subtitle}</p>}
         {links.length > 0 ? (
           <ul className={styles.links} aria-label={`Слухати «${album.title}»`}>
-            {links.map((link) => {
-              const Icon = ICONS[link.platform];
-              return (
-                <li key={link.platform}>
-                  <a className={styles.link} href={link.href} target="_blank" rel="noopener noreferrer">
-                    <Icon size={20} stroke={1.75} aria-hidden="true" />
-                    {link.label}
-                  </a>
-                </li>
-              );
-            })}
+            {links.map((link) => (
+              <li key={link.platform}>
+                <a
+                  className={styles.tile}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={link.label}
+                  aria-label={`${link.label}: «${album.title}»`}>
+                  <PlatformLogo platform={link.platform} />
+                </a>
+              </li>
+            ))}
           </ul>
         ) : (
           <p className={styles.soon}>Посилання з'являться {formatReleaseDate(EDROP.releaseDate)}</p>
