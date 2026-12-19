@@ -1,12 +1,11 @@
 'use client';
 
 import Image from 'next/image';
-import { IconBuildingStore, IconCashBanknote, IconCreditCard, IconTruck } from '@tabler/icons-react';
+import { IconBuildingStore, IconCreditCard, IconTruck } from '@tabler/icons-react';
 import { Page } from '@/shared/components/Page/Page';
 import { PageHeader } from '@/shared/components/PageHeader/PageHeader';
 import { Section } from '@/shared/components/Section/Section';
 import { ListGroup, ListRow } from '@/shared/components/ListGroup/ListGroup';
-import { cardPaymentEnabled } from '@/shared/config/seller';
 import styles from './deliveryPayment.module.scss';
 
 const DeliveryAndPayment = () => {
@@ -38,17 +37,10 @@ const DeliveryAndPayment = () => {
 
       <Section title="Оплата">
         <ListGroup>
-          {cardPaymentEnabled && (
-            <ListRow
-              media={<IconCreditCard stroke={1.5} />}
-              title="Картка онлайн"
-              hint="Apple Pay, Google Pay, Visa та Mastercard через Plata by mono. Фіскальний чек — на пошту."
-            />
-          )}
           <ListRow
-            media={<IconCashBanknote stroke={1.5} />}
-            title="Накладений платіж"
-            hint="Готівковий або безготівковий розрахунок при отриманні на Новій Пошті. Комісія за накладений платіж не стягується."
+            media={<IconCreditCard stroke={1.5} />}
+            title="Картка онлайн"
+            hint="Apple Pay, Google Pay, Visa та Mastercard через Plata by mono. Фіскальний чек — на пошту. Накладеним платежем не відправляємо."
           />
         </ListGroup>
       </Section>

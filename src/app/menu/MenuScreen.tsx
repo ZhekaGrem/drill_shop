@@ -84,7 +84,7 @@ export default function MenuScreen() {
           <ListRow title="Про нас" hint="Хто ми і звідки береться мерч" href="/about" />
           <ListRow
             title="Доставка та оплата"
-            hint="Нова Пошта, картка, накладений платіж"
+            hint="Нова Пошта, оплата карткою онлайн"
             href="/delivery-and-payment"
           />
           <ListRow title="Обмін та повернення" hint="14 днів на непоношений мерч" href="/returns-exchanges" />

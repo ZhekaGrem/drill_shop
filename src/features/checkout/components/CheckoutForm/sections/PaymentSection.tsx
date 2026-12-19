@@ -1,9 +1,6 @@
 import { Controller, UseFormReturn } from 'react-hook-form';
-import { cardPaymentEnabled } from '@/shared/config/seller';
-import { paymentMethodsFor } from '../../../paymentMethods';
+import { PAYMENT_METHODS } from '../../../paymentMethods';
 import styles from '../CheckoutForm.module.scss';
-
-const paymentMethods = paymentMethodsFor(cardPaymentEnabled);
 
 interface PaymentSectionProps {
   form: UseFormReturn<any>;
@@ -30,7 +27,7 @@ export const PaymentSection = ({ form }: PaymentSectionProps) => {
               <span className={styles.errorMessage}>{errors.paymentMethod.message as string}</span>
             )}
             <div className={styles.radioOptions}>
-              {paymentMethods.map((method) => (
+              {PAYMENT_METHODS.map((method) => (
                 <label
                   key={method.value}
                   className={`${styles.radioOption} ${field.value === method.value ? styles.radioOptionActive : ''}`}>

@@ -3,7 +3,7 @@
 // і на головній, і на сторінці товару — інакше словник іконок і розмітка
 // існували б двома копіями, які розʼїдуться на першій же правці.
 import type { ReactNode } from 'react';
-import { IconArrowBackUp, IconCashBanknote, IconCreditCard, IconTruck } from '@tabler/icons-react';
+import { IconArrowBackUp, IconCreditCard, IconTruck } from '@tabler/icons-react';
 import { ListGroup, ListRow } from '@/shared/components/ListGroup/ListGroup';
 import { content } from '@/shared/config/content';
 
@@ -12,7 +12,6 @@ import { content } from '@/shared/config/content';
 const SERVICE_ICONS: Record<string, ReactNode> = {
   delivery: <IconTruck stroke={1.5} />,
   card: <IconCreditCard stroke={1.5} />,
-  cod: <IconCashBanknote stroke={1.5} />,
   returns: <IconArrowBackUp stroke={1.5} />,
 };
 

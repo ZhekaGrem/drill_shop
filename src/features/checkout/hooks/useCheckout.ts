@@ -13,8 +13,7 @@ import { CheckoutFormData, checkoutSchema } from '../types';
 import { createOrder } from '../api/checkout-api';
 import { paymentApi } from '@/features/payment/api/payment-api';
 import { useAuthStore } from '@/shared/stores/auth';
-import { cardPaymentEnabled } from '@/shared/config/seller';
-import { defaultPaymentMethod } from '../paymentMethods';
+import { DEFAULT_PAYMENT_METHOD } from '../paymentMethods';
 
 const GUEST_CONTACTS_KEY = 'guest_contacts';
 
@@ -45,7 +44,7 @@ export const useCheckout = () => {
       guestTelegram: '',
       notes: '',
       deliveryMethod: 'nova_poshta',
-      paymentMethod: defaultPaymentMethod(cardPaymentEnabled),
+      paymentMethod: DEFAULT_PAYMENT_METHOD,
       shippingAddress: {
         firstName: '',
         lastName: '',
@@ -124,62 +123,58 @@ export const useCheckout = () => {
         color: 'green',
       });
 
+      // Лише картка онлайн: замовлення одразу веде на сторінку оплати
       const formData = form.getValues();
-      const backendPaymentMethod = formData.paymentMethod === 'cash_on_delivery' ? 'cash' : 'card'; // liqpay і monobank → card
-      if (formData.paymentMethod === 'cash_on_delivery') {
-        router.push(`/orders/success?orderId=${orderData.id}&orderNumber=${orderData.orderNumber}`);
-      } else {
-        try {
-          // Використовуємо totalAmount з відповіді бекенду (вже з урахуванням знижки від промокоду)
-          // totalAmount знаходиться в totals обʼєкті
-          const totalAmount =
-            orderData.totals?.totalAmount || orderData.totalAmount || calculations.totalAmount;
+      try {
+        // Використовуємо totalAmount з відповіді бекенду (вже з урахуванням знижки від промокоду)
+        // totalAmount знаходиться в totals обʼєкті
+        const totalAmount =
+          orderData.totals?.totalAmount || orderData.totalAmount || calculations.totalAmount;
 
-          if (!totalAmount || totalAmount <= 0) {
-            throw new Error('Invalid total amount');
-          }
-          const paymentResponse = await paymentApi.createPayment({
-            orderId: orderData.id,
-            amount: totalAmount,
-            paymentMethod: formData.paymentMethod as 'liqpay' | 'monobank' | 'bank_transfer',
-            customerEmail: formData.guestEmail,
-            returnUrl: `${window.location.origin}/payment/success/${orderData.id}?orderId=${orderData.id}`,
-          });
-
-          if (paymentResponse.paymentMethod === 'liqpay' && paymentResponse.html) {
-            // Для LiqPay створюємо форму і відправляємо
-            const div = document.createElement('div');
-            div.innerHTML = paymentResponse.html;
-            document.body.appendChild(div);
-            const form = div.querySelector('form');
-            if (form) {
-              form.submit();
-            } else {
-              throw new Error('LiqPay form not found');
-            }
-          } else if (paymentResponse.paymentMethod === 'monobank' && paymentResponse.paymentUrl) {
-            // Для Monobank - просто редірект
-            window.location.href = paymentResponse.paymentUrl;
-          } else if (
-            paymentResponse.paymentMethod === 'bank_transfer' ||
-            paymentResponse.paymentMethod === 'cash'
-          ) {
-            // Для інших методів - на сторінку успіху
-            router.push(`/orders/success?orderId=${orderData.id}&orderNumber=${orderData.orderNumber}`);
-          } else {
-            throw new Error('Invalid payment response');
-          }
-        } catch (paymentError) {
-          console.error('Payment creation failed:', paymentError);
-          // Не «Замовлення оформлено»: воно не оплачене, і без оплати за годину скасується
-          const reason =
-            'Сторінка оплати не відкрилась, замовлення не оплачене й за годину скасується. ' +
-            'Оформіть його ще раз або напишіть нам — допоможемо.';
-          router.push(
-            `/payment/failed/${orderData.id}?orderNumber=${encodeURIComponent(orderData.orderNumber)}` +
-              `&reason=${encodeURIComponent(reason)}`
-          );
+        if (!totalAmount || totalAmount <= 0) {
+          throw new Error('Invalid total amount');
         }
+        const paymentResponse = await paymentApi.createPayment({
+          orderId: orderData.id,
+          amount: totalAmount,
+          paymentMethod: formData.paymentMethod as 'liqpay' | 'monobank' | 'bank_transfer',
+          customerEmail: formData.guestEmail,
+          returnUrl: `${window.location.origin}/payment/success/${orderData.id}?orderId=${orderData.id}`,
+        });
+
+        if (paymentResponse.paymentMethod === 'liqpay' && paymentResponse.html) {
+          // Для LiqPay створюємо форму і відправляємо
+          const div = document.createElement('div');
+          div.innerHTML = paymentResponse.html;
+          document.body.appendChild(div);
+          const form = div.querySelector('form');
+          if (form) {
+            form.submit();
+          } else {
+            throw new Error('LiqPay form not found');
+          }
+        } else if (paymentResponse.paymentMethod === 'monobank' && paymentResponse.paymentUrl) {
+          // Для Monobank - просто редірект
+          window.location.href = paymentResponse.paymentUrl;
+        } else if (
+          paymentResponse.paymentMethod === 'bank_transfer' ||
+          paymentResponse.paymentMethod === 'cash'
+        ) {
+          // Для інших методів - на сторінку успіху
+          router.push(`/orders/success?orderId=${orderData.id}&orderNumber=${orderData.orderNumber}`);
+        } else {
+          throw new Error('Invalid payment response');
+        }
+      } catch (paymentError) {
+        console.error('Payment creation failed:', paymentError);
+        // Не «Замовлення оформлено»: воно не оплачене, і без оплати за годину скасується
+        const reason =
+          'Сторінка оплати не відкрилась, замовлення не оплачене й за годину скасується. ' +
+          'Оформіть його ще раз або напишіть нам — допоможемо.';
+        router.push(
+          `/payment/failed/${orderData.id}?orderNumber=${encodeURIComponent(orderData.orderNumber)}` +
+            `&reason=${encodeURIComponent(reason)}`
+        );
       }
     },
     onError: (err) => {
@@ -199,7 +194,7 @@ export const useCheckout = () => {
     // навіть для авторизованих користувачів, бо це актуальні дані доставки
     const backendData = {
       ...data,
-      paymentMethod: data.paymentMethod === 'cash_on_delivery' ? ('cash' as const) : ('card' as const),
+      paymentMethod: 'card' as const,
       discountCode: data.discountCode || undefined,
       // Завжди передаємо дані з форми як guest дані
       guestEmail: data.guestEmail || userProfile?.email,

@@ -42,7 +42,7 @@ export const checkoutSchema = z
     deliveryMethod: z.enum(['nova_poshta', 'courier', 'ukr_poshta', 'other'], {
       required_error: 'Виберіть спосіб доставки',
     }),
-    paymentMethod: z.enum(['cash_on_delivery', 'liqpay', 'monobank'], {
+    paymentMethod: z.enum(['liqpay', 'monobank'], {
       required_error: 'Виберіть спосіб оплати',
     }),
     shippingAddress: shippingAddressSchema,

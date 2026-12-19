@@ -1,23 +1,15 @@
-// Оплата карткою онлайн вмикається прапорцем, коли токен monobank уже на сервері; реквізити ФОП — з env Vercel.
+// Оплата в чекауті: з 2026-12-19 лише картка онлайн (накладений платіж власник прибрав); реквізити ФОП — з env Vercel.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { defaultPaymentMethod, paymentMethodsFor } from '../src/features/checkout/paymentMethods.ts';
+import { DEFAULT_PAYMENT_METHOD, PAYMENT_METHODS } from '../src/features/checkout/paymentMethods.ts';
 import { sellerRows, telHref } from '../src/shared/config/seller.ts';
 
-test('without the card flag checkout offers only payment on delivery', () => {
+test('checkout offers only card payment online, already selected', () => {
   assert.deepEqual(
-    paymentMethodsFor(false).map((method) => method.value),
-    ['cash_on_delivery']
+    PAYMENT_METHODS.map((method) => method.value),
+    ['monobank']
   );
-  assert.equal(defaultPaymentMethod(false), 'cash_on_delivery');
-});
-
-test('with the card flag card payment comes first and is preselected', () => {
-  assert.deepEqual(
-    paymentMethodsFor(true).map((method) => method.value),
-    ['monobank', 'cash_on_delivery']
-  );
-  assert.equal(defaultPaymentMethod(true), 'monobank');
+  assert.equal(DEFAULT_PAYMENT_METHOD, 'monobank');
 });
 
 test('seller details skip what is not filled in yet, never show placeholders', () => {

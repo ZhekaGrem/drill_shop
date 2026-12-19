@@ -12,9 +12,6 @@ export const seller: Seller = {
   phone: process.env.NEXT_PUBLIC_SELLER_PHONE ?? '',
 };
 
-/** Оплата карткою онлайн: вмикати, коли токен monobank ФОП уже на сервері */
-export const cardPaymentEnabled = process.env.NEXT_PUBLIC_CARD_PAYMENT === 'on';
-
 export const sellerRows = (details: Seller, email: string) =>
   [
     { label: 'Продавець', value: details.name },

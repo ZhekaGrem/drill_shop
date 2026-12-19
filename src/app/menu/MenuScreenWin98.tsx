@@ -67,7 +67,7 @@ export function MenuScreenWin98({ account }: MenuScreenWin98Props) {
             />
             <ListRow
               title="Доставка та оплата"
-              hint="Нова Пошта, картка, накладений платіж"
+              hint="Нова Пошта, оплата карткою онлайн"
               media={<Win98Icon name="truck" />}
               href="/delivery-and-payment"
             />

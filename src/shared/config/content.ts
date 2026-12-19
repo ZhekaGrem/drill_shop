@@ -97,7 +97,7 @@ export const content = {
     // Рядок довіри під героєм — три факти, які людина хоче знати ДО каталогу
     trust: [
       { label: 'Нова Пошта', hint: 'Відправка за 3-7 днів' },
-      { label: 'Оплата як зручно', hint: 'Картка онлайн або накладений платіж' },
+      { label: 'Оплата карткою онлайн', hint: 'Apple Pay, Google Pay, Visa, Mastercard' },
       { label: '14 днів на повернення', hint: 'Непоношений мерч — без питань' },
     ],
 
@@ -124,13 +124,7 @@ export const content = {
     {
       id: 'card',
       title: 'Оплата карткою',
-      hint: 'Visa та Mastercard через Plata by Mono.',
-      href: '/delivery-and-payment',
-    },
-    {
-      id: 'cod',
-      title: 'Накладений платіж',
-      hint: 'Розрахунок при отриманні. Комісія за накладений платіж не стягується.',
+      hint: 'Apple Pay, Google Pay, Visa та Mastercard через Plata by mono.',
       href: '/delivery-and-payment',
     },
     {
