@@ -227,6 +227,8 @@
     // карток стояв на різних вертикалях.
     &__images {
       display: flex;
+      // Сцена вужча за картку на широких екранах — без цього фото стояло біля лівого краю
+      justify-content: center;
       width: 100%;
       padding: var(--space-8);
       background: var(--surface-card);

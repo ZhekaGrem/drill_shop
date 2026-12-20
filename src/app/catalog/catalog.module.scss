@@ -72,6 +72,11 @@
     grid-template-columns: 1fr;
     gap: var(--space-4);
   }
+
+  // Великі телефони й малі планшети: одна картка 4:5 була б вищою за екран
+  @media (min-width: 600px) and (max-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 // ============ Стани ============
@@ -155,7 +160,7 @@
     border-radius: var(--border-radius-md);
 
     @media (max-width: 768px) {
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 4 / 5;
     }
   }
 
