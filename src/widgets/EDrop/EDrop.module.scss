@@ -165,6 +165,15 @@
   }
 }
 
+// Дрібний червоний рядок під трьома альбомами
+.note {
+  margin: var(--space-3) 0 0;
+  text-align: center;
+  color: var(--error);
+  font-size: var(--text-sm);
+  line-height: 1.4;
+}
+
 .soon {
   margin: 0;
   color: var(--text-secondary);
@@ -306,6 +315,14 @@
   font-family: tahoma, verdana, arial, sans-serif;
   font-size: 13px;
   color: #000;
+}
+
+.winNote {
+  margin: var(--space-2) 0 0;
+  padding: 0 var(--space-2);
+  color: #c00000;
+  font-size: 11px;
+  line-height: 1.4;
 }
 
 .winMeta {
