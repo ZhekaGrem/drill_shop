@@ -5,6 +5,7 @@ import { Button } from '@/shared/components/Button/Button';
 import { PromoCodeInput } from '../../PromoCodeInput/PromoCodeInput';
 import { CartItemsList } from './CartItemsList';
 import { OrderTotals } from './OrderTotals';
+import { DELAY_NOTICE } from '../../../orderNotice';
 import styles from '../CheckoutForm.module.scss';
 
 interface OrderSummaryProps {
@@ -56,6 +57,10 @@ export const OrderSummary = ({
         </div>
 
         <OrderTotals subtotal={totalAmount} discount={appliedDiscount} />
+
+        <p className={styles.delayNotice} role="note">
+          {DELAY_NOTICE}
+        </p>
 
         <Checkbox
           label="Не дзвонити для уточнення"

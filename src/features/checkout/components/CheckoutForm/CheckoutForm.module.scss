@@ -379,6 +379,16 @@
   display: block;
   margin: 2px;
 }
+// Червоне попередження про строки (до 14 днів): видно і на десктопі, і на телефоні,
+// одразу під підсумком, щоб покупець прочитав його до кнопки «Замовити».
+.delayNotice {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  font-weight: var(--fw-medium);
+  color: var(--error);
+}
+
 .phoneOnly {
   display: none;
 }
