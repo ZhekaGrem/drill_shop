@@ -36,7 +36,7 @@ export const ReleaseHero = ({ titleTag = 'h1' }: ReleaseHeroProps) => {
   if (design === 'win98') return <ReleaseHeroWin98 titleTag={titleTag} />;
 
   return (
-    <section id="release" className={styles.hero}>
+    <section id="release" className={`${styles.hero} ${styles.heroCompact}`}>
       <div className={styles.heroText}>
         <TitleTag className={styles.heroTitle}>{EDROP.artist}</TitleTag>
         <p className={styles.heroSubtitle}>Три альбоми «Дріл». Реліз {formatReleaseDate(EDROP.releaseDate)}</p>
