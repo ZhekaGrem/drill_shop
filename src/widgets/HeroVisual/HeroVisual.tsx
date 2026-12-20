@@ -55,6 +55,13 @@ type Props = {
    * область вікна). Інші дизайни її не передають: там крапка стоїть над сценою, як і раніше.
    */
   stageOverlay?: ReactNode;
+  /**
+   * Розмір стенда замість дефолтних 440px (картки мерчу на /yedrop: стенд заповнює квадрат картки,
+   * тож передають 100%). Інлайн-змінна перебиває --stage-size із .visual.
+   */
+  stageSize?: string;
+  /** Без примітки про друк під сценою (картки, де під сценою стоїть власний підпис) */
+  compact?: boolean;
 };
 
 export const HeroVisual = ({
@@ -65,6 +72,8 @@ export const HeroVisual = ({
   switcherWidth = 'stage',
   motionPreview,
   stageOverlay,
+  stageSize,
+  compact = false,
 }: Props) => {
   const siteDesign = useDesign();
   // DesignClock owns the schedule; the gallery can still pin a specific animation.
@@ -123,7 +132,9 @@ export const HeroVisual = ({
   if (!active) return null;
 
   return (
-    <div className={styles.visual}>
+    <div
+      className={styles.visual}
+      style={stageSize ? ({ '--stage-size': stageSize } as CSSProperties) : undefined}>
       {/* data-win98-stage — мітка для дизайну Windows 98 (windows-hero.module.scss), сама нічого не стилізує */}
       <div ref={ref} className={styles.stage} data-win98-stage="" {...dragHandlers}>
         {/* Підсвітка-«стенд» під обʼєктом: предмет стоїть на поверхні,
@@ -172,7 +183,7 @@ export const HeroVisual = ({
         </SceneErrorBoundary>
       </div>
 
-      {active.printNote && <p className={styles.printNote}>{active.printNote}</p>}
+      {active.printNote && !compact && <p className={styles.printNote}>{active.printNote}</p>}
 
       {switcher === 'compass' && soloItem === null && (
         <CompassSwitcher

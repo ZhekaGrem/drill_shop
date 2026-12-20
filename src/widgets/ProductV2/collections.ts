@@ -74,6 +74,19 @@ export const capsuleStyle = (labelColor: string | null, design?: DesignId): CSSP
  * Прихованість лишається чинною там, де вона й була задумана: на головній
  * (герої) і в каталозі. Тут вона свідомо не діє.
  */
+/**
+ * «1 дизайн / 2 дизайни / 5 дизайнів». Форму обирає ОСТАННЯ цифра, а не саме число: умова `n < 5` давала
+ * «22 дизайнів» замість «22 дизайни». Другий виняток — 11-14, де завжди родовий множини.
+ */
+export const pluralDesigns = (n: number): string => {
+  const last = n % 10;
+  const teen = n % 100;
+  if (teen >= 11 && teen <= 14) return 'дизайнів';
+  if (last === 1) return 'дизайн';
+  if (last >= 2 && last <= 4) return 'дизайни';
+  return 'дизайнів';
+};
+
 export const otherCollections = (
   collections: CollectionDef[] | undefined,
   currentKey: string | undefined

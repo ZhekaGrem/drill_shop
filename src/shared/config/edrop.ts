@@ -49,7 +49,7 @@ export const EDROP: {
   description: string;
   /** ISO-дата релізу: до неї там, де посилань ще немає, сторінка каже, коли вони з'являться */
   releaseDate: string;
-  /** Мить релізу — північ за Києвом; від неї рахує таймер у шапці */
+  /** Мить релізу — 14:00 за Києвом 1 січня (рішення власника 2026-12-20); від неї рахує таймер у шапці */
   releaseAt: string;
   /** false — сторінка живе лише за прямим посиланням (noindex); true — індексується */
   published: boolean;
@@ -64,7 +64,7 @@ export const EDROP: {
   description:
     'Трилогія «Дріл» Ніжної Оксани: I, II і III на YouTube Music, Spotify та Apple Music, мерч на ye-dril.com.',
   releaseDate: '2027-01-01',
-  releaseAt: '2027-01-01T00:00:00+02:00',
+  releaseAt: '2027-01-01T14:00:00+02:00',
   published: false,
   showOnHome: true,
   albums: [

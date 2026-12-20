@@ -60,13 +60,13 @@ test('the release date reads in Ukrainian', () => {
   assert.match(formatReleaseDate('2027-01-01'), /1 січня 2027/);
 });
 
-test('the countdown counts days and a clock down to Kyiv midnight of release day, and stops at zero', () => {
+test('the countdown counts days and a clock down to 14:00 Kyiv time on release day, and stops at zero', () => {
   const release = new Date(EDROP.releaseAt);
-  assert.equal(release.toISOString(), '2026-12-31T22:00:00.000Z');
+  assert.equal(release.toISOString(), '2027-01-01T12:00:00.000Z');
   const left = countdownTo(release, new Date('2026-12-19T20:45:55+02:00'));
-  assert.deepEqual(left, { days: 12, hours: 3, minutes: 14, seconds: 5 });
-  assert.equal(formatCountdown(left), '12 дн · 03:14:05');
+  assert.deepEqual(left, { days: 12, hours: 17, minutes: 14, seconds: 5 });
+  assert.equal(formatCountdown(left), '12 дн · 17:14:05');
   assert.equal(formatCountdown({ days: 0, hours: 0, minutes: 9, seconds: 7 }), '00:09:07');
-  assert.equal(countdownTo(release, new Date('2027-01-01T00:00:00+02:00')), null);
+  assert.equal(countdownTo(release, new Date('2027-01-01T14:00:00+02:00')), null);
   assert.equal(countdownTo(release, new Date('2027-02-01T00:00:00+02:00')), null);
 });
