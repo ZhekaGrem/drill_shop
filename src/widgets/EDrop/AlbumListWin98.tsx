@@ -13,7 +13,7 @@ import styles from './EDrop.module.scss';
 export const AlbumListWin98 = () => (
   <Win98Window
     as="h1"
-    title={EDROP.artist}
+    title={EDROP.headline}
     status={
       <>
         Реліз {formatReleaseDate(EDROP.releaseDate)} · <Countdown />

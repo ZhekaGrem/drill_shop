@@ -31,7 +31,7 @@ export const ReleaseHeroWin98 = ({ titleTag = 'h1' }: ReleaseHeroWin98Props) => 
   return (
     <section id="release" className={`${styles.hero} ${windows.hero}`} data-store-window="">
       <Windows98WindowBar>
-        <TitleTag>{EDROP.artist}</TitleTag>
+        <TitleTag>{EDROP.headline}</TitleTag>
       </Windows98WindowBar>
       <div className={`${styles.heroText} ${windows.heroText}`}>
         <p className={`${styles.heroSubtitle} ${windows.heroSubtitle}`}>

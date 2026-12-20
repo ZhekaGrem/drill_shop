@@ -685,6 +685,8 @@ body[data-bottom-nav='always'] {
    завдань). */
 [data-store-desktop] {
   padding-bottom: var(--radio-bar-space);
+  /* Плавно, коли смуга радіо відпливає на /yedrop */
+  transition: padding-bottom 0.6s ease;
 }
 
 /* Фокус із клавіатури і переходи за якорем не ховають ціль під смугою */
@@ -695,6 +697,12 @@ html {
 /* Капсула Cupertino висить на 8px над низом екрана: 8px відступу + 8px повітря */
 [data-design='cupertino'] {
   --radio-bar-space: calc(var(--radio-bar-height) + 2px + 16px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Смуга відпливла з екрана (сторінка релізу /yedrop, RadioBar ставить атрибут): місце під нею не тримаємо.
+   Специфічність html[attr] вища за :root і за [data-design], тож правило перемагає обидва. */
+html[data-radio-bar='hidden'] {
+  --radio-bar-space: 0px;
 }
 
 /* === ТИПОГРАФІКА === */

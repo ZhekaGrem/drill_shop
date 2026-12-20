@@ -41,7 +41,10 @@ const SEARCH_LINKS: Record<StreamingPlatform, string> = {
 
 export const EDROP: {
   path: string;
+  /** Артистка — для метаданих, alt і aria */
   artist: string;
+  /** Що написано великими літерами в шапці /yedrop і в герої на головній (рішення власника 2026-12-20) */
+  headline: string;
   title: string;
   description: string;
   /** ISO-дата релізу: до неї там, де посилань ще немає, сторінка каже, коли вони з'являться */
@@ -56,6 +59,7 @@ export const EDROP: {
 } = {
   path: '/yedrop',
   artist: 'Ніжна Оксана',
+  headline: 'Чиньджи Риньджи',
   title: 'Ніжна Оксана — Дріл I, II, III',
   description:
     'Трилогія «Дріл» Ніжної Оксани: I, II і III на YouTube Music, Spotify та Apple Music, мерч на ye-dril.com.',

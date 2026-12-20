@@ -4,6 +4,11 @@
   display: none;
 }
 
+/* Смуга радіо відпливла (/yedrop, RadioBar ставить атрибут): знизу лишається сама панель завдань */
+html[data-design='win98'][data-radio-bar='hidden'] {
+  --radio-bar-space: calc(var(--win-taskbar-height) + env(safe-area-inset-bottom, 0px));
+}
+
 html[data-design='win98'] {
   --win-taskbar-height: 58px;
   /* Смуга Радіо Цибулі стоїть над панеллю завдань (widgets/RadioBar) */

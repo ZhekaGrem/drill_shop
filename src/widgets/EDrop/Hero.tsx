@@ -8,7 +8,7 @@ import styles from './EDrop.module.scss';
 
 export const Hero = () => (
   <header className={styles.hero}>
-    <h1 className={styles.heroTitle}>{EDROP.artist}</h1>
+    <h1 className={styles.heroTitle}>{EDROP.headline}</h1>
     <p className={styles.heroDate}>Реліз {formatReleaseDate(EDROP.releaseDate)}</p>
     <p className={styles.heroCountdown}>
       <Countdown />

@@ -38,7 +38,7 @@ export const ReleaseHero = ({ titleTag = 'h1' }: ReleaseHeroProps) => {
   return (
     <section id="release" className={`${styles.hero} ${styles.heroCompact}`}>
       <div className={styles.heroText}>
-        <TitleTag className={styles.heroTitle}>{EDROP.artist}</TitleTag>
+        <TitleTag className={styles.heroTitle}>{EDROP.headline}</TitleTag>
         <p className={styles.heroSubtitle}>Три альбоми «Дріл». Реліз {formatReleaseDate(EDROP.releaseDate)}</p>
         <div className={styles.heroActions}>
           <Button size="lg" variant="primary" onClick={() => router.push(EDROP.path)}>
