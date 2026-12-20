@@ -55,8 +55,6 @@ export const EDROP: {
   published: boolean;
   /** Герой релізу з вінілом над колекціями на головній (веде на /yedrop, тож відкриває сторінку публіці) */
   showOnHome: boolean;
-  /** Дрібний червоний рядок під трьома альбомами (слово власника 2026-12-20) */
-  note: string;
   albums: EDropAlbum[];
 } = {
   path: '/yedrop',
@@ -69,7 +67,6 @@ export const EDROP: {
   releaseAt: '2027-01-01T14:00:00+02:00',
   published: false,
   showOnHome: true,
-  note: 'Кожному, хто послухає, кріньч у подарунок',
   albums: [
     {
       key: 'vol-1',

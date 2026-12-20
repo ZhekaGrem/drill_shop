@@ -54,6 +54,5 @@ export const AlbumListWin98 = () => (
         );
       })}
     </ol>
-    <p className={styles.winNote}>{EDROP.note}</p>
   </Win98Window>
 );

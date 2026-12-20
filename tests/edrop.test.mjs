@@ -56,10 +56,6 @@ test('pickRandom gives distinct items, never more than available, and follows th
   assert.equal(new Set(random).size, 3);
 });
 
-test('the drop carries the small red note under the albums', () => {
-  assert.equal(EDROP.note, 'Кожному, хто послухає, кріньч у подарунок');
-});
-
 test('the release date reads in Ukrainian', () => {
   assert.match(formatReleaseDate('2027-01-01'), /1 січня 2027/);
 });

@@ -53,12 +53,9 @@ const AlbumCard = ({ album, index }: { album: EDropAlbum; index: number }) => {
 };
 
 export const AlbumList = () => (
-  <>
-    <ol className={styles.albums}>
-      {EDROP.albums.map((album, index) => (
-        <AlbumCard key={album.key} album={album} index={index} />
-      ))}
-    </ol>
-    <p className={styles.note}>{EDROP.note}</p>
-  </>
+  <ol className={styles.albums}>
+    {EDROP.albums.map((album, index) => (
+      <AlbumCard key={album.key} album={album} index={index} />
+    ))}
+  </ol>
 );
