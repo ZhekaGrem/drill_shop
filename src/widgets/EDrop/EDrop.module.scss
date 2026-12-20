@@ -15,6 +15,12 @@
   font-size: var(--text-5xl);
   line-height: 1;
   letter-spacing: -0.03em;
+  // Заголовок одним рядком і на телефоні: розмір від ширини екрана, без переносу (рішення власника)
+  white-space: nowrap;
+
+  @media (max-width: 768px) {
+    font-size: clamp(1.5rem, 8.2vw, var(--text-5xl));
+  }
 }
 
 .heroDate {
