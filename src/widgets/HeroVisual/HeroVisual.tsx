@@ -134,6 +134,7 @@ export const HeroVisual = ({
   return (
     <div
       className={styles.visual}
+      data-custom-stage={stageSize ? '' : undefined}
       style={stageSize ? ({ '--stage-size': stageSize } as CSSProperties) : undefined}>
       {/* data-win98-stage — мітка для дизайну Windows 98 (windows-hero.module.scss), сама нічого не стилізує */}
       <div ref={ref} className={styles.stage} data-win98-stage="" {...dragHandlers}>

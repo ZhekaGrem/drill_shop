@@ -1,7 +1,7 @@
 // src/widgets/EDrop/MerchGrid.tsx
 // «Мерч» на /yedrop: усі видимі колекції, кожна — 3D-сцена, що крутиться, як герої на головній, і гортає свої
 // дизайни по колу щосекунди (рішення власника 2026-12-20). Без підписів і без мініатюр: у правому верхньому
-// куті картки маленька кругла кнопка «!», яка веде на той товар, що зараз на сцені. Навести курсор або
+// куті картки маленька кругла кнопка з торбинкою (та сама, що й кошик у шапці), яка веде на той товар, що зараз на сцені. Навести курсор або
 // сфокусувати — гортання стає, щоб клікнути саме те, що бачиш.
 // Щоб не класти телефон, сцена живе лише поки картка на екрані й поки є слот (scene-budget.ts).
 'use client';
@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { IconExclamationMark } from '@tabler/icons-react';
+import { IconShoppingBag } from '@tabler/icons-react';
 import { useInView } from 'react-intersection-observer';
 import { Section } from '@/shared/components/Section/Section';
 import { Win98Window } from '@/shared/components/Windows98/Win98Window';
@@ -57,8 +57,8 @@ const MerchCard = ({ col }: { col: CollectionDef }) => {
           href={`/v2/a/${active}`}
           className={styles.merchGo}
           aria-label={`${col.title}${design ? ` — ${design.label}` : ''}: до товару`}
-          title="До товару">
-          <IconExclamationMark size={20} stroke={2.4} aria-hidden="true" />
+          title="Купити">
+          <IconShoppingBag size={20} stroke={2} aria-hidden="true" />
         </Link>
         <div className={styles.merchScene}>
           {live && design ? (
