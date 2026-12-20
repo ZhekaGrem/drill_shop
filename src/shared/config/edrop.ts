@@ -59,7 +59,7 @@ export const EDROP: {
 } = {
   path: '/yedrop',
   artist: 'Ніжна Оксана',
-  headline: 'Чиньджи Риньджи',
+  headline: 'Чінджі Рінджі',
   title: 'Ніжна Оксана — Дріл I, II, III',
   description:
     'Трилогія «Дріл» Ніжної Оксани: I, II і III на YouTube Music, Spotify та Apple Music, мерч на ye-dril.com.',
