@@ -1,5 +1,5 @@
 import { Controller, UseFormReturn } from 'react-hook-form';
-import { Input, PhoneInput, TelegramInput } from '@/shared/components/Input';
+import { EmailInput, Input, PhoneInput, TelegramInput } from '@/shared/components/Input';
 import styles from '../CheckoutForm.module.scss';
 
 interface ContactInfoSectionProps {
@@ -43,12 +43,21 @@ export const ContactInfoSection = ({ form, showEmail = true }: ContactInfoSectio
       </div>
 
       {showEmail && (
-        <Input
-          type="email"
-          label="Email"
-          placeholder="your@email.com"
-          error={emailError}
-          {...register('guestEmail')}
+        <Controller
+          control={control}
+          name="guestEmail"
+          render={({ field }) => (
+            <EmailInput
+              ref={field.ref}
+              label="Email"
+              required
+              description="Сюди прийде чек"
+              error={emailError}
+              value={field.value ?? ''}
+              onChange={field.onChange}
+              onBlur={field.onBlur}
+            />
+          )}
         />
       )}
 

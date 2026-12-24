@@ -1,6 +1,7 @@
 // src/features/checkout/types.ts - IMPROVED VALIDATION
 import { z } from 'zod';
 import { getTelegramHandleError, normalizeTelegramHandle } from '@/shared/utils/telegram-handle';
+import { getEmailError, normalizeEmail } from '@/shared/utils/email';
 
 // Delivery data schema
 export const deliveryDataSchema = z.object({
@@ -24,11 +25,14 @@ export const shippingAddressSchema = z.object({
 // Main checkout schema with conditional validation
 export const checkoutSchema = z
   .object({
+    // Обовʼязковий (власник 2026-12-24): на нього йде фіскальний чек, а без нього платіж не створювався
     guestEmail: z
       .string()
-      .optional()
-      .refine((val) => !val || z.string().email().safeParse(val).success, {
-        message: 'Неправильний формат email',
+      .default('')
+      .transform(normalizeEmail)
+      .superRefine((value, ctx) => {
+        const error = getEmailError(value);
+        if (error) ctx.addIssue({ code: z.ZodIssueCode.custom, message: error });
       }),
     // Обовʼязковий: «@» першим ставить сама форма, тут — фінальна перевірка формату
     guestTelegram: z

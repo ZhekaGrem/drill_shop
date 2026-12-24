@@ -1,0 +1,40 @@
+// Підказки пошти під полем: картка токенами, щоб усі скіни малювали її самі
+.wrap {
+  position: relative;
+}
+
+.list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin: var(--space-1) 0 0;
+  padding: var(--space-1) 0;
+  list-style: none;
+  background: var(--surface-card);
+  border: var(--border-width) solid var(--border-subtle);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-md);
+  max-height: 264px;
+  overflow: auto;
+}
+
+.item {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-base);
+  line-height: 1.3;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+
+  &[aria-selected='true'] {
+    background: var(--surface-muted);
+  }
+}
+
+.local {
+  font-weight: var(--fw-bold);
+}
+
+.domain {
+  color: var(--text-secondary);
+}
