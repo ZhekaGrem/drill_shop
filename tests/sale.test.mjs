@@ -20,8 +20,11 @@ test("five garments, 23 pieces, the owner's stock per size", () => {
   assert.deepEqual(by['rozprodazh-tee-shchilnyi-dril-bila'].stock, { M: 1, L: 2, XL: 1 });
 });
 
-test('old prices for now: tees 1200, hoodies 2500', () => {
-  for (const p of sale.products) assert.equal(p.price, p.garment === 'hoodie' ? 2500 : 1200, p.slug);
+test('sale prices (owner 2026-12-24): tees 777, hoodies 1777, old prices struck through', () => {
+  for (const p of sale.products) {
+    assert.equal(p.price, p.garment === 'hoodie' ? 1777 : 777, p.slug);
+    assert.equal(p.oldPrice, p.garment === 'hoodie' ? 2500 : 1200, p.slug);
+  }
 });
 
 test('every product has a versioned texture and poster, a model and only known sizes', () => {
