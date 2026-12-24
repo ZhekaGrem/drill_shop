@@ -11,9 +11,8 @@ import { useInView } from 'react-intersection-observer';
 import { Button } from '@/shared/components/Button/Button';
 import { useCart } from '@/features/cart/hooks/useCart';
 import { SALE } from '@/shared/config/sale';
-import { modelFor, sizesInStock, stockTotal } from '@/shared/config/sale-stock';
+import { discountPercent, formatUah, modelFor, sizesInStock, stockTotal } from '@/shared/config/sale-stock';
 import type { SaleProduct, SaleSize } from '@/shared/config/sale-stock';
-import { formatPrice } from '@/shared/utils/format';
 import { useSceneBudget } from '@/widgets/EDrop/scene-budget';
 import { HeroVisual } from '@/widgets/HeroVisual/HeroVisual';
 import type { Design } from '@/widgets/HeroVisual/designs';
@@ -40,6 +39,7 @@ export const SaleCard = ({ product, live }: { product: SaleProduct; live?: LiveP
   const selected = picked && (stock[picked] ?? 0) > 0 ? picked : (sizesInStock(stock)[0] ?? null);
   const variant = live?.variants.find((v) => v.size === selected);
   const canBuy = Boolean(variant && variant.stock > 0);
+  const discount = discountPercent(price, product.oldPrice);
 
   const design = useMemo<Design>(
     () => ({
@@ -89,8 +89,10 @@ export const SaleCard = ({ product, live }: { product: SaleProduct; live?: LiveP
       <div className={styles.body}>
         <h2 className={styles.name}>{product.name}</h2>
         <p className={styles.priceRow}>
-          {product.oldPrice != null && <s className={styles.oldPrice}>{formatPrice(product.oldPrice)}</s>}
-          <span className={styles.price}>{formatPrice(price)}</span>
+          {product.oldPrice != null && <s className={styles.oldPrice}>{formatUah(product.oldPrice)}</s>}
+          <span className={styles.price}>{formatUah(price)}</span>
+          {/* Знижка у відсотках, червоним — щоб люди бачили (власник 2026-12-24) */}
+          {discount != null && <span className={styles.discount}>−{discount}%</span>}
         </p>
         <p className={styles.left}>{soldOut ? 'Усе розібрали' : `Лишилось ${total} шт.`}</p>
 

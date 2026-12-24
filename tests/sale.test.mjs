@@ -2,7 +2,15 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { SALE_SIZES, modelFor, sizesInStock, stockTotal } from '../src/shared/config/sale-stock.ts';
+import {
+  SALE_ENDS_AT,
+  SALE_SIZES,
+  discountPercent,
+  formatUah,
+  modelFor,
+  sizesInStock,
+  stockTotal,
+} from '../src/shared/config/sale-stock.ts';
 
 const sale = JSON.parse(readFileSync(new URL('../src/shared/config/sale.json', import.meta.url), 'utf8'));
 const by = Object.fromEntries(sale.products.map((p) => [p.slug, p]));
@@ -20,11 +28,25 @@ test("five garments, 23 pieces, the owner's stock per size", () => {
   assert.deepEqual(by['rozprodazh-tee-shchilnyi-dril-bila'].stock, { M: 1, L: 2, XL: 1 });
 });
 
-test('sale prices (owner 2026-12-24): tees 777, hoodies 1777, old prices struck through', () => {
+test('sale prices (owner 2026-12-24): tees 666, hoodies 1666, old prices struck through', () => {
   for (const p of sale.products) {
-    assert.equal(p.price, p.garment === 'hoodie' ? 1777 : 777, p.slug);
+    assert.equal(p.price, p.garment === 'hoodie' ? 1666 : 666, p.slug);
     assert.equal(p.oldPrice, p.garment === 'hoodie' ? 2500 : 1200, p.slug);
   }
+});
+
+test('discount in whole percent next to the price; prices formatted the same on server and client', () => {
+  assert.equal(discountPercent(1666, 2500), 33);
+  assert.equal(discountPercent(666, 1200), 45);
+  assert.equal(discountPercent(666, null), null);
+  assert.equal(discountPercent(1200, 1200), null);
+  assert.equal(formatUah(1666), '1\u00a0666\u00a0грн');
+  assert.equal(formatUah(666), '666\u00a0грн');
+  assert.equal(formatUah(12345), '12\u00a0345\u00a0грн');
+});
+
+test('the sale ends at New Year, Kyiv time', () => {
+  assert.equal(new Date(SALE_ENDS_AT).toISOString(), '2026-12-31T22:00:00.000Z');
 });
 
 test('every product has a versioned texture and poster, a model and only known sizes', () => {

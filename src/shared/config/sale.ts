@@ -3,6 +3,7 @@
 // ціни поки старі (футболка 1200, боба 2500). Джерело товарів — sale.json (назви, ціни, залишок на розмір;
 // mapUrl/fallback пишуть scripts/sale/build-textures.py і publish-posters.cjs). Копія сторінки — тут.
 import manifest from './sale.json';
+import { SALE_ENDS_AT } from './sale-stock';
 import type { SaleProduct, SaleSize } from './sale-stock';
 
 export const SALE = {
@@ -10,7 +11,9 @@ export const SALE = {
   /** Надзаголовок: бренд розділу, цензурою, як скрізь на сайті («є. ***») */
   eyebrow: 'Проклятий ***',
   title: 'Різдвяний розпродаж «Торчин»',
-  lead: 'Останні штуки з наявності. Що є, те є — хто перший.',
+  lead: 'Розпродаж до Нового року. Що є, те є — хто перший.',
+  /** Кінець розпродажу: таймер у шапці тікає до цієї миті */
+  endsAt: SALE_ENDS_AT,
   /** Метаопис сторінки */
   description: 'Проклятий ***: різдвяний розпродаж футболок і боб з наявності, кожна річ у 3D.',
   /** Підпис кнопки, поки колекції ще нема в БД (до фази activate) */
