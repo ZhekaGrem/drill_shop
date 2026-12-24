@@ -43,6 +43,10 @@ const bootScript =
   `else if(ds==='streetwear'){t='dark';}` +
   `else if(ds==='cupertino'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}` +
   `else{var h=new Date().getHours();t=h>=18||h<6?'dark':'light';}}` +
+  // Розпродаж (/rozprodazh, config/sale.ts): чорне тло з візерунком і темні токени ще до першого кадру,
+  // щоб не блимало світлим; природну тему лишаємо в data-theme-natural, SalePage повертає її на виході.
+  // Windows 98 — без цього: у нього нема темних токенів.
+  `if(location.pathname==='/rozprodazh'&&ds!=='win98'){d.setAttribute('data-theme-natural',t);t='dark';d.setAttribute('data-sale-bg','');}` +
   `d.setAttribute('data-theme',t);d.setAttribute('data-mantine-color-scheme',t);` +
   `}catch(e){}})();`;
 

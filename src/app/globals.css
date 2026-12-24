@@ -638,6 +638,15 @@ html {
   background: var(--gradient-page) fixed;
 }
 
+/* Розпродаж /rozprodazh (config/sale.ts, власник 2026-12-24): чорне тло з дрібними червоними
+   «елементами» (scripts/sale/build-pattern.cjs, плитка 240 px, напівпрозора в самому файлі).
+   Атрибут ставить boot-скрипт layout.tsx ще до першого кадру і SalePage при клієнтській
+   навігації; живе тут, а не в модулі, бо CSS-модуль не пускає селектор без локального класу. */
+html[data-sale-bg] {
+  background: var(--background-dark) url('/rozprodazh/pattern.webp') repeat;
+  background-size: 240px 240px;
+}
+
 /* …а body мусить бути прозорим, інакше html-фон не видно: Mantine фарбує body
    білим (background-color: var(--mantine-color-body), body 0-0-1). `html body`
    (0-0-2) перебиває його незалежно від порядку чанків у прод-бандлі. */
