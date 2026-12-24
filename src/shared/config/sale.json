@@ -30,8 +30,8 @@
       "price": 1666,
       "oldPrice": 2500,
       "texture": "hoodie-vershnyk-sira",
-      "mapUrl": "/3d/textures/rozprodazh/hoodie-vershnyk-sira.webp?v=b0b27d05f7b6",
-      "fallback": "/assets/img/rozprodazh/rozprodazh-hoodie-vershnyk-sira.webp?v=a970fab6c991",
+      "mapUrl": "/3d/textures/rozprodazh/hoodie-vershnyk-sira.webp?v=016713f6465e",
+      "fallback": "/assets/img/rozprodazh/rozprodazh-hoodie-vershnyk-sira.webp?v=8cf25a8825c4",
       "stock": {
         "L": 1
       }

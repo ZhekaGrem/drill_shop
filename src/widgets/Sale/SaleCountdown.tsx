@@ -30,7 +30,7 @@ export const SaleCountdown = ({ className }: { className?: string }) => {
   if (left === null) return <span className={className}>Розпродаж закінчився</span>;
   return (
     <span className={className}>
-      До Нового року <time dateTime={SALE.endsAt}>{formatCountdown(left)}</time>
+      До кінця розпродажу <time dateTime={SALE.endsAt}>{formatCountdown(left)}</time>
     </span>
   );
 };

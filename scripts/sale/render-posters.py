@@ -1,6 +1,6 @@
 """Постери різдвяного розпродажу: та сама сцена Blender, що в new-merch (build_scene), по одному рендеру переду
 і спини для кожного товару з sale.json — і нових текстур, і чинних «Проклятого» (фото карток для фази images).
-Blender --disable-autoexec -b -P scripts/sale/render-posters.py -- REPO
+Blender --disable-autoexec -b -P scripts/sale/render-posters.py -- REPO [--only=slug1,slug2]
 Пише 3d/artists/rozprodazh/renders/<slug>-{front,back}.png (1000², прозоре тло)."""
 import importlib.util, json, math, sys
 from pathlib import Path
@@ -9,6 +9,7 @@ import bpy
 
 args = sys.argv[sys.argv.index('--') + 1:]
 ROOT = Path(args[0]).resolve()
+ONLY = {s for a in args[1:] if a.startswith('--only=') for s in a[len('--only='):].split(',') if s}
 RENDERS = ROOT / '3d/artists/rozprodazh/renders'
 RENDERS.mkdir(parents=True, exist_ok=True)
 
@@ -20,6 +21,8 @@ spec.loader.exec_module(module)
 sale = json.loads((ROOT / 'src/shared/config/sale.json').read_text())
 by_kind = {}
 for product in sale['products']:
+    if ONLY and product['slug'] not in ONLY:
+        continue
     by_kind.setdefault(product['garment'], []).append(product)
 
 for kind, products in by_kind.items():

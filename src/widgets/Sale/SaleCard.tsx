@@ -107,7 +107,7 @@ export const SaleCard = ({ product, live }: { product: SaleProduct; live?: LiveP
                 aria-pressed={selected === size}
                 disabled={qty <= 0}
                 onClick={() => setPicked(size)}>
-                {size}
+                <span className={styles.sizeLabel}>{size}</span>
                 {qty > 0 && <small className={styles.count}>×{qty}</small>}
               </button>
             );

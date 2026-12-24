@@ -12,12 +12,16 @@ const RENDERS = path.join(FRONT, '3d/artists/rozprodazh/renders');
 const POSTERS = path.join(FRONT, 'public/assets/img/rozprodazh');
 const CATALOG = path.join(FRONT, '3d/artists/rozprodazh/catalog-images');
 const MANIFEST = path.join(FRONT, 'src/shared/config/sale.json');
+/** --only=slug1,slug2 — лише ці товари (перерендер однієї речі); без прапорця — усі */
+const onlyArg = process.argv.find((a) => a.startsWith('--only='));
+const ONLY = onlyArg ? onlyArg.slice('--only='.length).split(',').filter(Boolean) : [];
 
 (async () => {
   fs.mkdirSync(POSTERS, { recursive: true });
   fs.mkdirSync(CATALOG, { recursive: true });
   const sale = JSON.parse(fs.readFileSync(MANIFEST, 'utf8'));
   for (const p of sale.products) {
+    if (ONLY.length && !ONLY.includes(p.slug)) continue;
     const poster = path.join(POSTERS, `${p.slug}.webp`);
     await sharp(path.join(RENDERS, `${p.slug}-front.png`))
       .webp({ quality: 92 })

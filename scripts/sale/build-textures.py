@@ -5,7 +5,7 @@
 mapUrl з ?v= у src/shared/config/sale.json і звіт 3d/artists/rozprodazh/layout.json."""
 from pathlib import Path
 import hashlib, json, sys, unicodedata
-from PIL import Image
+from PIL import Image, ImageChops, ImageOps
 
 Image.MAX_IMAGE_PIXELS = None
 FRONT = Path(__file__).resolve().parents[2]
@@ -37,15 +37,28 @@ def raster(name):
     return trim(Image.open(PRINTS / f'{name}.png').convert('RGBA'))
 
 
+def ink_dark(im):
+    """Світла фарба для чорної тканини → чорна для сірої (поправка власника 2026-12-24): нейтральні пікселі
+    інвертуються (біла → майже чорна, сірий растр → темний), кольорові (червоний рот, зелені очі) лишаються."""
+    r, g, b, a = im.split()
+    hi = ImageChops.lighter(ImageChops.lighter(r, g), b)
+    lo = ImageChops.darker(ImageChops.darker(r, g), b)
+    neutral = ImageChops.subtract(hi, lo).point(lambda v: 255 if v < 40 else 0)
+    inv = ImageOps.invert(hi).point(lambda v: max(12, v))
+    rgb = Image.composite(Image.merge('RGB', (inv, inv, inv)), Image.merge('RGB', (r, g, b)), neutral)
+    rgb.putalpha(a)
+    return rgb
+
+
 BUILDS = {
     'tshirt-shchilnyi-dril-chorna': ('tshirt', 7, CLOTH['chorna'],
                                      lambda: {'front': raster('shd-chorna-hrudy'), 'back': raster('shd-chorna-spyna')}),
     'tshirt-shchilnyi-dril-bila': ('tshirt', 7, CLOTH['bila'],
                                    lambda: {'front': raster('shd-bila-hrudy'), 'back': raster('shd-bila-spyna')}),
-    # load() — як у конвеєрі new-merch: та сама фарба, що на чорній бобі
+    # load() — як у конвеєрі new-merch, але фарба чорна (ink_dark), бо тканина сіра
     'hoodie-vershnyk-sira': ('hoodie', 11, CLOTH['sira'],
-                             lambda: {'front': load(RIDER / 'front-print-4096x5120.png'),
-                                      'back': load(RIDER / 'back-upscaled-4104x5120.png')}),
+                             lambda: {'front': ink_dark(load(RIDER / 'front-print-4096x5120.png')),
+                                      'back': ink_dark(load(RIDER / 'back-upscaled-4104x5120.png'))}),
 }
 
 
