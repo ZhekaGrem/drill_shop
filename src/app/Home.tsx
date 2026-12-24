@@ -17,6 +17,8 @@ import { ServicesGroup } from '@/shared/components/ServicesGroup/ServicesGroup';
 import { HomeHeroes } from '@/widgets/HomeHeroes/HomeHeroes';
 import { ReleaseHero } from '@/widgets/HomeHeroes/ReleaseHero';
 import { ClosedHero } from '@/widgets/HomeHeroes/ClosedHero';
+import { SaleHomeHero } from '@/widgets/HomeHeroes/SaleHomeHero';
+import { SALE } from '@/shared/config/sale';
 import { CATALOG_HIDDEN } from '@/shared/config/holiday-pause';
 import { EDROP } from '@/shared/config/edrop';
 import { useCollections } from '@/widgets/ProductV2/useCollections';
@@ -96,7 +98,9 @@ const Home = () => {
   if (CATALOG_HIDDEN) {
     return (
       <Page>
-        <ReleaseHero />
+        {/* Розпродаж першим і з h1; реліз тоді — h2 */}
+        {SALE.showOnHome && <SaleHomeHero />}
+        <ReleaseHero titleTag={SALE.showOnHome ? 'h2' : 'h1'} />
         <ClosedHero />
       </Page>
     );
@@ -107,8 +111,12 @@ const Home = () => {
       <CategoriesInitializer />
 
       {/* Реліз «Дріл I–III» стоїть над колекціями й забирає h1; вимикається прапорцем у config/edrop.ts */}
-      {EDROP.showOnHome && <ReleaseHero />}
-      <HomeHeroes collections={visibleCollections} headingStart={EDROP.showOnHome ? 'h2' : 'h1'} />
+      {SALE.showOnHome && <SaleHomeHero />}
+      {EDROP.showOnHome && <ReleaseHero titleTag={SALE.showOnHome ? 'h2' : 'h1'} />}
+      <HomeHeroes
+        collections={visibleCollections}
+        headingStart={EDROP.showOnHome || SALE.showOnHome ? 'h2' : 'h1'}
+      />
 
       {win98 ? (
         <Win98Window title="Доставка · оплата · повернення" className={win98Window.trustWindow}>

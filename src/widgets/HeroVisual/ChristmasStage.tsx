@@ -1,16 +1,22 @@
 // src/widgets/HeroVisual/ChristmasStage.tsx
-// Сцена ялинки на стенді героя: ті самі підсвітка, тінь, лоадер і запобіжник, що й у VinylStage.
+// Стенди для процедурних сцен героїв (ялинка «Ми зачинені», знак розпродажу): ті самі підсвітка, тінь, лоадер і
+// запобіжник, що й у VinylStage. Сцена вантажиться окремим чанком, коли блок наближається до екрана.
 'use client';
 
 import { Suspense, lazy, useCallback, useState } from 'react';
+import type { ComponentType, LazyExoticComponent } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { SceneErrorBoundary } from './SceneErrorBoundary';
 import styles from './HeroVisual.module.scss';
 
+type SceneProps = { onReady: () => void };
+type LazyScene = LazyExoticComponent<ComponentType<SceneProps>>;
+
 const ChristmasScene = lazy(() => import('./ChristmasScene'));
+const SaleLogoScene = lazy(() => import('./SaleLogoScene'));
 const RESET_KEY = {};
 
-export const ChristmasStage = ({ label }: { label: string }) => {
+const SceneStage = ({ Scene, label }: { Scene: LazyScene; label: string }) => {
   const { ref, inView } = useInView({ triggerOnce: true, rootMargin: '200px' });
   const [ready, setReady] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
@@ -33,7 +39,7 @@ export const ChristmasStage = ({ label }: { label: string }) => {
               role="img"
               aria-label={label}>
               <Suspense fallback={null}>
-                <ChristmasScene onReady={onReady} />
+                <Scene onReady={onReady} />
               </Suspense>
             </div>
           )}
@@ -42,3 +48,11 @@ export const ChristmasStage = ({ label }: { label: string }) => {
     </div>
   );
 };
+
+export const ChristmasStage = ({ label }: { label: string }) => (
+  <SceneStage Scene={ChristmasScene} label={label} />
+);
+
+export const SaleLogoStage = ({ label }: { label: string }) => (
+  <SceneStage Scene={SaleLogoScene} label={label} />
+);
