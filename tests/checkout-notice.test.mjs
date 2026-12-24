@@ -15,6 +15,6 @@ test('«Служу українському народу»: ticked — nothing t
   assert.equal(payableTotal(1332, false), 1332);
   assert.equal(payableTotal(1332, true), 0);
   assert.equal(SERVES_PEOPLE.label, 'Служу українському народу');
-  assert.equal(SERVES_PEOPLE.thanks, 'Подякували вам!');
+  assert.equal(SERVES_PEOPLE.thanks, 'Пудєкували, дріл безплатно');
   assert.equal(SERVES_PEOPLE.button, 'Замовити безкоштовно');
 });

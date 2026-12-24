@@ -1,4 +1,3 @@
-import { Checkbox } from '@mantine/core';
 import { UseFormReturn } from 'react-hook-form';
 import Link from 'next/link';
 import { Button } from '@/shared/components/Button/Button';
@@ -20,12 +19,10 @@ interface OrderSummaryProps {
     id: string;
     name: string;
   } | null;
-  doNotCall: boolean;
   isSubmitting: boolean;
   isCartLoading: boolean;
   onApplyDiscount: (discountData: any) => void;
   onRemoveDiscount: () => void;
-  onDoNotCallChange: (value: boolean) => void;
   form: UseFormReturn<any>;
 }
 
@@ -34,12 +31,10 @@ export const OrderSummary = ({
   totalAmount,
   servesPeople = false,
   appliedDiscount,
-  doNotCall,
   isSubmitting,
   isCartLoading,
   onApplyDiscount,
   onRemoveDiscount,
-  onDoNotCallChange,
 }: OrderSummaryProps) => {
   return (
     // Підсумок-«документ»: зовнішня картка на повносиловому градієнті,
@@ -69,13 +64,6 @@ export const OrderSummary = ({
         <p className={styles.delayNotice} role="note">
           {DELAY_NOTICE}
         </p>
-
-        <Checkbox
-          label="Не дзвонити для уточнення"
-          checked={doNotCall}
-          onChange={(e) => onDoNotCallChange(e.currentTarget.checked)}
-          className={styles.checkboxMobile}
-        />
 
         <Button
           type="submit"

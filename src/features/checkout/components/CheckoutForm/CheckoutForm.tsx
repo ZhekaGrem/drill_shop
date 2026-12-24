@@ -51,7 +51,6 @@ const CheckoutFormComponent = ({ email = true }: CheckoutFormProps) => {
 
   // Order notes state
   const [orderNotes, setOrderNotes] = useState('');
-  const [doNotCall, setDoNotCall] = useState(false);
 
   // Promo code state
   const [appliedDiscount, setAppliedDiscount] = useState<{
@@ -97,15 +96,8 @@ const CheckoutFormComponent = ({ email = true }: CheckoutFormProps) => {
     };
   }, [appliedDiscount, calculations.totalAmount, setValue]);
 
-  // Формуємо фінальний notes для відправки
-  const finalNotes = useMemo(() => {
-    const parts = [];
-    parts.push(doNotCall ? 'не дзвонити для уточнення' : 'дзвонити для уточнення');
-    if (orderNotes.trim()) {
-      parts.push(orderNotes.trim());
-    }
-    return parts.join('\n');
-  }, [doNotCall, orderNotes]);
+  // Примітка до замовлення — лише побажання покупця (галочку «Не дзвонити» прибрано, власник 2026-12-24)
+  const finalNotes = useMemo(() => orderNotes.trim(), [orderNotes]);
 
   // Sync finalNotes to form
   useEffect(() => {
@@ -197,12 +189,7 @@ const CheckoutFormComponent = ({ email = true }: CheckoutFormProps) => {
             <PaymentSection form={form} />
 
             {/* Order Notes */}
-            <OrderNotesSection
-              orderNotes={orderNotes}
-              doNotCall={doNotCall}
-              onOrderNotesChange={setOrderNotes}
-              onDoNotCallChange={setDoNotCall}
-            />
+            <OrderNotesSection orderNotes={orderNotes} onOrderNotesChange={setOrderNotes} />
 
             {/* «Служу українському народу» — замовлення без оплати */}
             <ServesPeopleSection
@@ -250,7 +237,6 @@ const CheckoutFormComponent = ({ email = true }: CheckoutFormProps) => {
             totalAmount={calculations.totalAmount}
             servesPeople={servesPeople}
             appliedDiscount={isDiscountUpdating ? null : appliedDiscount}
-            doNotCall={doNotCall}
             isSubmitting={isSubmitting}
             isCartLoading={isCartLoading || isDiscountUpdating}
             onApplyDiscount={(discountData) => {
@@ -269,7 +255,6 @@ const CheckoutFormComponent = ({ email = true }: CheckoutFormProps) => {
               setDiscountError(null);
               setValue('discountCode', undefined);
             }}
-            onDoNotCallChange={setDoNotCall}
             form={form}
           />
         </div>

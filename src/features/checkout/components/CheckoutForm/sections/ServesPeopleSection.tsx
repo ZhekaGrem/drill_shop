@@ -1,4 +1,4 @@
-// Галочка «Служу українському народу»: тікнута — подяка під нею, сума в підсумку 0, кнопка «Замовити безкоштовно»
+// Галочка «Служу українському народу»: тікнута — «Пудєкували, дріл безплатно» під нею, сума в підсумку 0, кнопка «Замовити безкоштовно»
 import { Checkbox } from '@mantine/core';
 import { SERVES_PEOPLE } from '../../../servesPeople';
 import styles from '../CheckoutForm.module.scss';
@@ -19,7 +19,7 @@ export const ServesPeopleSection = ({ checked, onChange }: ServesPeopleSectionPr
     />
     {checked && (
       <p className={styles.servesPeopleThanks} role="status">
-        <strong>{SERVES_PEOPLE.thanks}</strong> {SERVES_PEOPLE.hint}
+        <strong>{SERVES_PEOPLE.thanks}</strong>
       </p>
     )}
   </div>
