@@ -2,7 +2,7 @@ import styles from '../CheckoutForm.module.scss';
 
 const deliveryMethods = [
   { value: 'nova_poshta', label: 'Нова Пошта', description: 'Доставка до відділення Нової Пошти' },
-  { value: 'other', label: 'Інший спосіб', description: 'Укрпошта, Міст Експрес або інше' },
+  // «Інший спосіб» (Укрпошта, Міст Експрес) прибрано: лише Нова Пошта (власник 2026-12-24)
 ];
 
 interface DeliveryMethodSelectorProps {

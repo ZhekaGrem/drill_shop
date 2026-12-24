@@ -1,7 +1,6 @@
 import { Controller, UseFormReturn } from 'react-hook-form';
 import { DeliveryMethodSelector } from '../DeliveryMethod/DeliveryMethodSelector';
 import { NovaPoshtaFields } from '../DeliveryMethod/NovaPoshtaFields';
-import { CustomDeliveryField } from '../DeliveryMethod/CustomDeliveryField';
 import { City } from '../../DeliveryMethod/CitySelect';
 import { Warehouse } from '../../DeliveryMethod/WarehouseSelect';
 import styles from '../CheckoutForm.module.scss';
@@ -23,15 +22,12 @@ export const DeliverySection = ({
   deliveryMethod,
   selectedCity,
   selectedWarehouse,
-  customDeliveryText,
   onCityChange,
   onWarehouseChange,
-  onCustomDeliveryChange,
-  onQuickInsert,
 }: DeliverySectionProps) => {
   const {
     control,
-    formState: { errors, isSubmitted },
+    formState: { errors },
   } = form;
 
   return (
@@ -58,16 +54,6 @@ export const DeliverySection = ({
           selectedWarehouse={selectedWarehouse}
           onCityChange={onCityChange}
           onWarehouseChange={onWarehouseChange}
-        />
-      )}
-
-      {/* Custom delivery field */}
-      {deliveryMethod === 'other' && (
-        <CustomDeliveryField
-          value={customDeliveryText}
-          onChange={onCustomDeliveryChange}
-          onQuickInsert={onQuickInsert}
-          isSubmitted={isSubmitted}
         />
       )}
 

@@ -45,7 +45,8 @@ export const checkoutSchema = z
     notes: z.string().optional(),
     // «Служу українському народу» (власник 2026-12-24): замовлення без оплати
     servesUkrainianPeople: z.boolean().default(false),
-    deliveryMethod: z.enum(['nova_poshta', 'courier', 'ukr_poshta', 'other'], {
+    // Лише Нова Пошта (власник 2026-12-24): «Інший спосіб» прибрано
+    deliveryMethod: z.enum(['nova_poshta'], {
       required_error: 'Виберіть спосіб доставки',
     }),
     paymentMethod: z.enum(['liqpay', 'monobank'], {
