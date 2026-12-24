@@ -29,6 +29,8 @@ export const HIDDEN_COLLECTION_SLUGS: readonly string[] = [
   'prokliatyi-hudi',
   'prokliatyi-new-tshirt',
   'prokliatyi-new-hoodie',
+  // Різдвяний розпродаж «Проклятого» (2026-12-24): вхід — лише сторінка /rozprodazh (config/sale.ts)
+  'rizdvianyi-rozprodazh',
   // Розділ «є. Злипні» продається з 2026-11-21 (config/zlypni.ts); колекції 2026-11-16 зняті
   // з продажу 2026-11-17 — їх показує лише прихована галерея
   ...ZLYPNI_SECTION_SLUGS,
@@ -45,6 +47,7 @@ export const HIDDEN_COLLECTION_WORDMARK: Record<string, string> = {
   'prokliatyi-hudi': '***',
   'prokliatyi-new-tshirt': '***',
   'prokliatyi-new-hoodie': '***',
+  'rizdvianyi-rozprodazh': '***',
   ...Object.fromEntries(ZLYPNI_SECTION_SLUGS.map((slug) => [slug, ZLYPNI_TITLE])),
 };
 

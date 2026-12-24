@@ -30,9 +30,10 @@ def place(canvas,mask,art,box,axis,top,print_scale=1):
     return {'box2048':[x/scale,y/scale,(x+part.width)/scale,(y+part.height)/scale], 'outsideUvPixels':0}
 
 
-def atlas(kind,sides,mask2048,number,mesh_file=None):
+def atlas(kind,sides,mask2048,number,mesh_file=None,cloth=(8,8,8)):
+    # cloth — колір тканини (чорна за замовчуванням; розпродаж 2026-12 додав білу футболку й сіру бобу)
     size=7936 if kind=='tshirt' else 8192
-    canvas=Image.new('RGB',(size,size),(8,8,8))
+    canvas=Image.new('RGB',(size,size),cloth)
     mask=mask2048.resize((size,size),Image.Resampling.NEAREST)
     if kind=='tshirt':
         front_box=(220,150) if number==2 else (490,520)
@@ -51,7 +52,7 @@ def atlas(kind,sides,mask2048,number,mesh_file=None):
         front_axis=750 if number==2 else 804
         placement={'back':place(canvas,mask,sides['back'],(250,396),813,106)}
         if number==11:
-            placement.update(project_front(canvas,mask,sides['front'],mesh_file))
+            placement.update(project_front(canvas,mask,sides['front'],mesh_file,cloth))
         else:
             placement['front']=place(canvas,mask,sides['front'],front_box,front_axis,662)
         if 'sleeve' in sides:

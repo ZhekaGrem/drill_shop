@@ -7,14 +7,14 @@ import json, math
 from PIL import Image, ImageDraw, ImageChops
 
 
-def project_front(canvas, mask, art, mesh_file):
+def project_front(canvas, mask, art, mesh_file, cloth=(8,8,8)):
     data=json.loads(mesh_file.read_text())
     # World-space print rectangle: below the neckline, across the whole chest
     # and over the kangaroo pocket. Preserve the supplied artwork's aspect ratio.
     width=.76;left=-width/2;top=.19;height=width*art.height/art.width
     projection={'left':left,'top':top,'width':width,'height':height}
     counts={'front':0,'pocket':0};bounds={'front':None,'pocket':None}
-    ink=Image.new('RGB',art.size,(8,8,8));ink.paste(art,mask=art.getchannel('A'))
+    ink=Image.new('RGB',art.size,cloth);ink.paste(art,mask=art.getchannel('A'))
     res=canvas.width
     for indices in zip(*[iter(data['indices'])]*3):
         uv=[data['uv'][i] for i in indices]
@@ -41,7 +41,7 @@ def project_front(canvas, mask, art, mesh_file):
             b=((sc-sa)*(bx-ax)-(sb-sa)*(cx-ax))/det
             coeff.extend((a,b,sa-a*ax-b*ay+a*x0+b*y0))
         patch=ink.transform((x1-x0,y1-y0),Image.Transform.AFFINE,coeff,
-                            Image.Resampling.BICUBIC,fillcolor=(8,8,8))
+                            Image.Resampling.BICUBIC,fillcolor=cloth)
         tile=Image.new('L',patch.size)
         ImageDraw.Draw(tile).polygon([(x-x0,y-y0) for x,y in dest],fill=255)
         tile=ImageChops.multiply(tile,mask.crop((x0,y0,x1,y1)))

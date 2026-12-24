@@ -1,0 +1,85 @@
+{
+  "collection": {
+    "slug": "rizdvianyi-rozprodazh",
+    "title": "Різдвяний розпродаж",
+    "description": "Проклятий ***: останні штуки з наявності. Що є, те є — хто перший."
+  },
+  "sizes": ["S", "M", "L", "XL", "XXL"],
+  "products": [
+    {
+      "slug": "rozprodazh-hoodie-vershnyk",
+      "name": "Боба Проклятий вершник",
+      "garment": "hoodie",
+      "color": "чорна",
+      "price": 2500,
+      "oldPrice": null,
+      "texture": null,
+      "mapUrl": "/3d/textures/prokliatyi/new-merch/hoodie-11.webp?v=a9fa4598ef44",
+      "fallback": "/assets/img/rozprodazh/rozprodazh-hoodie-vershnyk.webp?v=b56dcb2dfd23",
+      "stock": {
+        "S": 3,
+        "M": 3,
+        "L": 4
+      }
+    },
+    {
+      "slug": "rozprodazh-hoodie-vershnyk-sira",
+      "name": "Боба Проклятий вершник, сіра",
+      "garment": "hoodie",
+      "color": "сіра",
+      "price": 2500,
+      "oldPrice": null,
+      "texture": "hoodie-vershnyk-sira",
+      "mapUrl": "/3d/textures/rozprodazh/hoodie-vershnyk-sira.webp?v=b0b27d05f7b6",
+      "fallback": "/assets/img/rozprodazh/rozprodazh-hoodie-vershnyk-sira.webp?v=a970fab6c991",
+      "stock": {
+        "L": 1
+      }
+    },
+    {
+      "slug": "rozprodazh-tee-shchilnyi-dril",
+      "name": "Футболка Щільний Дріл, чорна",
+      "garment": "tshirt",
+      "color": "чорна",
+      "price": 1200,
+      "oldPrice": null,
+      "texture": "tshirt-shchilnyi-dril-chorna",
+      "mapUrl": "/3d/textures/rozprodazh/tshirt-shchilnyi-dril-chorna.webp?v=e3bf001dd055",
+      "fallback": "/assets/img/rozprodazh/rozprodazh-tee-shchilnyi-dril.webp?v=8672f19231b3",
+      "stock": {
+        "S": 2,
+        "L": 5
+      }
+    },
+    {
+      "slug": "rozprodazh-tee-vershnyk",
+      "name": "Футболка Проклятий вершник",
+      "garment": "tshirt",
+      "color": "чорна",
+      "price": 1200,
+      "oldPrice": null,
+      "texture": null,
+      "mapUrl": "/3d/textures/prokliatyi/new-merch/tshirt-06.webp?v=8f5180c339a0",
+      "fallback": "/assets/img/rozprodazh/rozprodazh-tee-vershnyk.webp?v=2109aed0fbd1",
+      "stock": {
+        "L": 1
+      }
+    },
+    {
+      "slug": "rozprodazh-tee-shchilnyi-dril-bila",
+      "name": "Футболка Щільний Дріл, біла",
+      "garment": "tshirt",
+      "color": "біла",
+      "price": 1200,
+      "oldPrice": null,
+      "texture": "tshirt-shchilnyi-dril-bila",
+      "mapUrl": "/3d/textures/rozprodazh/tshirt-shchilnyi-dril-bila.webp?v=a443b2c02bd3",
+      "fallback": "/assets/img/rozprodazh/rozprodazh-tee-shchilnyi-dril-bila.webp?v=703750bc3bb9",
+      "stock": {
+        "M": 1,
+        "L": 2,
+        "XL": 1
+      }
+    }
+  ]
+}

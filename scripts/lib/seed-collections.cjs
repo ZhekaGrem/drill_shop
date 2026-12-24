@@ -60,11 +60,15 @@ const buildRows = (config) =>
   config.collections.flatMap((c) =>
     c.products.map((p, i) => ({
       collection: c.slug,
+      // Залишок на розмір у самому товарі (розпродаж 2026-12: у кожної речі свій): перекриває
+      // config.stockBySize і --qty лише на create
+      stockBySize: p.stockBySize,
       product: {
         slug: p.slug,
         sku: p.slug,
         name: p.name,
-        price: c.price,
+        // Ціна й модель на товар (розпродаж мішає футболки й боби в одній колекції), інакше — колекції
+        price: p.price ?? c.price,
         unit: 'PIECE',
         productType: c.productType ?? 'CLOTHING',
         // Опис лише заданий: інакше повторний create затер би описи, які власник вписав в адмінці
@@ -72,7 +76,7 @@ const buildRows = (config) =>
         status: 'ACTIVE',
         hasVariants: true,
         collectionOrder: i + 1,
-        model3dPath: c.model3dPath,
+        model3dPath: p.model3dPath !== undefined ? p.model3dPath : c.model3dPath,
         texture3dUrl: p.texture3dUrl ?? null, // null — дизайн запечений у модель
         switcherSwatch: p.swatch,
         badgeText: config.badge?.badgeText ?? null,
@@ -84,7 +88,7 @@ const buildRows = (config) =>
         sku: `${p.slug}-${size.toLowerCase()}`,
         // Імʼя товару, не розміру: кошик і чекаут показують variant.name || product.name
         name: p.name,
-        price: c.price,
+        price: p.price ?? c.price,
         options: { size },
         sortOrder: k + 1, // перший розмір першим: легасі /catalog/[slug] автообирає variants[0]
       })),
@@ -226,7 +230,8 @@ async function create(ctx, prisma) {
               productId: prod.id,
               sku,
               ...fields,
-              quantity: config.stockBySize?.[fields.options.size] ?? qty,
+              quantity:
+                r.stockBySize?.[fields.options.size] ?? config.stockBySize?.[fields.options.size] ?? qty,
               isActive: true,
             },
           });
