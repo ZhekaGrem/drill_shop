@@ -1,0 +1,35 @@
+// Вікно «Ми на святах»: поверхні й текст токенами, як у SizeGuideModal; Windows 98 малює своє вікно
+.modal {
+  :global(.mantine-Modal-content),
+  :global(.mantine-Modal-header),
+  :global(.mantine-Modal-body) {
+    background-color: var(--surface-card);
+    color: var(--text-primary);
+  }
+
+  :global(.mantine-Modal-title) {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: var(--fw-bold);
+  }
+}
+
+.text {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-lg);
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.win98Content {
+  background: transparent;
+  box-shadow: none;
+}
+
+.win98Body {
+  padding: 0;
+}
+
+.win98Inner {
+  padding: var(--space-3);
+}

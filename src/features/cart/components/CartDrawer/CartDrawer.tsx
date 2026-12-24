@@ -11,6 +11,8 @@ import { useCart } from '@/features/cart/hooks/useCart';
 import { CartList } from '../CartList/CartList';
 import { formatPrice } from '@/shared/utils/format';
 import Link from 'next/link';
+import { isPurchasePaused } from '@/shared/config/holiday-pause';
+import { openHolidayPause } from '@/shared/stores/holiday-pause';
 import { Button } from '@/shared/components/Button/Button';
 import styles from './CartDrawer.module.scss';
 
@@ -121,7 +123,16 @@ export const CartDrawer = () => {
             </Group>
 
             <Stack gap="xs" p="md">
-              <Link href={`${basePath}/checkout`}>
+              <Link
+                href={`${basePath}/checkout`}
+                onClick={(event) => {
+                  // Свята: з товарами основного сайту на чекаут не ведемо — вікно (config/holiday-pause)
+                  if (items.some((item) => isPurchasePaused(item.product?.slug))) {
+                    event.preventDefault();
+                    close();
+                    openHolidayPause();
+                  }
+                }}>
                 <Button size="lg" fullWidth onClick={close}>
                   Оформити замовлення
                 </Button>

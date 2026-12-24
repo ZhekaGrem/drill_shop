@@ -7,6 +7,7 @@ import { Header } from '@/widgets/Header/Header';
 import { Footer } from '@/widgets/Footer/Footer';
 import { EmailVerificationBanner } from '@/shared/components/EmailVerificationBanner';
 import { ThemeClock } from '@/shared/components/ThemeClock/ThemeClock';
+import { HolidayPauseModal } from '@/features/holiday-pause/HolidayPauseModal';
 import { useRandomGradientPhase } from '@/shared/hooks';
 import styles from './LayoutWrapper.module.scss';
 import { Windows98Taskbar } from '@/shared/components/Windows98/Windows98';
@@ -43,6 +44,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   return (
     <>
       <ThemeClock />
+      <HolidayPauseModal />
       <div className={styles.siteAlways} data-store-desktop>
         {/* viewTransitionName вилучає хедер зі знімка сторінки, щоб він не їхав
           разом із контентом. Правило анімації — в globals.css. Inline-стиль —

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useCart } from '@/features/cart/hooks/useCart';
+import { isPurchasePaused } from '@/shared/config/holiday-pause';
 import { ProductWithRelations } from '@/shared/types';
 
 export const useProductCart = (
@@ -52,6 +53,8 @@ export const useProductCart = (
 
   const handleBuyNow = () => {
     handleAddToCart();
+    // Свята: addItem показав вікно замість кошика — на чекаут не ведемо
+    if (isPurchasePaused(product?.slug)) return;
     setTimeout(() => router.push('/checkout'), 500);
   };
 

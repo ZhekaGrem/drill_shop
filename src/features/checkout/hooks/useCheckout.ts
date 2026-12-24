@@ -11,6 +11,9 @@ import { useCart } from '@/features/cart/hooks/useCart';
 import { showNotification } from '@/shared/utils/notifications';
 import { CheckoutFormData, checkoutSchema } from '../types';
 import { createOrder } from '../api/checkout-api';
+import { useCartStore } from '@/shared/stores/cart';
+import { isPurchasePaused } from '@/shared/config/holiday-pause';
+import { openHolidayPause } from '@/shared/stores/holiday-pause';
 import { paymentApi } from '@/features/payment/api/payment-api';
 import { useAuthStore } from '@/shared/stores/auth';
 import { DEFAULT_PAYMENT_METHOD } from '../paymentMethods';
@@ -138,7 +141,9 @@ export const useCheckout = () => {
           orderId: orderData.id,
           amount: totalAmount,
           paymentMethod: formData.paymentMethod as 'liqpay' | 'monobank' | 'bank_transfer',
-          customerEmail: formData.guestEmail,
+          // Порожній рядок бекенд відкидає як невалідний email (400) і сторінка оплати не відкривалась —
+          // так падали всі гостьові замовлення без пошти 20–24.12.2026; без пошти поле не шлемо
+          customerEmail: formData.guestEmail || undefined,
           returnUrl: `${window.location.origin}/payment/success/${orderData.id}?orderId=${orderData.id}`,
         });
 
@@ -188,6 +193,13 @@ export const useCheckout = () => {
 
   const onSubmit = (data: CheckoutFormData) => {
     console.log('Submitting order with discount code:', data.discountCode); // Debug log
+
+    // Свята: кошик з товарами основного сайту не замовляється — вікно замість замовлення
+    // (config/holiday-pause); кошик лише з розпродажу проходить
+    if (useCartStore.getState().items.some((item) => isPurchasePaused(item.product?.slug))) {
+      openHolidayPause();
+      return;
+    }
 
     // Маппінг UI значень в backend значення
     // ВАЖЛИВО: Завжди використовуємо дані з форми для guest полів,

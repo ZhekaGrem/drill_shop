@@ -4,6 +4,8 @@ import { useMutation } from '@tanstack/react-query';
 import { showNotification } from '@/shared/utils/notifications';
 import { IconX } from '@tabler/icons-react';
 import { useCartStore } from '@/shared/stores/cart';
+import { isPurchasePaused } from '@/shared/config/holiday-pause';
+import { openHolidayPause } from '@/shared/stores/holiday-pause';
 import {
   addToCart,
   updateCartItem,
@@ -138,6 +140,12 @@ export const useCart = () => {
 
     // Методи
     addItem: (productId: string, quantity: number = 1, variantId?: string, productData?: any) => {
+      // Свята: оплата на основному сайті на паузі — замість кошика вікно (config/holiday-pause);
+      // товари розпродажу (слаг у снапшоті) йдуть у кошик як звичайно
+      if (isPurchasePaused(productData?.slug)) {
+        openHolidayPause();
+        return;
+      }
       addItemMutation.mutate({ productId, quantity, variantId, productData });
     },
     updateItemQuantity: (cartItemId: string, quantity: number) => {
