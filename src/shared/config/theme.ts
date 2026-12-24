@@ -27,8 +27,12 @@ export const autoTheme = (): Theme => {
   return themeByClock();
 };
 
-export const applyTheme = (theme: Theme) => {
+export const applyTheme = (requested: Theme) => {
   const d = document.documentElement;
+  // Розпродаж (/rozprodazh, config/sale.ts): поки на <html> стоїть data-sale-bg, сторінка завжди темна —
+  // інакше щохвилинний тік ThemeClock (удень — 'light') перебивав чорне тло білими картками. Атрибут знімає
+  // SalePage на виході й сам повертає природну тему.
+  const theme: Theme = d.hasAttribute('data-sale-bg') ? 'dark' : requested;
   // Без цих перевірок не можна: setAttribute з тим САМИМ значенням усе одно
   // породжує mutation record, а на data-theme підписаний MutationObserver
   // менеджера Mantine (mantine-color-scheme.ts), чий onUpdate знову викликає
