@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { SITE_CLOSED, isOpenWhileClosed } from '@/shared/config/site-closed';
 import { siteClosedHtml } from '@/shared/utils/site-closed-page';
+import { isShopPathHidden } from '@/shared/config/holiday-pause';
 
 export async function middleware(request: NextRequest) {
   // 0. Сайт закрито (shared/config/site-closed.ts): одна відповідь одразу, без звертання до Supabase.
@@ -16,6 +17,12 @@ export async function middleware(request: NextRequest) {
         'x-robots-tag': 'noindex',
       },
     });
+  }
+
+  // 0.1. Святковий режим (shared/config/holiday-pause.ts): каталог схований — вітрина веде на головну,
+  // де стоять реліз і блок «Ми зачинені». 307: тимчасово, після свят адреси знову відкриються.
+  if (isShopPathHidden(request.nextUrl.pathname)) {
+    return NextResponse.redirect(new URL('/', request.url), 307);
   }
 
   // 1. Створюємо відповідь одразу, щоб мати змогу писати в неї куки

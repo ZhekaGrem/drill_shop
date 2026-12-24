@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { IconFolder, IconHome, IconShoppingBag, IconMenu2 } from '@tabler/icons-react';
 import type { ReactNode } from 'react';
+import { CATALOG_HIDDEN } from '@/shared/config/holiday-pause';
 
 interface WindowBarProps {
   title?: ReactNode;
@@ -34,12 +35,17 @@ export function Windows98Taskbar() {
   const pathname = usePathname();
   const tasks = [
     { href: '/', label: 'єДріл', icon: IconHome, active: pathname === '/' },
-    {
-      href: '/catalog',
-      label: 'Каталог',
-      icon: IconFolder,
-      active: pathname.startsWith('/catalog') || pathname.startsWith('/v2/a/'),
-    },
+    // Святковий режим: каталог схований (config/holiday-pause)
+    ...(CATALOG_HIDDEN
+      ? []
+      : [
+          {
+            href: '/catalog',
+            label: 'Каталог',
+            icon: IconFolder,
+            active: pathname.startsWith('/catalog') || pathname.startsWith('/v2/a/'),
+          },
+        ]),
     {
       href: '/cart',
       label: 'Кошик',

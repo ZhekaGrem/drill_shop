@@ -30,6 +30,7 @@ import { Logo } from '@/shared/components/Logo';
 import { useHiddenWordmarks } from '@/shared/hooks/useTurntables';
 import { useSwipePager } from '@/shared/hooks/useSwipePager';
 import { NAV_WORLDS, worldIndexByWordmark } from '@/shared/config/nav-worlds';
+import { CATALOG_HIDDEN } from '@/shared/config/holiday-pause';
 import { IconCart, IconCatalog } from '@/shared/components/Svg';
 import { MenuSlot } from './MenuSlot';
 import { WishSheet } from '@/features/wishes';
@@ -247,9 +248,12 @@ export function Header() {
         {/* Права група (рішення власника): каталог, меню, кошик — самі іконки.
             У жесті не бере участі: ці кнопки спільні для всіх розділів. */}
         <div className={styles.headerRight}>
-          <Link href="/catalog" className={styles.iconButton} aria-label="Каталог">
-            <IconCatalog />
-          </Link>
+          {/* Святковий режим: каталог схований (config/holiday-pause) */}
+          {!CATALOG_HIDDEN && (
+            <Link href="/catalog" className={styles.iconButton} aria-label="Каталог">
+              <IconCatalog />
+            </Link>
+          )}
 
           {/* Кожне повне коло слота: 1, 1, 2, 3, 5, 8… секунд на іконку. */}
           <MenuSlot

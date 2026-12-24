@@ -14,6 +14,7 @@ import { useInView } from 'react-intersection-observer';
 import { Section } from '@/shared/components/Section/Section';
 import { Win98Window } from '@/shared/components/Windows98/Win98Window';
 import { useDesign } from '@/shared/hooks/useDesign';
+import { CATALOG_HIDDEN } from '@/shared/config/holiday-pause';
 import { HeroVisual } from '@/widgets/HeroVisual/HeroVisual';
 import { SoldOutPlate } from '@/widgets/HomeHeroes/SoldOutPlate';
 import type { CollectionDef } from '@/widgets/ProductV2/collections';
@@ -21,7 +22,8 @@ import { cycleDelay, nextDesignKey } from './design-cycle';
 import { useSceneBudget } from './scene-budget';
 import styles from './EDrop.module.scss';
 
-const CATALOG = { href: '/catalog', label: 'Весь каталог' };
+// Святковий режим: без посилання на каталог
+const CATALOG = CATALOG_HIDDEN ? undefined : { href: '/catalog', label: 'Весь каталог' };
 
 const MerchCard = ({ col }: { col: CollectionDef }) => {
   // Без triggerOnce: картка, що поїхала з екрана, віддає сцену і повертається до постера
@@ -53,13 +55,16 @@ const MerchCard = ({ col }: { col: CollectionDef }) => {
       <div className={styles.merchStage}>
         {col.soldOut && <SoldOutPlate />}
         {/* Кнопка веде на той дизайн, що зараз на сцені; поки курсор на картці, гортання стоїть */}
-        <Link
-          href={`/v2/a/${active}`}
-          className={styles.merchGo}
-          aria-label={`${col.title}${design ? ` — ${design.label}` : ''}: до товару`}
-          title="Купити">
-          <IconShoppingBag size={20} stroke={2} aria-hidden="true" />
-        </Link>
+        {/* Святковий режим: каталог схований — моделі крутяться без кнопки покупки */}
+        {!CATALOG_HIDDEN && (
+          <Link
+            href={`/v2/a/${active}`}
+            className={styles.merchGo}
+            aria-label={`${col.title}${design ? ` — ${design.label}` : ''}: до товару`}
+            title="Купити">
+            <IconShoppingBag size={20} stroke={2} aria-hidden="true" />
+          </Link>
+        )}
         <div className={styles.merchScene}>
           {live && design ? (
             <HeroVisual

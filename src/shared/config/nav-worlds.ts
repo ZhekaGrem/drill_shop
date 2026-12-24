@@ -7,6 +7,7 @@
 // розділ і що стоїть у його навігації.
 import { HIDDEN_COLLECTION_WORDMARK } from './hidden-collections';
 import { ZLYPNI_HREF, ZLYPNI_SECTION_SLUGS } from './zlypni';
+import { CATALOG_HIDDEN } from './holiday-pause';
 
 export interface NavWorld {
   id: string;
@@ -33,7 +34,7 @@ const seriesNav = (href: string) => [
   { label: 'Контакти', href: '/contact' },
 ];
 
-export const NAV_WORLDS: NavWorld[] = [
+const ALL_WORLDS: NavWorld[] = [
   { id: 'dril', wordmark: 'Дріл', href: '/', navItems: DRIL_NAV },
   {
     id: 'mystetstvo-viyny',
@@ -64,6 +65,14 @@ export const NAV_WORLDS: NavWorld[] = [
     navItems: seriesNav(ZLYPNI_HREF),
   },
 ];
+
+/**
+ * Святковий режим (config/holiday-pause): каталог і розділи сховані — у хедері лишається одне «є. Дріл»
+ * без «Каталогу», свайп нікуди не веде.
+ */
+export const NAV_WORLDS: NavWorld[] = CATALOG_HIDDEN
+  ? [{ ...ALL_WORLDS[0], navItems: ALL_WORLDS[0].navItems.filter((item) => item.href !== '/catalog') }]
+  : ALL_WORLDS;
 
 /** Індекс розділу за словомаркою, яку віддала мапа прихованих розділів */
 export const worldIndexByWordmark = (wordmark?: string): number => {

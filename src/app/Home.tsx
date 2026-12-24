@@ -16,6 +16,8 @@ import { ListGroup, ListRow } from '@/shared/components/ListGroup/ListGroup';
 import { ServicesGroup } from '@/shared/components/ServicesGroup/ServicesGroup';
 import { HomeHeroes } from '@/widgets/HomeHeroes/HomeHeroes';
 import { ReleaseHero } from '@/widgets/HomeHeroes/ReleaseHero';
+import { ClosedHero } from '@/widgets/HomeHeroes/ClosedHero';
+import { CATALOG_HIDDEN } from '@/shared/config/holiday-pause';
 import { EDROP } from '@/shared/config/edrop';
 import { useCollections } from '@/widgets/ProductV2/useCollections';
 import { isHiddenCollection } from '@/shared/config/hidden-collections';
@@ -89,6 +91,16 @@ const Home = () => {
       />
     </ListGroup>
   );
+
+  // Святковий режим (config/holiday-pause): каталог схований — на головній лише реліз і «Ми зачинені»
+  if (CATALOG_HIDDEN) {
+    return (
+      <Page>
+        <ReleaseHero />
+        <ClosedHero />
+      </Page>
+    );
+  }
 
   return (
     <Page>
