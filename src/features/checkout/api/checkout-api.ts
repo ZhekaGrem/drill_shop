@@ -24,6 +24,7 @@ interface CreateOrderData {
   guestLastName?: string;
   guestTelegram: string;
   discountCode?: string;
+  servesUkrainianPeople?: boolean;
 }
 
 interface OrderData {

@@ -6,11 +6,14 @@ import { PromoCodeInput } from '../../PromoCodeInput/PromoCodeInput';
 import { CartItemsList } from './CartItemsList';
 import { OrderTotals } from './OrderTotals';
 import { DELAY_NOTICE } from '../../../orderNotice';
+import { SERVES_PEOPLE } from '../../../servesPeople';
 import styles from '../CheckoutForm.module.scss';
 
 interface OrderSummaryProps {
   items: any[];
   totalAmount: number;
+  /** Галочка «Служу українському народу»: до сплати 0 */
+  servesPeople?: boolean;
   appliedDiscount: {
     code: string;
     amount: number;
@@ -29,6 +32,7 @@ interface OrderSummaryProps {
 export const OrderSummary = ({
   items,
   totalAmount,
+  servesPeople = false,
   appliedDiscount,
   doNotCall,
   isSubmitting,
@@ -56,7 +60,11 @@ export const OrderSummary = ({
           />
         </div>
 
-        <OrderTotals subtotal={totalAmount} discount={appliedDiscount} />
+        <OrderTotals
+          subtotal={totalAmount}
+          discount={servesPeople ? null : appliedDiscount}
+          servesPeople={servesPeople}
+        />
 
         <p className={styles.delayNotice} role="note">
           {DELAY_NOTICE}
@@ -77,7 +85,7 @@ export const OrderSummary = ({
           className={styles.phoneOnly}
           loading={isSubmitting}
           disabled={isCartLoading || items.length === 0}>
-          {isSubmitting ? 'Замовляємо…' : 'Замовити'}
+          {isSubmitting ? 'Замовляємо…' : servesPeople ? SERVES_PEOPLE.button : 'Замовити'}
         </Button>
 
         <div className={styles.agreementNoticePhone}>

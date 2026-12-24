@@ -44,6 +44,7 @@ export const useCheckout = () => {
     mode: 'onBlur',
     defaultValues: {
       guestEmail: '',
+      servesUkrainianPeople: false,
       guestTelegram: '',
       notes: '',
       deliveryMethod: 'nova_poshta',
@@ -128,6 +129,12 @@ export const useCheckout = () => {
 
       // Лише картка онлайн: замовлення одразу веде на сторінку оплати
       const formData = form.getValues();
+
+      // «Служу українському народу»: замовлення без оплати — на оплату не ведемо
+      if (formData.servesUkrainianPeople) {
+        router.push(`/orders/success?orderId=${orderData.id}&orderNumber=${orderData.orderNumber}`);
+        return;
+      }
       try {
         // Використовуємо totalAmount з відповіді бекенду (вже з урахуванням знижки від промокоду)
         // totalAmount знаходиться в totals обʼєкті
