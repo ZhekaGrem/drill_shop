@@ -1,5 +1,5 @@
 // src/widgets/Sale/useSaleLive.ts
-// Живий бік розпродажу з GET /collections: id товару й варіантів для кошика, залишок після резервів, ціна.
+// Живий бік розпродажу з GET /collections: id товару й варіантів для кошика, вільний залишок (quantity), ціна.
 // Поки колекції нема в БД (до фази activate сид-скрипта) — картки живуть з конфігу sale.json і кнопка
 // неактивна. Той самий кеш запиту, що й у решти проєкцій (RAW_COLLECTIONS_QUERY_KEY).
 'use client';
@@ -7,8 +7,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { fetchRawCollections, RAW_COLLECTIONS_QUERY_KEY } from '@/shared/api/collections';
 import { SALE } from '@/shared/config/sale';
-import { SALE_SIZES, type SaleSize, type SaleStock } from '@/shared/config/sale-stock';
-import { stockOf } from '@/widgets/ProductV2/stock';
+import { SALE_SIZES, saleStockOf, type SaleSize, type SaleStock } from '@/shared/config/sale-stock';
 
 interface ApiVariant {
   id: string;
@@ -63,7 +62,7 @@ const toLive = (p: ApiProduct): LiveProduct => {
   const variants: LiveVariant[] = [];
   for (const v of p.variants ?? []) {
     const size = String(v.options?.size ?? '');
-    if (isSaleSize(size)) variants.push({ id: v.id, size, stock: stockOf(v), price: v.price || p.price });
+    if (isSaleSize(size)) variants.push({ id: v.id, size, stock: saleStockOf(v), price: v.price || p.price });
   }
   const stock: SaleStock = {};
   for (const v of variants) stock[v.size] = (stock[v.size] ?? 0) + Math.max(0, v.stock);

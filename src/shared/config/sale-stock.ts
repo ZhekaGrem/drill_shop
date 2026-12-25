@@ -51,3 +51,11 @@ export const discountPercent = (price: number, oldPrice: number | null): number 
   // Цілими числами: 1 - 666/1200 у float дає 44.4999…, а має бути 44.5 → 45
   return Math.round(((oldPrice - price) * 100) / oldPrice);
 };
+
+/**
+ * Вільний залишок розміру на розпродажі — сама quantity. Бекенд при замовленні робить quantity −n і
+ * reserved +n, а відправка резерв не знімає, тож «quantity − reserved» віднімає продане вдруге
+ * (2026-12-25 сайт показував 2 речі з 9). Замовлення бекенд теж пускає по quantity.
+ */
+export const saleStockOf = (v: { quantity?: number; reservedQuantity?: number }): number =>
+  Math.max(0, v.quantity || 0);

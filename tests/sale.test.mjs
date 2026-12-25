@@ -9,6 +9,7 @@ import {
   formatUah,
   modelFor,
   sizesInStock,
+  saleStockOf,
   stockTotal,
 } from '../src/shared/config/sale-stock.ts';
 
@@ -66,4 +67,13 @@ test('sizes in stock keep the site order and skip empty ones', () => {
   assert.deepEqual(sizesInStock({ L: 2, S: 1, XL: 0 }), ['S', 'L']);
   assert.equal(stockTotal({ L: 2, S: 1, XL: 0 }), 3);
   assert.equal(stockTotal({}), 0);
+});
+
+test('sale stock is the variant quantity: the API already took reservations out of it', () => {
+  // ORD-*: кожне замовлення робить quantity −n і reserved +n, а відправка резерв не знімає.
+  // Чорна L на 2026-12-25: quantity 1, reserved 4 — одна ще є.
+  assert.equal(saleStockOf({ quantity: 1, reservedQuantity: 4 }), 1);
+  assert.equal(saleStockOf({ quantity: 2, reservedQuantity: 1 }), 2);
+  assert.equal(saleStockOf({ quantity: 0, reservedQuantity: 1 }), 0);
+  assert.equal(saleStockOf({}), 0);
 });
