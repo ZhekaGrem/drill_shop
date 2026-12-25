@@ -41,14 +41,9 @@ const CheckoutSuccessPage = () => {
       title="Дякуємо за покупку!"
       description="Ми вже почали обробляти замовлення. Найближчим часом менеджер звʼяжеться з вами для підтвердження."
       actions={
-        <>
-          <Link href={`/orders/track/${displayNumber}`}>
-            <Button variant="primary">Відстежити замовлення</Button>
-          </Link>
-          <Link href="/catalog">
-            <Button variant="secondary">Продовжити покупки</Button>
-          </Link>
-        </>
+        <Link href="/catalog">
+          <Button variant="primary">Продовжити покупки</Button>
+        </Link>
       }>
       <ListGroup>
         <ListRow title="Номер замовлення" value={displayNumber} />

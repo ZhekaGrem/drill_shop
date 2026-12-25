@@ -57,13 +57,6 @@ const PaymentFailedPage = () => {
       <ListGroup>
         {trackingId && <ListRow title="Номер замовлення" value={trackingId} />}
         {error && <ListRow title="Код помилки" value={error} />}
-        {trackingId && (
-          <ListRow
-            href={`/orders/track/${trackingId}`}
-            title="Статус замовлення"
-            hint="Замовлення збережено — оплатити можна повторно"
-          />
-        )}
       </ListGroup>
     </StatusPage>
   );

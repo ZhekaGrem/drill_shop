@@ -114,8 +114,6 @@ export const orderEndpoints = {
   // Order management
   orders: '/orders',
   createOrder: '/orders',
-  trackOrder: (orderNumber: string) => `/orders/track/${orderNumber}`,
-  orderStatus: (id: string) => `/orders/${id}/status`,
 
   // Order operations
   cancelOrder: (id: string) => `/orders/${id}/cancel`,

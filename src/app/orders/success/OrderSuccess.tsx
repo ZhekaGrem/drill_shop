@@ -24,16 +24,9 @@ const OrderSuccess = () => {
       title="Дякуємо за замовлення!"
       description="Ми надіслали підтвердження на пошту. Менеджер звʼяжеться з вами найближчим часом."
       actions={
-        <>
-          {displayNumber && (
-            <Link href={`/orders/track/${displayNumber}`}>
-              <Button variant="primary">Відстежити замовлення</Button>
-            </Link>
-          )}
-          <Link href="/catalog">
-            <Button variant="secondary">Продовжити покупки</Button>
-          </Link>
-        </>
+        <Link href="/catalog">
+          <Button variant="primary">Продовжити покупки</Button>
+        </Link>
       }>
       <ListGroup>
         <ListRow title="Номер замовлення" value={displayNumber || '—'} />

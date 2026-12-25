@@ -67,16 +67,6 @@ export const createOrder = async (orderData: CreateOrderData): Promise<OrderData
   }
 };
 
-export const trackOrder = async (orderNumber: string) => {
-  try {
-    const response = await apiClient.get(orderEndpoints.trackOrder(orderNumber));
-    const result = handleApiResponse(response, 'Order not found');
-    return result.data;
-  } catch (error: any) {
-    throw handleApiError(error, 'Failed to track order');
-  }
-};
-
 export const getGuestOrderAccess = async (orderNumber: string, email: string) => {
   try {
     const response = await apiClient.post(orderEndpoints.guestAccess, {

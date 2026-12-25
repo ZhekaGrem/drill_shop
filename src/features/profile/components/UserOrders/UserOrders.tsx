@@ -189,8 +189,6 @@ const UserOrders = () => {
             {orders?.map((order) => (
               <Paper
                 key={order.id}
-                component={Link}
-                href={`/orders/track/${order.orderNumber}`}
                 shadow="xs"
                 p="md"
                 radius="md"
@@ -275,7 +273,6 @@ const UserOrders = () => {
                 <Table.Th>Статус</Table.Th>
                 <Table.Th>Оплата</Table.Th>
                 <Table.Th>Сума</Table.Th>
-                <Table.Th></Table.Th>
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
@@ -294,9 +291,6 @@ const UserOrders = () => {
                     </Badge>
                   </Table.Td>
                   <Table.Td>{formatPrice(order.totalAmount)}</Table.Td>
-                  <Table.Td className={styles.tableBtn}>
-                    <Link href={`/orders/track/${order.orderNumber}`}>Деталі</Link>
-                  </Table.Td>
                 </Table.Tr>
               ))}
             </Table.Tbody>

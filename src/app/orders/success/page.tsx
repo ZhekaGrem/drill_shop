@@ -1,4 +1,4 @@
-// app/orders/track/success/page.tsx
+// app/orders/success/page.tsx
 import OrderSuccessPage from './OrderSuccess';
 
 const page = () => {
