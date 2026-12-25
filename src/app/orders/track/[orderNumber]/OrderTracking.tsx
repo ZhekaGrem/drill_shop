@@ -11,6 +11,7 @@ import { OrderStatus, PaymentStatus } from '@/shared/types';
 import { formatPrice } from '@/shared/utils/format';
 import { CloudinaryImage } from '@/shared/components/CloudinaryImage/CloudinaryImage';
 import styles from './orderTracking.module.scss';
+import { sizeLine, telegramUrl } from './trackDetails';
 
 // API response type matching actual structure
 interface OrderTrackingResponse {
@@ -22,6 +23,7 @@ interface OrderTrackingResponse {
     email: string;
     phone: string;
     name: string;
+    telegram?: string;
   };
   shippingAddress: {
     firstName: string;
@@ -35,6 +37,7 @@ interface OrderTrackingResponse {
     id: string;
     productName: string;
     productSlug: string;
+    size?: string;
     quantity: number;
     unitPrice: number;
     totalPrice: number;
@@ -274,6 +277,16 @@ const OrderTrackingPage: React.FC = () => {
                     </Text>
                     <Text fw={500}>{order.customer.name}</Text>
                     {order.customer.phone && <Text size="sm">{order.customer.phone}</Text>}
+                    {order.customer.telegram && telegramUrl(order.customer.telegram) && (
+                      <Text
+                        size="sm"
+                        component="a"
+                        href={telegramUrl(order.customer.telegram) as string}
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        {order.customer.telegram}
+                      </Text>
+                    )}
                     {order.customer.email && <Text size="sm">{order.customer.email}</Text>}
                   </Stack>
 
@@ -309,6 +322,11 @@ const OrderTrackingPage: React.FC = () => {
                   <Group key={item.id} className={styles.card}>
                     <Stack gap="xs" flex={1} className={styles.card__info}>
                       <Text fw={500}>{item.productName}</Text>
+                      {sizeLine(item.size) && (
+                        <Text size="sm" fw={500}>
+                          {sizeLine(item.size)}
+                        </Text>
+                      )}
                       <Group gap="md" justify="space-between">
                         <Text size="sm" c="dimmed">
                           Кількість: {item.quantity}
