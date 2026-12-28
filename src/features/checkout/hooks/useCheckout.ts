@@ -201,9 +201,8 @@ export const useCheckout = () => {
   const onSubmit = (data: CheckoutFormData) => {
     console.log('Submitting order with discount code:', data.discountCode); // Debug log
 
-    // Свята: кошик з товарами основного сайту не замовляється — вікно замість замовлення
-    // (config/holiday-pause); кошик лише з розпродажу проходить
-    if (useCartStore.getState().items.some((item) => isPurchasePaused(item.product?.slug))) {
+    // Свята: на паузі нічого не замовляється — вікно замість замовлення (config/holiday-pause)
+    if (isPurchasePaused() && useCartStore.getState().items.length > 0) {
       openHolidayPause();
       return;
     }

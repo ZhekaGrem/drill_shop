@@ -142,7 +142,7 @@ export const useCart = () => {
     addItem: (productId: string, quantity: number = 1, variantId?: string, productData?: any) => {
       // Свята: оплата на основному сайті на паузі — замість кошика вікно (config/holiday-pause);
       // товари розпродажу (слаг у снапшоті) йдуть у кошик як звичайно
-      if (isPurchasePaused(productData?.slug)) {
+      if (isPurchasePaused()) {
         openHolidayPause();
         return;
       }

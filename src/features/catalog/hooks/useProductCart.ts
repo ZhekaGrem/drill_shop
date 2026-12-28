@@ -54,7 +54,7 @@ export const useProductCart = (
   const handleBuyNow = () => {
     handleAddToCart();
     // Свята: addItem показав вікно замість кошика — на чекаут не ведемо
-    if (isPurchasePaused(product?.slug)) return;
+    if (isPurchasePaused()) return;
     setTimeout(() => router.push('/checkout'), 500);
   };
 

@@ -1,18 +1,8 @@
 // src/app/rozprodazh/page.tsx
-// Різдвяний розпродаж «Проклятий ***» (рішення власника 2026-12-24). Той самий поділ, що в /prokliatyi:
-// метадані статичні тут, залишок приходить на клієнті, ISR-сторінка дешева.
-import type { Metadata } from 'next';
-import { SALE } from '@/shared/config/sale';
-import SalePage from './SalePage';
+// Різдвяний розпродаж «Торчин» закрито й видалено 2026-12-28 (усе роздали). Старі посилання з реклами
+// ведемо на головну, а не в 404.
+import { permanentRedirect } from 'next/navigation';
 
-export const revalidate = 86400;
-
-export const metadata: Metadata = {
-  title: `${SALE.eyebrow}: ${SALE.title}`,
-  description: SALE.description,
-  alternates: { canonical: `https://www.ye-dril.com${SALE.path}` },
-};
-
-export default function RozprodazhPage() {
-  return <SalePage />;
+export default function RozprodazhClosed() {
+  permanentRedirect('/');
 }

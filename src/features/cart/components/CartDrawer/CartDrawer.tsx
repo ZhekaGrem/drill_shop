@@ -126,8 +126,8 @@ export const CartDrawer = () => {
               <Link
                 href={`${basePath}/checkout`}
                 onClick={(event) => {
-                  // Свята: з товарами основного сайту на чекаут не ведемо — вікно (config/holiday-pause)
-                  if (items.some((item) => isPurchasePaused(item.product?.slug))) {
+                  // Свята: на паузі на чекаут не ведемо — вікно (config/holiday-pause)
+                  if (isPurchasePaused() && items.length > 0) {
                     event.preventDefault();
                     close();
                     openHolidayPause();

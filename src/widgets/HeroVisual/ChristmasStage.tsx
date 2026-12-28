@@ -1,5 +1,5 @@
 // src/widgets/HeroVisual/ChristmasStage.tsx
-// Стенди для процедурних сцен героїв (ялинка «Ми зачинені», знак розпродажу): ті самі підсвітка, тінь, лоадер і
+// Стенд для процедурної сцени героя (ялинка «Ми зачинені»): ті самі підсвітка, тінь, лоадер і
 // запобіжник, що й у VinylStage. Сцена вантажиться окремим чанком, коли блок наближається до екрана.
 'use client';
 
@@ -13,7 +13,6 @@ type SceneProps = { onReady: () => void };
 type LazyScene = LazyExoticComponent<ComponentType<SceneProps>>;
 
 const ChristmasScene = lazy(() => import('./ChristmasScene'));
-const SaleLogoScene = lazy(() => import('./SaleLogoScene'));
 const RESET_KEY = {};
 
 const SceneStage = ({ Scene, label }: { Scene: LazyScene; label: string }) => {
@@ -51,8 +50,4 @@ const SceneStage = ({ Scene, label }: { Scene: LazyScene; label: string }) => {
 
 export const ChristmasStage = ({ label }: { label: string }) => (
   <SceneStage Scene={ChristmasScene} label={label} />
-);
-
-export const SaleLogoStage = ({ label }: { label: string }) => (
-  <SceneStage Scene={SaleLogoScene} label={label} />
 );
