@@ -15,8 +15,6 @@ import { ContactInfoSection } from './sections/ContactInfoSection';
 import { DeliverySection } from './sections/DeliverySection';
 import { PaymentSection } from './sections/PaymentSection';
 import { OrderNotesSection } from './sections/OrderNotesSection';
-import { ServesPeopleSection } from './sections/ServesPeopleSection';
-import { SERVES_PEOPLE } from '../../servesPeople';
 import { OrderSummary } from './OrderSummary/OrderSummary';
 
 import styles from './CheckoutForm.module.scss';
@@ -36,7 +34,6 @@ const CheckoutFormComponent = ({ email = true }: CheckoutFormProps) => {
   } = form;
 
   const deliveryMethod = watch('deliveryMethod');
-  const servesPeople = watch('servesUkrainianPeople') === true;
 
   // Delivery fields logic
   const {
@@ -191,12 +188,6 @@ const CheckoutFormComponent = ({ email = true }: CheckoutFormProps) => {
             {/* Order Notes */}
             <OrderNotesSection orderNotes={orderNotes} onOrderNotesChange={setOrderNotes} />
 
-            {/* «Служу українському народу» — замовлення без оплати */}
-            <ServesPeopleSection
-              checked={servesPeople}
-              onChange={(value) => setValue('servesUkrainianPeople', value)}
-            />
-
             {/* Submit Button (Desktop) */}
             <Button
               type="submit"
@@ -206,7 +197,7 @@ const CheckoutFormComponent = ({ email = true }: CheckoutFormProps) => {
               className={styles.desktopOnly}
               loading={isSubmitting}
               disabled={isCartLoading || isDiscountUpdating || items.length === 0}>
-              {isSubmitting ? 'Замовляємо…' : servesPeople ? SERVES_PEOPLE.button : 'Замовити'}
+              {isSubmitting ? 'Замовляємо…' : 'Замовити'}
             </Button>
 
             <div className={styles.agreementNotice}>
@@ -235,7 +226,6 @@ const CheckoutFormComponent = ({ email = true }: CheckoutFormProps) => {
           <OrderSummary
             items={items}
             totalAmount={calculations.totalAmount}
-            servesPeople={servesPeople}
             appliedDiscount={isDiscountUpdating ? null : appliedDiscount}
             isSubmitting={isSubmitting}
             isCartLoading={isCartLoading || isDiscountUpdating}

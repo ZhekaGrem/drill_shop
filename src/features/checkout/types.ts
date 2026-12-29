@@ -43,8 +43,6 @@ export const checkoutSchema = z
         if (error) ctx.addIssue({ code: z.ZodIssueCode.custom, message: error });
       }),
     notes: z.string().optional(),
-    // «Служу українському народу» (власник 2026-12-24): замовлення без оплати
-    servesUkrainianPeople: z.boolean().default(false),
     // Лише Нова Пошта (власник 2026-12-24): «Інший спосіб» прибрано
     deliveryMethod: z.enum(['nova_poshta'], {
       required_error: 'Виберіть спосіб доставки',

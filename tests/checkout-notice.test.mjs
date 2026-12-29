@@ -1,8 +1,10 @@
 // Червоне попередження в підсумку замовлення (власник 2026-12-24): святкова версія.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { DELAY_NOTICE } from '../src/features/checkout/orderNotice.ts';
-import { SERVES_PEOPLE, payableTotal } from '../src/features/checkout/servesPeople.ts';
 
 test("checkout warns in the owner's holiday words", () => {
   assert.equal(
@@ -11,10 +13,13 @@ test("checkout warns in the owner's holiday words", () => {
   );
 });
 
-test('«Служу українському народу»: ticked — nothing to pay, the button and thanks change', () => {
-  assert.equal(payableTotal(1332, false), 1332);
-  assert.equal(payableTotal(1332, true), 0);
-  assert.equal(SERVES_PEOPLE.label, 'Служу українському народу');
-  assert.equal(SERVES_PEOPLE.thanks, 'Пудєкували, дріл безплатно');
-  assert.equal(SERVES_PEOPLE.button, 'Замовити безкоштовно');
+test('no free-order checkbox: «Служу українському народу» removed when the shop reopened 2026-12-29', () => {
+  const walk = (dir) =>
+    readdirSync(dir).flatMap((name) => {
+      const path = join(dir, name);
+      return statSync(path).isDirectory() ? walk(path) : [path];
+    });
+  const root = fileURLToPath(new URL('../src/', import.meta.url));
+  for (const file of walk(root).filter((f) => /\.(ts|tsx|scss)$/.test(f)))
+    assert.doesNotMatch(readFileSync(file, 'utf8'), /servesUkrainianPeople|Служу українському народу/, file);
 });

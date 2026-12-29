@@ -4,12 +4,12 @@
 //                  (features/holiday-pause).
 //   hideCatalog  — каталог схований: middleware веде сторінки вітрини на головну, у хедері нема «Каталогу»,
 //                  на головній лише реліз і різдвяний блок «Ми зачинені», на /yedrop моделі без кнопок покупки.
-// Відкритися після свят — обидва прапорці в false.
+// Відкритися після свят — обидва прапорці в false. Відкрито 2026-12-29 (власник: «готові працювати далі»).
 import { isHiddenShopPath } from './holiday-pause-rules';
 
 export const HOLIDAY_PAUSE = {
-  enabled: true,
-  hideCatalog: true,
+  enabled: false,
+  hideCatalog: false,
   /** Різдвяний блок на головній під релізом */
   closed: {
     title: 'Ми зачинені',

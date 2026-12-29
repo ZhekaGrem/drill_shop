@@ -1,5 +1,4 @@
 import { formatPrice } from '@/shared/utils/format';
-import { SERVES_PEOPLE, payableTotal } from '../../../servesPeople';
 import styles from '../CheckoutForm.module.scss';
 
 interface OrderTotalsProps {
@@ -9,12 +8,10 @@ interface OrderTotalsProps {
     amount: number;
     name?: string;
   } | null;
-  /** «Служу українському народу»: уся сума знімається */
-  servesPeople?: boolean;
 }
 
-export const OrderTotals = ({ subtotal, discount, servesPeople = false }: OrderTotalsProps) => {
-  const total = payableTotal(discount ? Math.max(0, subtotal - discount.amount) : subtotal, servesPeople);
+export const OrderTotals = ({ subtotal, discount }: OrderTotalsProps) => {
+  const total = discount ? Math.max(0, subtotal - discount.amount) : subtotal;
 
   return (
     <>
@@ -34,16 +31,6 @@ export const OrderTotals = ({ subtotal, discount, servesPeople = false }: OrderT
               </div>
               <span className={styles.discountAmount}>-{formatPrice(discount.amount)}</span>
             </div>
-          </div>
-        </>
-      )}
-
-      {servesPeople && (
-        <>
-          <div className={styles.divider} />
-          <div className={styles.summaryRow}>
-            <span className={styles.summaryLabel}>{SERVES_PEOPLE.label}</span>
-            <span className={styles.discountAmount}>-{formatPrice(subtotal)}</span>
           </div>
         </>
       )}
