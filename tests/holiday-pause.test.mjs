@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { isHiddenShopPath } from '../src/shared/config/holiday-pause-rules.ts';
 
-test('the pause is switched off: the shop reopened 2026-12-29', () => {
+test('the pause is on again: holiday mode since 2026-12-30', () => {
   const src = readFileSync(new URL('../src/shared/config/holiday-pause.ts', import.meta.url), 'utf8');
-  assert.match(src, /enabled: false,/);
+  assert.match(src, /enabled: true,/);
 });
 
 test('closed shop: catalog and showcase pages go home; release, cart and checkout stay', () => {
@@ -35,9 +35,9 @@ test('closed shop: catalog and showcase pages go home; release, cart and checkou
     assert.equal(isHiddenShopPath(path), false, path);
 });
 
-test('the catalog is shown again since 2026-12-29', () => {
+test('the catalog is hidden again since 2026-12-30', () => {
   const src = readFileSync(new URL('../src/shared/config/holiday-pause.ts', import.meta.url), 'utf8');
-  assert.match(src, /hideCatalog: false,/);
+  assert.match(src, /hideCatalog: true,/);
 });
 
 test('the closed sale page sends old ad links home', () => {
